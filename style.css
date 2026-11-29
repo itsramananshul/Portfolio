@@ -363,7 +363,7 @@
       margin-bottom: 0.2rem;
     }
     ul.pts li::before {
-      content: '—';
+      content: '–';
       position: absolute; left: 0;
       color: var(--grey3);
     }
@@ -448,7 +448,7 @@
       margin-bottom: 0.25rem;
       line-height: 1.7;
     }
-    ul.proj-pts li::before { content: '—'; position: absolute; left: 0; color: var(--grey3); }
+    ul.proj-pts li::before { content: '–'; position: absolute; left: 0; color: var(--grey3); }
     .proj-link {
       display: inline-block;
       margin-top: 0.8rem;
@@ -564,7 +564,7 @@
       font-size: 0.85rem; color: var(--grey); font-weight: 300;
       padding-left: 1rem; position: relative; margin-bottom: 0.2rem; line-height: 1.7;
     }
-    ul.edu-pts li::before { content: '—'; position: absolute; left: 0; color: var(--grey3); }
+    ul.edu-pts li::before { content: '–'; position: absolute; left: 0; color: var(--grey3); }
 
     .honors-card {
       background: var(--bg2);

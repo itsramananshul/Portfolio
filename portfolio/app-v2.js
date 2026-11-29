@@ -7,7 +7,13 @@ const previewImages = {
   allcode: 'assets/allcode-launch-light-poster.jpg',
   voxvitals: 'assets/project-previews/voxvitals.webp',
   auriva: 'assets/project-previews/auriva.webp',
-  gradintel: 'assets/project-previews/gradintel.webp'
+  gradintel: 'assets/project-previews/gradintel.webp',
+  chalk: 'assets/project-previews/chalk.webp',
+  gaslight: 'assets/project-previews/gaslight.webp'
+};
+const previewAlts = {
+  chalk: 'Chalk promotional artwork',
+  gaslight: 'Gaslight Maps screenshot: aerial survey incident view'
 };
 
 const tracks = $$('.project-index .track');
@@ -39,7 +45,7 @@ function previewProject(id) {
   if (previewImages[id]) {
     const img = node('img');
     img.src = previewImages[id];
-    img.alt = `${project.title} — existing project preview`;
+    img.alt = previewAlts[id] || `${project.title} preview`;
     img.width = 1440; img.height = 1000;
     art.append(img);
   } else {
