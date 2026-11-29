@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }, 300);
 
     // Sidebar active nav on scroll — with bottom-of-page fix for contact
-    var sections = ["hero","about","experience","projects","skills","education","contact"];
+    var sections = ["hero","about","experience","projects","skills","education","community","contact"];
     var navLinks = document.querySelectorAll(".nav-link");
 
     function updateNav() {

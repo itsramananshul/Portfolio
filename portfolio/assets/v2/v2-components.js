@@ -9318,7 +9318,7 @@ function P({ art: e, seed: t, w: n, h: r, density: i, priority: a, className: o 
 }
 var te = 340, ne = 100, re = 272, ie = 184, ae = "M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z", oe = "M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z", se = 4, ce = [
 	{
-		name: "Cover — final",
+		name: "Cover · final",
 		meta: "PNG · 4.8 MB",
 		art: "ember"
 	},
@@ -11908,7 +11908,7 @@ function Fa({ reduced: e }) {
 								className: "cinematic-last",
 								children: "Raman"
 							})]
-						}), /* @__PURE__ */ (0, x.jsx)("p", { children: "writes software with an adversarial lens — studying how systems break." })]
+						}), /* @__PURE__ */ (0, x.jsx)("p", { children: "writes software with an adversarial lens, studying how systems break." })]
 					})
 				]
 			}),

@@ -28,7 +28,7 @@
     dialog.dataset.hasPreview = String(Boolean(source));
     if (source) {
       image.src = source;
-      image.alt = `${title} preview`;
+      image.alt = (typeof previewAlts !== 'undefined' && previewAlts[id]) || `${title} preview`;
     } else {
       image.removeAttribute('src');
       image.alt = '';
