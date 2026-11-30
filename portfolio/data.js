@@ -148,7 +148,7 @@ const PROJECTS = {
       <p>Built a customized distribution on the authentik identity engine with OAuth2/OIDC and SAML integration, application-specific policies, role management, passkeys and two-factor authentication. Developed an MCP administration interface with permission scoping and automated application onboarding. Packaged and operated the service through a repeatable container deployment pipeline.</p>`,
     links:[
       {label:'GitHub ↗', url:'https://github.com/itsramananshul/ATLAS', primary:true},
-      {label:'Sign-in service ↗', url:'https://atlas.anshullabs.tech/'}
+      {label:'Sign-in service ↗', url:'https://atlas.anshullabs.com/'}
     ]
   },
   cloud: {
