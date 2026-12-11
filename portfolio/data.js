@@ -24,8 +24,30 @@ const PROJECTS = {
       {label:'Wearable web console ↗', url:'https://github.com/itsramananshul/ARIA-WatcherWeb'}
     ]
   },
+  roo: {
+    num:'TRACK 02 · AI BROWSER', title:'Roo: The AI Browser',
+    oneliner:`<b>A free, open-source web browser with an AI agent built in.</b> Tell the agent in the side panel what you need and it does the work in your browser, running on the AI you already pay for instead of locking you into its own plan.`,
+    tags:['Chromium','TypeScript','React','Bun','MCP','Open Source'],
+    body:`
+      <h4>Why I built it</h4>
+      <p>AI browsers usually tie you to their own model and their own subscription. I wanted a complete browser whose agent could run on whatever AI I already use: a coding agent I already pay for, my own API keys, or a model running entirely on my machine.</p>
+      <h4>Engineering highlights</h4>
+      <ul>
+        <li>Built on a custom Chromium build, compiled from source, and shipped as a desktop browser for macOS and Windows, with tabs, sign-ins, extensions and history working the way you expect.</li>
+        <li>Bring your own AI: coding agents such as Claude Code, Codex and OpenCode signed in with your own subscription, your own API keys for OpenAI, Anthropic and Gemini, or fully local models through Ollama.</li>
+        <li>The agent in the side panel reads the page you're on, clicks, fills things in and hands back the result, for example "find 20 caf&eacute;s near me and put them in a sheet", using 47 browser tools.</li>
+        <li>Scheduled tasks, voice input with on-device transcription (whisper.cpp on Windows), and importing bookmarks, history and passwords from other browsers.</li>
+        <li>Verified in-app updates from GitHub Releases: an installer is refused unless its SHA-256 matches. Conversations, memory and keys stay in a local database, with no Roo account.</li>
+      </ul>
+      <h4>Stack</h4>
+      <p class="stack-line">Chromium (custom build) · TypeScript · React · Bun</p>`,
+    links:[
+      {label:'Download ↗', url:'https://github.com/itsramananshul/Roo/releases/latest', primary:true},
+      {label:'GitHub ↗', url:'https://github.com/itsramananshul/Roo'}
+    ]
+  },
   chalk: {
-    num:'TRACK 02 · INTERACTIVE STEM LEARNING', title:'Chalk: Interactive STEM Notebook',
+    num:'TRACK 03 · INTERACTIVE STEM LEARNING', title:'Chalk: Interactive STEM Notebook',
     oneliner:`<b>An interactive STEM notebook that turns mathematics, physics and chemistry questions into worked derivations, adjustable 3D simulations and narrated explanations.</b> Change a variable and explore how the underlying model responds.`,
     tags:['TypeScript','Next.js','React','Three.js','mathjs','KaTeX','Gemini','Supabase','Vercel','Python','FFmpeg'],
     body:`
@@ -51,7 +73,7 @@ const PROJECTS = {
     ]
   },
   gaslight: {
-    num:'TRACK 03 · GEOSPATIAL SYSTEMS AND DISASTER RESPONSE', title:'Gaslight Maps: Evidence-Aware Disaster Mapping',
+    num:'TRACK 04 · GEOSPATIAL SYSTEMS AND DISASTER RESPONSE', title:'Gaslight Maps: Evidence-Aware Disaster Mapping',
     oneliner:`<b>A disaster response mapping prototype combining aerial surveys, field observations and evidence-aware walking directions.</b> Built web and native iPhone experiences that communicate where passage has been reported open, blocked or remains uncertain.`,
     tags:['Next.js','TypeScript','SwiftUI','MapLibre','OpenStreetMap','GeoTIFF','NodeODM','SQLite','Graphology','Vultr','Docker'],
     body:`
@@ -77,7 +99,7 @@ const PROJECTS = {
     ]
   },
   allcode: {
-    num:'TRACK 04 · DEVELOPER TOOLING', title:'AllCode: One Task, Any Coding Agent',
+    num:'TRACK 05 · DEVELOPER TOOLING', title:'AllCode: One Task, Any Coding Agent',
     oneliner:`<b>A terminal workspace that carries a coding conversation across installed agents</b> without forcing developers to restart a task when a model, session or usage limit changes.`,
     tags:['TypeScript','Node.js','node-pty','MCP','Vitest','Open Source'],
     body:`
@@ -101,7 +123,7 @@ const PROJECTS = {
     ]
   },
   voxvitals: {
-    num:'TRACK 05 · CLINICAL TRIAL MONITORING', title:'VoxVitals: Clinical Trial Monitoring',
+    num:'06 · CLINICAL TRIAL MONITORING', title:'VoxVitals: Clinical Trial Monitoring',
     oneliner:`<b>A clinical trial monitoring prototype combining voice check-ins, physiological sensing demonstrations, structured risk insights and role-specific clinical workspaces.</b> Designed to reduce the effort of reporting symptoms and help research teams review incoming information.`,
     tags:['Next.js','React','TypeScript','Supabase','Gemini','ElevenLabs','Presage SDK'],
     body:`
@@ -125,7 +147,7 @@ const PROJECTS = {
     ]
   },
   healthgps: {
-    num:'06 · DIGITAL HEALTH', title:'HealthGPS: Pediatric Home Monitoring',
+    num:'07 · DIGITAL HEALTH', title:'HealthGPS: Pediatric Home Monitoring',
     oneliner:`<b>A pediatric home monitoring prototype that converts voice-based symptom reports into structured information, symptom trends and prioritized alerts for clinician review.</b>`,
     tags:['Next.js','TypeScript','Supabase','Gemini','ElevenLabs'],
     body:`
@@ -138,7 +160,7 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/Centrifuse-Hackathon', primary:true}]
   },
   atlas: {
-    num:'07 · IDENTITY AND ACCESS MANAGEMENT', title:'ATLAS: Identity and Access Platform',
+    num:'08 · IDENTITY AND ACCESS MANAGEMENT', title:'ATLAS: Identity and Access Platform',
     oneliner:`<b>Engineered and deployed a centralized identity platform connecting seven applications through a shared sign-in experience and scoped access controls.</b>`,
     tags:['authentik','OAuth2/OIDC','SAML','Python','MCP','Docker','Coolify'],
     body:`
@@ -152,7 +174,7 @@ const PROJECTS = {
     ]
   },
   cloud: {
-    num:'08 · INFRASTRUCTURE ENGINEERING', title:'Self Hosted Cloud: Production Operations',
+    num:'09 · INFRASTRUCTURE ENGINEERING', title:'Self Hosted Cloud: Production Operations',
     oneliner:`<b>Engineered and operate independently managed Linux infrastructure supporting application deployment, private Git hosting, databases, identity, mail, monitoring and disaster recovery.</b>`,
     tags:['Linux','Docker','Coolify','PostgreSQL','Supabase','Gitea','Qdrant','n8n'],
     body:`
@@ -163,7 +185,7 @@ const PROJECTS = {
     links:[]
   },
   ariaos: {
-    num:'09 · DESKTOP SYSTEMS AND AI INFRASTRUCTURE', title:'Aria OS: Desktop AI Workspace',
+    num:'10 · DESKTOP SYSTEMS AND AI INFRASTRUCTURE', title:'Aria OS: Desktop AI Workspace',
     oneliner:`<b>An Electron desktop workspace extending ARIA into Windows and macOS</b> with integrated agent execution, workspace isolation and centralized sign-in.`,
     tags:['Electron','TypeScript','Next.js','Supabase','GitHub Actions'],
     body:`
@@ -174,7 +196,7 @@ const PROJECTS = {
     links:[{label:'Releases ↗', url:'https://github.com/itsramananshul/aria-os-releases', primary:true}]
   },
   speechlens: {
-    num:'10 · LOCAL AI AND PRIVACY', title:'SpeechLens: Local Transcription',
+    num:'11 · LOCAL AI AND PRIVACY', title:'SpeechLens: Local Transcription',
     oneliner:`<b>A local transcription application that keeps audio on the user's computer</b> while providing editable, searchable and timestamped transcripts.`,
     tags:['Python','Flask','Whisper','PyTorch','JavaScript'],
     body:`
@@ -185,7 +207,7 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/SpeechLens', primary:true}]
   },
   tutor: {
-    num:'11 · ADAPTIVE LEARNING SYSTEMS', title:'Personal AI Programming Tutor',
+    num:'12 · ADAPTIVE LEARNING SYSTEMS', title:'Personal AI Programming Tutor',
     oneliner:`<b>A conversational learning environment built to help me understand C++ at my own pace</b>, with interactive questions and alternative explanations of programming concepts.`,
     tags:['C++','Conversational AI','Self-directed Learning'],
     body:`
@@ -196,7 +218,7 @@ const PROJECTS = {
     links:[]
   },
   esprouter: {
-    num:'12 · EMBEDDED NETWORKING', title:'ESP8266 Secure Router',
+    num:'13 · EMBEDDED NETWORKING', title:'ESP8266 Secure Router',
     oneliner:`<b>Microcontroller firmware that turns an ESP8266 into a configurable Wi-Fi router</b> with protected wireless access and browser-based administration.`,
     tags:['C++','Arduino','ESP8266','lwIP'],
     body:`
@@ -205,7 +227,7 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/esp8266-secure-ap-router', primary:true}]
   },
   emo: {
-    num:'13 · ROBOTICS AND HARDWARE INTEGRATION', title:'EMO Robot: Custom Device Integration',
+    num:'14 · ROBOTICS AND HARDWARE INTEGRATION', title:'EMO Robot: Custom Device Integration',
     oneliner:`<b>Custom control and voice integration for a physical desktop robot.</b>`,
     tags:['Python','FastAPI','Bluetooth LE','Voice'],
     body:`
@@ -214,7 +236,7 @@ const PROJECTS = {
     links:[]
   },
   habitfuel: {
-    num:'14 · PERSONAL ANALYTICS AND WELLNESS', title:'HabitFuel: Routines and Wellness',
+    num:'15 · PERSONAL ANALYTICS AND WELLNESS', title:'HabitFuel: Routines and Wellness',
     oneliner:`<b>A personal routine and wellness application for tracking goals, completions and progress.</b>`,
     tags:['JavaScript','Supabase','ATLAS SSO'],
     body:`
@@ -223,7 +245,7 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/habitfuel', primary:true}]
   },
   loopin: {
-    num:'15 · SOCIAL COMPUTING', title:'LoopIn: Social Platform Prototype',
+    num:'16 · SOCIAL COMPUTING', title:'LoopIn: Social Platform Prototype',
     oneliner:`<b>A social application prototype for sharing live moments and media within authenticated communities.</b>`,
     tags:['Next.js','TypeScript','Supabase','PostgreSQL'],
     body:`
@@ -232,7 +254,7 @@ const PROJECTS = {
     links:[]
   },
   keyhole: {
-    num:'16 · PRIVACY AND CREDENTIAL MANAGEMENT', title:'Keyhole: Self-Hosted Password Vault',
+    num:'17 · PRIVACY AND CREDENTIAL MANAGEMENT', title:'Keyhole: Self-Hosted Password Vault',
     oneliner:`<b>A customized password vault interface packaged for repeatable self-hosted deployment.</b>`,
     tags:['Vaultwarden','Docker','CSS'],
     body:`
@@ -241,7 +263,7 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/vaultwarden-keyhole', primary:true}]
   },
   unispec: {
-    num:'17 · OPEN SOURCE DEVELOPER TOOLING', title:'UniSpec: Open Source Contributions',
+    num:'18 · OPEN SOURCE DEVELOPER TOOLING', title:'UniSpec: Open Source Contributions',
     oneliner:`<b>Merged contributions to a Rust tool for specification-driven software development.</b>`,
     tags:['Rust','MCP','CLI','Open Source'],
     body:`
@@ -254,7 +276,7 @@ const PROJECTS = {
     ]
   },
   auriva: {
-    num:'18 · MULTI-FAITH LEARNING', title:'Auriva AI: Multi-Faith Learning and Reflection',
+    num:'19 · MULTI-FAITH LEARNING', title:'Auriva AI: Multi-Faith Learning and Reflection',
     oneliner:`<b>A multi-faith learning and reflection platform spanning 19 selectable scripture sources</b>, with source-specific conversations, daily readings and voice interaction engineered differently for iOS, Android and desktop.`,
     tags:['JavaScript','Vercel Edge','Supabase','Gemini 2.5','Web Speech API','Voice AI','API.Bible','Multi-Faith'],
     body:`
@@ -279,7 +301,7 @@ const PROJECTS = {
     ]
   },
   gradintel: {
-    num:'19 · ACADEMIC PLATFORM', title:'GradIntel: Academic Performance Platform',
+    num:'20 · ACADEMIC PLATFORM', title:'GradIntel: Academic Performance Platform',
     oneliner:`<b>Full-stack GPA dashboard with AI assistants, grade simulator, study planner, and Canvas LMS integration.</b> Live at gradintel.anshulraman.com. Project records report 45+ students and 450+ GPA simulations.`,
     tags:['JavaScript','Supabase','Canvas LMS','Gemini','Groq','Claude','OpenAI'],
     body:`
@@ -301,7 +323,7 @@ const PROJECTS = {
     ]
   },
   credix: {
-    num:'20 · FINTECH', title:'Credix: Fintech-grade Budgeting MVP',
+    num:'21 · FINTECH', title:'Credix: Fintech-grade Budgeting MVP',
     oneliner:`<b>Connect a real bank account, watch transactions categorize themselves, set budgets, and get AI spending insights, with international currency conversion baked in.</b> Live at <em>credix.anshulraman.com</em>.`,
     tags:['Next.js','React','TypeScript','Tailwind','Supabase','PostgreSQL','Plaid','OpenAI GPT-4o-mini','SWR','Vercel','GitHub Actions'],
     body:`
@@ -325,7 +347,7 @@ const PROJECTS = {
     ]
   },
   reachout: {
-    num:'21 · OUTREACH AUTOMATION', title:'ReachOut: Automated Job Outreach Platform',
+    num:'22 · OUTREACH AUTOMATION', title:'ReachOut: Automated Job Outreach Platform',
     oneliner:`<b>Full-stack cold email automation that finds recruiters across 4 job boards, generates personalized emails, and sends them from your own Gmail.</b> Built for job seekers who want to skip the queue.`,
     tags:['JavaScript','Supabase','Gmail API','Google OAuth','Microsoft OAuth','Hunter.io','RapidAPI'],
     body:`
@@ -345,7 +367,7 @@ const PROJECTS = {
     ]
   },
   phone: {
-    num:'22 · LOCAL VOICE AI', title:'AI Phone Agent: Local Voice AI System',
+    num:'23 · LOCAL VOICE AI', title:'AI Phone Agent: Local Voice AI System',
     oneliner:`<b>Fully working AI phone agent that answers calls and holds real conversations</b>, running completely free on a local machine. No OpenAI, no paid APIs.`,
     tags:['Twilio','Node.js','Python','Ollama','Faster-Whisper','Flask','gTTS'],
     body:`
@@ -360,7 +382,7 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/ai-phone-agent/', primary:true}]
   },
   ev3: {
-    num:'23 · ENGINEERING DESIGN', title:'EV3 Autonomous Robot: UC Engineering Design Project',
+    num:'24 · ENGINEERING DESIGN', title:'EV3 Autonomous Robot: UC Engineering Design Project',
     oneliner:`<b>Fully autonomous robot that navigates a line track, detects and grabs a bin by weight classification, and delivers it to the correct drop zone.</b> Built from scratch with zero prior hardware experience.`,
     tags:['LabVIEW','LEGO Mindstorms EV3','Sensors','State Machine','ENED1002C'],
     body:`
@@ -375,7 +397,7 @@ const PROJECTS = {
     links:[{label:'View LinkedIn post ↗', url:'https://www.linkedin.com/posts/anshulraman06_engineering-robotics-labview-ugcPost-7454015401723719680-FJUj', primary:true}]
   },
   atm: {
-    num:'24 · SYSTEMS', title:'Python Banking & ATM System',
+    num:'25 · SYSTEMS', title:'Python Banking & ATM System',
     oneliner:`<b>Full console-based banking with persistent storage, PIN security &amp; admin panel.</b>`,
     tags:['Python','File I/O','ATM Logic'],
     body:`
@@ -389,7 +411,7 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/atm-system', primary:true}]
   },
   bus: {
-    num:'25 · SYSTEMS', title:'Python Bus Booking System',
+    num:'26 · SYSTEMS', title:'Python Bus Booking System',
     oneliner:`<b>File-backed bus reservation with seat tracking, cancellation, and unique booking IDs.</b>`,
     tags:['Python','File I/O','Booking Logic'],
     body:`
@@ -403,7 +425,7 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/bus-booking-system/', primary:true}]
   },
   med: {
-    num:'26 · AI HARDWARE', title:'AI-Integrated Medicine Dispensing Machine',
+    num:'27 · AI HARDWARE', title:'AI-Integrated Medicine Dispensing Machine',
     oneliner:`<b>Assistive hardware prototype for Alzheimer's and dementia patients</b>, designed to reduce missed doses and improve caregiver visibility.`,
     tags:['AI Hardware','Facial Recognition','IoT','ENED'],
     body:`
@@ -417,7 +439,7 @@ const PROJECTS = {
     links:[]
   },
   rat: {
-    num:'27 · OFFENSIVE SECURITY', title:'RAT Development & Pen Testing',
+    num:'28 · OFFENSIVE SECURITY', title:'RAT Development & Pen Testing',
     oneliner:`<b>Controlled Remote Access Trojan lab</b>: full-device compromise, 12+ remote functions, ethical documentation. Lab-only, ethically operated.`,
     tags:['Metasploit','Kali Linux','Offensive Labs'],
     body:`
@@ -430,7 +452,7 @@ const PROJECTS = {
     links:[]
   },
   wifi: {
-    num:'28 · WIRELESS SECURITY', title:'Wi-Fi Penetration Testing Device',
+    num:'29 · WIRELESS SECURITY', title:'Wi-Fi Penetration Testing Device',
     oneliner:`<b>ESP8266 wireless auditing</b>: evil twin APs, deauth testing, 50+ beacon floods.`,
     tags:['ESP8266','Aircrack-ng','Wireless Security'],
     body:`
@@ -443,7 +465,7 @@ const PROJECTS = {
     links:[{label:'View LinkedIn post ↗', url:'https://www.linkedin.com/posts/anshulraman06_hardware-embeddedsystems-developerjourney-activity-7422510046862835712-nYUH', primary:true}]
   },
   phish: {
-    num:'29 · SOCIAL ENGINEERING', title:'Phishing Website Simulation',
+    num:'30 · SOCIAL ENGINEERING', title:'Phishing Website Simulation',
     oneliner:`<b>End-to-end phishing campaigns in a secure lab</b>: credential harvesting, MFA mitigation, defensive analysis.`,
     tags:['SET','Social Engineering','User Defense'],
     body:`

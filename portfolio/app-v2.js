@@ -9,11 +9,13 @@ const previewImages = {
   auriva: 'assets/project-previews/auriva.webp',
   gradintel: 'assets/project-previews/gradintel.webp',
   chalk: 'assets/project-previews/chalk.webp',
-  gaslight: 'assets/project-previews/gaslight.webp'
+  gaslight: 'assets/project-previews/gaslight.webp',
+  roo: 'assets/project-previews/roo.webp'
 };
 const previewAlts = {
   chalk: 'Chalk promotional artwork',
-  gaslight: 'Gaslight Maps screenshot: aerial survey incident view'
+  gaslight: 'Gaslight Maps screenshot: aerial survey incident view',
+  roo: 'Roo promotional image: the agent side panel filling a sheet of cafés'
 };
 
 const tracks = $$('.project-index .track');
