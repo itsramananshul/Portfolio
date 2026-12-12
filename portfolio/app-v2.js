@@ -10,12 +10,19 @@ const previewImages = {
   gradintel: 'assets/project-previews/gradintel.webp',
   chalk: 'assets/project-previews/chalk.webp',
   gaslight: 'assets/project-previews/gaslight.webp',
-  roo: 'assets/project-previews/roo.webp'
+  roo: 'assets/project-previews/roo/01-agent-at-work.webp'
+};
+const previewGalleries = {
+  roo: [
+    'assets/project-previews/roo/01-agent-at-work.webp',
+    'assets/project-previews/roo/02-bring-your-own-ai.webp',
+    'assets/project-previews/roo/03-schedules-and-watches.webp'
+  ]
 };
 const previewAlts = {
   chalk: 'Chalk promotional artwork',
   gaslight: 'Gaslight Maps screenshot: aerial survey incident view',
-  roo: 'Roo promotional image: the agent side panel filling a sheet of cafés'
+  roo: 'Roo promotional image: the agent books a hotel while the side panel shows each step'
 };
 
 const tracks = $$('.project-index .track');

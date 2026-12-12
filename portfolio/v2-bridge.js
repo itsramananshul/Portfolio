@@ -2,6 +2,7 @@
 window.portfolioV2 = {
   projects: PROJECTS,
   images: previewImages,
+  gallery: typeof previewGalleries !== "undefined" ? previewGalleries : {},
   open: openModal,
   additional: [...document.querySelectorAll('#compact-list .compact-row')].map(row => ({
     id: row.dataset.id,
