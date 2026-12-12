@@ -935,6 +935,7 @@ footer {
   .ic-tile { transform:none !important; }
   .track:hover { transform:translateY(-2px); }
 }
+.case-shot{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(127,127,127,.25);margin:14px 0 30px}
 </style>
 <link rel="stylesheet" href="portfolio-switch.css?v=phone-audit">
 <script src="portfolio-switch.js"></script>
@@ -1302,12 +1303,22 @@ const PROJECTS = {
     body:`
       <h4>Why I built it</h4>
       <p>AI browsers usually tie you to their own model and their own subscription. I wanted a complete browser whose agent could run on whatever AI I already use: a coding agent I already pay for, my own API keys, or a model running entirely on my machine.</p>
-      <h4>Engineering highlights</h4>
+      <h4>What it does</h4>
+      <p><b>The agent does the work.</b> Tell the agent in the side panel what you need and it reads the page you're on, clicks, fills things in and hands back the result, using 47 browser tools. Here it books a hotel while the side panel shows each step.</p>
+      <img class="case-shot" src="portfolio/assets/project-previews/roo/01-agent-at-work.webp" alt="Roo promotional image: the agent books a hotel while the side panel shows each step" width="1440" height="810" loading="lazy" decoding="async">
+      <p><b>Bring your own AI.</b> Roo runs on the AI you already pay for instead of its own plan: coding agents such as Claude Code, Codex and OpenCode signed in with your own subscription, your own API keys for OpenAI, Anthropic and Gemini, or fully local models through Ollama.</p>
+      <img class="case-shot" src="portfolio/assets/project-previews/roo/02-bring-your-own-ai.webp" alt="Roo promotional image: choosing Claude Code, Codex, OpenCode or your own OpenAI, Anthropic, Gemini or Ollama key" width="1440" height="810" loading="lazy" decoding="async">
+      <p><b>Work that runs on its own.</b> Scheduled tasks run on their own with retries and show what changed since the last run, and page watches tell you when a page you care about changes.</p>
+      <img class="case-shot" src="portfolio/assets/project-previews/roo/03-schedules-and-watches.webp" alt="Roo promotional image: scheduled tasks and page watches" width="1440" height="810" loading="lazy" decoding="async">
+      <p><b>Move in from another browser.</b> Import bookmarks, history and passwords from Chrome, Edge, Brave and more. Everything is read and decrypted on your own computer.</p>
+      <img class="case-shot" src="portfolio/assets/project-previews/roo/04-import-from-another-browser.webp" alt="Roo promotional image: importing from another browser" width="1440" height="810" loading="lazy" decoding="async">
+      <p><b>Talk to it.</b> Hold the voice key (Right Option on Mac) and speak. Transcription runs on your device, with macOS speech on Mac and whisper.cpp on Windows.</p>
+      <img class="case-shot" src="portfolio/assets/project-previews/roo/05-voice.webp" alt="Roo promotional image: voice input" width="1440" height="810" loading="lazy" decoding="async">
+      <p><b>A home page built for the agent.</b> Every new tab opens to a page where you pick a provider or agent and start a task, with your recent sites and the results of scheduled tasks alongside.</p>
+      <img class="case-shot" src="portfolio/assets/project-previews/roo/06-new-home-page.webp" alt="Roo promotional image: the new tab home page" width="1440" height="810" loading="lazy" decoding="async">
+      <h4>Under the hood</h4>
       <ul>
         <li>Built on a custom Chromium build, compiled from source, and shipped as a desktop browser for macOS and Windows, with tabs, sign-ins, extensions and history working the way you expect.</li>
-        <li>Bring your own AI: coding agents such as Claude Code, Codex and OpenCode signed in with your own subscription, your own API keys for OpenAI, Anthropic and Gemini, or fully local models through Ollama.</li>
-        <li>The agent in the side panel reads the page you're on, clicks, fills things in and hands back the result, for example "find 20 caf&eacute;s near me and put them in a sheet", using 47 browser tools.</li>
-        <li>Scheduled tasks, voice input with on-device transcription (whisper.cpp on Windows), and importing bookmarks, history and passwords from other browsers.</li>
         <li>Verified in-app updates from GitHub Releases: an installer is refused unless its SHA-256 matches. Conversations, memory and keys stay in a local database, with no Roo account.</li>
       </ul>
       <h4>Stack</h4>

@@ -13105,12 +13105,12 @@ function ul({ item: e, index: t, compact: n = !1 }) {
 	let d = b.useMemo(() => [{
 		name: "Case study",
 		meta: e.title,
-		image: sl[e.id]
-	}, ...u.links.map((t) => ({
+		image: il.gallery?.[e.id]?.[0] || sl[e.id]
+	}, ...u.links.map((t, g) => ({
 		name: t.label.replace(/\s*[↗→]$/, ""),
 		meta: e.title,
 		href: t.url,
-		image: sl[e.id]
+		image: il.gallery?.[e.id]?.[g + 1] || sl[e.id]
 	}))], [e.id]);
 	return /* @__PURE__ */ (0, x.jsxs)("article", {
 		ref: r,
