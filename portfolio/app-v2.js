@@ -15,6 +15,7 @@ const previewImages = {
 const previewGalleries = {
   roo: [
     'assets/project-previews/roo/01-agent-at-work.webp',
+    'assets/project-previews/roo/06-new-home-page.webp',
     'assets/project-previews/roo/02-bring-your-own-ai.webp',
     'assets/project-previews/roo/03-schedules-and-watches.webp'
   ]
