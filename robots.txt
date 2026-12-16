@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /previews/
 
 Sitemap: https://www.anshulraman.com/sitemap.xml
