@@ -9,7 +9,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const portfolio = (window as any).portfolioV2;
-const { projects, featured, images } = portfolio;
+const { projects, featured, images, gallery } = portfolio;
 
 function useReducedMotion() {
   const [reduced, setReduced] = React.useState(matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -27,7 +27,7 @@ function Landing() {
   return <CinematicLandingIntro reduced={reduced} />;
 }
 
-function ProjectFolder({ item, index, compact = false }: { item: any; index: number; compact?: boolean }) {
+function ProjectFolder({ item, index, compact = false, hidden = false }: { item: any; index: number; compact?: boolean; hidden?: boolean }) {
   const cardRef = React.useRef<HTMLElement>(null);
   const maximumWidth = compact ? 160 : 270;
   const measureRef = React.useRef<HTMLDivElement>(null);
@@ -64,9 +64,9 @@ function ProjectFolder({ item, index, compact = false }: { item: any; index: num
   }, [maximumWidth]);
   const files = React.useMemo(() => [
     { name: 'Case study', meta: item.title, image: images[item.id] },
-    ...project.links.map((link: any) => ({ name: link.label.replace(/\s*[↗→]$/, ''), meta: item.title, href: link.url, image: images[item.id] }))
+    ...project.links.map((link: any, index: number) => ({ name: link.label.replace(/\s*[↗→]$/, ''), meta: item.title, href: link.url, image: gallery?.[item.id]?.[index + 1] || images[item.id] }))
   ], [item.id]);
-  return <article ref={cardRef} className={'v2-project-card' + (compact ? ' v1-mini-project' : '') + (open ? ' folder-open' : '')} aria-labelledby={`v2-title-${item.id}`}>
+  return <article ref={cardRef} hidden={hidden} className={'v2-project-card' + (compact ? ' v1-mini-project' : '') + (open ? ' folder-open' : '')} aria-labelledby={`v2-title-${item.id}`}>
     {!compact && <div className="v2-card-top"><span>{String(index + 1).padStart(2, '0')}</span><span>{item.category}</span></div>}
     <div className="v2-folder-stage" ref={measureRef}>
       <GlassFolder label={item.title} meta={`${files.length} resources`} tone="light" art="none" image={images[item.id]} appear={false}
@@ -100,15 +100,43 @@ function FeaturedProjects() {
     <div className="v2-featured-grid">
       {featured.map((item: any, index: number) => <ProjectFolder key={item.id} item={item} index={index} />)}
     </div>
-    <section className="v1-other-projects" aria-labelledby="v1-other-title">
-      <div className="v1-other-heading">
-        <h3 id="v1-other-title">More projects</h3>
-      </div>
-      <div className="v1-other-grid" data-layout="shelf">
-        {portfolio.additional.map((item: any, index: number) => <ProjectFolder key={item.id} item={item} index={index + featured.length} compact />)}
-      </div>
-    </section>
   </>;
+}
+
+const FILTERS = [
+  ['all', 'All'], ['ai', 'AI'], ['systems', 'Systems'], ['devtools', 'Developer Tools'], ['web', 'Web & Mobile'],
+  ['hardware', 'Hardware'], ['hackathons', 'Hackathons'], ['opensource', 'Open Source'], ['security', 'Security']
+];
+
+function ArchiveProjects({ labs }: { labs: { title: string; text: string } }) {
+  const [filter, setFilter] = React.useState(() => {
+    const wanted = new URLSearchParams(location.search).get('filter');
+    return FILTERS.some(([key]) => key === wanted) ? wanted! : 'all';
+  });
+  const items: any[] = portfolio.additional;
+  const shown = (item: any) => filter === 'all' || item.cats.includes(filter);
+  const choose = (key: string) => {
+    setFilter(key);
+    const url = new URL(location.href);
+    if (key === 'all') url.searchParams.delete('filter'); else url.searchParams.set('filter', key);
+    history.replaceState(history.state, '', url);
+  };
+  const shelf = (lab: boolean) => <div className="v1-other-grid" data-layout="shelf">
+    {items.map((item, index) => item.lab === lab && <ProjectFolder key={item.id} item={item} index={index + featured.length} compact hidden={!shown(item)} />)}
+  </div>;
+  const count = items.filter(shown).length;
+  return <div className="v1-other-projects">
+    <div className="archive-filters" role="group" aria-label="Filter the archive">
+      {FILTERS.map(([key, label]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => choose(key)}>{label}</button>)}
+    </div>
+    <p className="archive-count" role="status">{count} {count === 1 ? 'project' : 'projects'} shown</p>
+    {shelf(false)}
+    <div className="v1-other-labs" hidden={!items.some(item => item.lab && shown(item))}>
+      <h3>{labs.title}</h3>
+      <p>{labs.text}</p>
+      {shelf(true)}
+    </div>
+  </div>;
 }
 
 class ComponentBoundary extends React.Component<React.PropsWithChildren<{ fallback: string }>, { failed: boolean }> {
@@ -131,6 +159,14 @@ function mount() {
   host.id = 'v2Featured';
   showcase.before(host);
   createRoot(host).render(<ComponentBoundary fallback=""><FeaturedProjects /></ComponentBoundary>);
+  const list = document.querySelector('#compact-list');
+  if (list) {
+    const archive = document.createElement('div');
+    archive.id = 'v2Archive';
+    list.before(archive);
+    const labs = { title: list.querySelector('.compact-group h3')?.textContent || '', text: list.querySelector('.compact-group p')?.textContent || '' };
+    createRoot(archive).render(<ComponentBoundary fallback=""><ArchiveProjects labs={labs} /></ComponentBoundary>);
+  }
   document.fonts.ready.then(() => requestAnimationFrame(startReferenceMotion));
 }
 // The classic scripts populate the original data and dialogs first.

@@ -4,14 +4,17 @@
 <base href="/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Anshul Raman | Software Engineer &amp; Founder</title>
-<meta name="description" content="Anshul Raman, Computer Science student at the University of Cincinnati and founder of Batch. Building distributed systems, AI infrastructure, developer tools and software products, from compilers to native applications and self-managed cloud infrastructure." />
+<title>Anshul Raman | Engineer &amp; Builder</title>
+<meta name="description" content="Anshul Raman is a Computer Science student in the University Honors Program at the University of Cincinnati, former founding engineer and independent builder exploring artificial intelligence, software systems and interesting engineering problems." />
 <link rel="canonical" href="https://www.anshulraman.com/">
 <meta name="author" content="Anshul Raman" />
-<meta property="og:title" content="Anshul Raman | Software Engineer &amp; Founder" />
-<meta property="og:description" content="Anshul Raman, Computer Science student at the University of Cincinnati and founder of Batch. Building distributed systems, AI infrastructure, developer tools and software products, from compilers to native applications and self-managed cloud infrastructure." />
+<meta property="og:title" content="Anshul Raman | Engineer &amp; Builder" />
+<meta property="og:description" content="Anshul Raman is a Computer Science student in the University Honors Program at the University of Cincinnati, former founding engineer and independent builder exploring artificial intelligence, software systems and interesting engineering problems." />
 <meta property="og:type" content="profile" />
 <meta property="og:image" content="favicon.jpeg" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Anshul Raman | Engineer &amp; Builder" />
+<meta name="twitter:description" content="Anshul Raman is a Computer Science student in the University Honors Program at the University of Cincinnati, former founding engineer and independent builder exploring artificial intelligence, software systems and interesting engineering problems." />
 <meta name="theme-color" content="#ff611a" />
 <!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
@@ -534,7 +537,7 @@ body.menu-open { overflow:hidden; }
 
 .stack-grid {
   display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(82px, 1fr));
+  grid-template-columns:repeat(auto-fill, minmax(96px, 1fr));
   gap:10px;
   perspective:900px;
   perspective-origin:50% 50%;
@@ -550,18 +553,16 @@ body.menu-open { overflow:hidden; }
   border-radius:14px;
   aspect-ratio:1 / 1;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:8px; padding:10px 6px;
+  gap:8px; padding:10px 3px;
   cursor:default;
   transform-style:preserve-3d;
   transform:rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
   transition:transform .12s linear, border-color .35s, box-shadow .35s, background .35s;
   overflow:hidden;
   isolation:isolate;
-  opacity:0;
-  animation:tileIn .6s cubic-bezier(.2,.8,.2,1) forwards;
-  animation-delay:var(--d, 0ms);
+  animation:tileIn .6s cubic-bezier(.2,.8,.2,1);
 }
-@keyframes tileIn { to { opacity:1; } }
+@keyframes tileIn { from { opacity:0; } }
 
 .ic-tile::before {
   content:''; position:absolute; inset:-1px;
@@ -590,7 +591,7 @@ body.menu-open { overflow:hidden; }
 .ic-tile .icon {
   width:30px; height:30px;
   position:relative; z-index:1;
-  background:var(--d, #fff);
+  background:var(--c, #fff);
   -webkit-mask-image:var(--icon-url);
   mask-image:var(--icon-url);
   -webkit-mask-size:contain;
@@ -606,15 +607,15 @@ body.menu-open { overflow:hidden; }
   filter:drop-shadow(0 0 12px var(--c)) drop-shadow(0 0 4px var(--c));
   transform:scale(1.2) rotate(-4deg) translateZ(20px);
 }
-.ic-tile span {
-  font-family:var(--mono); font-size:9.5px; letter-spacing:.04em;
+.ic-tile>span {
+  font-family:var(--mono); font-size:10.5px; letter-spacing:-.02em;
   color:rgba(255,255,255,.78);
   text-align:center; line-height:1.1;
   position:relative; z-index:1;
   transition:color .3s, transform .3s;
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;
+  overflow-wrap:anywhere; text-wrap:balance; max-width:100%;
 }
-.ic-tile:hover span { color:#fff; transform:translateZ(15px); }
+.ic-tile:hover>span { color:#fff; transform:translateZ(15px); }
 
 /* ───────── EDUCATION ───────── */
 .edu-section { padding:120px 6vw 80px; }
@@ -766,7 +767,7 @@ footer {
 
 /* ───────── RESPONSIVE ───────── */
 @media (max-width:1024px) {
-  .stack-grid { grid-template-columns:repeat(auto-fill, minmax(76px, 1fr)); gap:8px; }
+  .stack-grid { grid-template-columns:repeat(auto-fill, minmax(90px, 1fr)); gap:8px; }
   .edu-grid { grid-template-columns:1fr; }
   .tracks { grid-template-columns:repeat(2, 1fr); }
   .track.featured { grid-column:1 / -1; }
@@ -855,10 +856,10 @@ footer {
 
   /* skills stack — denser on phones */
   .skills-intro { font-size:14.5px; margin-bottom:22px; line-height:1.55; }
-  .stack-grid { grid-template-columns:repeat(auto-fill, minmax(64px, 1fr)); gap:6px; perspective:600px; }
+  .stack-grid { grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:6px; perspective:600px; }
   .ic-tile { padding:7px 4px; gap:5px; border-radius:11px; }
   .ic-tile .icon { width:22px; height:22px; }
-  .ic-tile span { font-size:8px; letter-spacing:0; }
+  .ic-tile>span { font-size:10px; }
   .ic-tile:hover { transform:translateY(-2px) scale(1.05); }
   .ic-tile:hover .icon { transform:scale(1.1); }
   .ic-tile::after { display:none; } /* skip the shine sweep — feels jittery on mobile */
@@ -937,6 +938,80 @@ footer {
   .track:hover { transform:translateY(-2px); }
 }
 .case-shot{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(127,127,127,.25);margin:14px 0 30px}
+/* ───────── CONTENT UPDATE: new sections, hooks, skill groups ───────── */
+.hero-tagline { font-weight:300; font-size:clamp(28px, 3.4vw, 54px); line-height:1.12; letter-spacing:-.035em; max-width:17em; color:var(--orange); text-wrap:balance; }
+.section-h:has(+.section-sub) { margin-bottom:22px; }
+.section-h, .about-h { text-wrap:balance; }
+.section-sub { font-size:clamp(17px, 1.6vw, 21px); line-height:1.5; max-width:60ch; margin-bottom:48px; color:var(--ink-2); text-wrap:pretty; }
+:is(.work-section, .exp-section) .section-sub { color:rgba(255,255,255,.72); position:relative; }
+.archive-section { padding-top:120px; border-top:0; }
+.build-section { padding-bottom:110px; }
+.building-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.building-card { display:flex; flex-direction:column; min-width:0; background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px 20px 16px; }
+.building-card img { display:block; width:100%; height:auto; aspect-ratio:2/1; object-fit:cover; border-radius:10px; background:#eee; }
+.building-label, .note-source { font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#b8410a; margin:20px 0 8px; }
+.building-card h3 { font-weight:600; font-size:30px; line-height:1.1; letter-spacing:-.025em; margin-bottom:10px; }
+.building-card p { font-size:15.5px; line-height:1.55; color:var(--ink-2); max-width:54ch; text-wrap:pretty; }
+.building-card .building-hook { font-size:19px; line-height:1.35; color:var(--ink); margin-bottom:8px; }
+.building-links { margin-top:auto; padding-top:12px; }
+.building-links, .note-links { display:flex; flex-wrap:wrap; gap:2px 22px; }
+:is(.building-links, .note-links) a { display:inline-flex; align-items:center; gap:6px; min-height:44px; font-weight:600; font-size:14px; text-decoration:underline; text-decoration-color:var(--orange); text-underline-offset:5px; }
+:is(.building-links, .note-links) a:hover { color:#b8410a; }
+.track { align-self:stretch; }
+.track .hook { display:block; font-weight:600; font-size:1.12em; line-height:1.4; margin-bottom:8px; color:#fff; text-wrap:pretty; }
+.track-d { opacity:.86; }
+.compact-row .row-hook { display:block; }
+.compact-row .row-meta { display:block; margin-top:3px; font-size:.88em; opacity:.7; }
+.compact-group { padding:48px 0 22px; color:#fff; }
+.compact-group h3 { font-weight:300; font-size:clamp(26px, 2.8vw, 38px); letter-spacing:-.03em; line-height:1.1; }
+.compact-group p { margin-top:12px; max-width:65ch; font-size:15.5px; line-height:1.6; color:rgba(255,255,255,.72); }
+.exp-more-group { margin-top:26px; }
+.exp-more-title { font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.62); margin-bottom:8px; }
+.exp-more { border-top:1px solid rgba(255,255,255,.14); }
+.exp-more:last-child { border-bottom:1px solid rgba(255,255,255,.14); }
+.exp-more>summary { display:flex; flex-wrap:wrap; align-items:center; gap:2px 12px; min-height:52px; padding:8px 34px 8px 0; position:relative; cursor:pointer; list-style:none; color:rgba(255,255,255,.7); }
+.exp-more>summary::-webkit-details-marker { display:none; }
+.exp-more>summary b { color:#fff; font-size:17px; }
+.exp-more>summary::after { content:'+'; position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:22px; color:var(--orange); }
+.exp-more[open]>summary::after { content:'\2212'; }
+.exp-more>.exp-pts { padding:6px 0 22px; }
+.edu-honors { display:flex; flex-direction:column; gap:4px; margin:0 0 20px; padding:16px 18px; border-left:3px solid var(--orange); background:var(--orange-soft); }
+.edu-honors strong { font-size:22px; line-height:1.2; letter-spacing:-.02em; color:#b8410a; }
+.edu-honors span { font-size:13px; color:var(--ink-2); }
+.edu-deg { line-height:1.8; }
+.honors-heading { font-weight:600; font-size:24px; line-height:1.2; letter-spacing:-.02em; margin-bottom:14px; text-wrap:balance; }
+.notes-list { list-style:none; border-top:1px solid var(--line); }
+.notes-list li { display:grid; grid-template-columns:190px minmax(0, 1.2fr) minmax(0, 1fr); gap:6px 32px; align-items:baseline; padding:20px 0; border-bottom:1px solid var(--line); }
+.note-source { margin:0; }
+.notes-list h3 { font-weight:500; font-size:20px; line-height:1.3; letter-spacing:-.015em; text-wrap:pretty; }
+.notes-next { margin-top:22px; max-width:70ch; font-size:14.5px; color:var(--ink-3); }
+#contact .lede { max-width:600px; margin-bottom:18px; }
+#contact .lede+.lede { margin-bottom:44px; }
+.case-shot, .modal-body .case-shot { display:block; width:100%; height:auto; }
+.case-jump { color:var(--orange); text-decoration:underline; text-underline-offset:4px; }
+.modal-oneliner b:first-child { display:block; margin-bottom:8px; }
+.modal-body p { text-wrap:pretty; }
+.stack-group+.stack-group { margin-top:32px; }
+.stack-group-h { font-family:var(--mono); font-weight:400; font-size:13px; letter-spacing:.04em; color:rgba(255,255,255,.7); margin-bottom:14px; }
+button.ic-tile { cursor:pointer; width:100%; background-image:radial-gradient(circle at calc(100% - 10px) 10px, var(--orange) 2.5px, transparent 3px), linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); }
+button.ic-tile[aria-expanded=true] { border-color:var(--c); box-shadow:0 0 0 1px var(--c) inset; }
+.icon-mark { position:relative; z-index:1; display:grid; place-items:center; height:30px; font-family:var(--mono); font-style:normal; font-size:20px; letter-spacing:-.06em; line-height:1; color:var(--c); }
+.stack-used { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; }
+.stack-used[hidden] { display:none; }
+.stack-used-h { font-size:14px; color:rgba(255,255,255,.78); margin-right:6px; }
+.stack-used :is(button, a) { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:1px solid rgba(255,255,255,.28); border-radius:99px; font-size:14px; color:#fff; }
+.stack-used :is(button, a):hover { border-color:var(--orange); background:rgba(255,97,26,.14); }
+:is(.track, .ic-tile, .stack-used button, .stack-used a, .exp-more>summary, .case-jump, .building-links a, .note-links a):focus-visible { outline:3px solid var(--orange); outline-offset:3px; }
+@media (max-width:900px) {
+  .building-grid { grid-template-columns:1fr; }
+  .notes-list li { grid-template-columns:1fr; }
+}
+@media (max-width:768px) {
+  .section-sub { margin-bottom:30px; }
+  .archive-section { padding-top:64px; }
+  .exp-more>summary b { flex-basis:100%; }
+}
+@media (prefers-reduced-motion:reduce) { .ic-tile { animation:none; } }
 </style>
 <link rel="stylesheet" href="portfolio-switch.css?v=phone-audit">
 <script src="portfolio-switch.js"></script>
@@ -953,9 +1028,10 @@ footer {
       <span>Anshul Raman</span>
     </a>
     <div class="tab-links">
-      <a href="/portfolio/v2.html#about">About</a>
-      <a href="/portfolio/v2.html#experience">Experience</a>
       <a href="/portfolio/v2.html#work">Projects</a>
+      <a href="/portfolio/v2.html#experience">Experience</a>
+      <a href="/portfolio/v2.html#about">About</a>
+      <a href="/portfolio/v2.html#archive">Archive</a>
       <a href="/portfolio/v2.html#skills">Skills</a>
       <a href="/portfolio/v2.html#education">Education</a>
       <a href="/portfolio/v2.html#community">Community</a>
@@ -971,9 +1047,10 @@ footer {
 <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
   <ul>
     <li><a href="/portfolio/v2.html#hero" data-nav="hero">Home</a></li>
-    <li><a href="/portfolio/v2.html#about" data-nav="about">About</a></li>
-    <li><a href="/portfolio/v2.html#experience" data-nav="experience">Experience</a></li>
     <li><a href="/portfolio/v2.html#work" data-nav="work">Projects</a></li>
+    <li><a href="/portfolio/v2.html#experience" data-nav="experience">Experience</a></li>
+    <li><a href="/portfolio/v2.html#about" data-nav="about">About</a></li>
+    <li><a href="/portfolio/v2.html#archive" data-nav="archive">Archive</a></li>
     <li><a href="/portfolio/v2.html#skills" data-nav="skills">Skills</a></li>
     <li><a href="/portfolio/v2.html#education" data-nav="education">Education</a></li>
     <li><a href="/portfolio/v2.html#community" data-nav="community">Community</a></li>
@@ -987,22 +1064,18 @@ footer {
 <!-- ════════ HERO ════════ -->
 <section class="hero" id="hero">
   <div class="hero-text">
-    <div class="hero-kicker"><div class="hero-eyebrow">CS · University of Cincinnati · Co-op Summer 2027</div></div>
-    <h1 class="hero-h">
-      <b>Anshul Raman</b><br>
-      writes software with<br>
-      an adversarial lens,<br>
-      <span class="accent">studying how systems break.</span>
-    </h1>
-    <p class="hero-letterspaced">Founder at Batch and former Founding Engineer at OpenPrem. My work spans distributed systems, AI runtimes, programming languages, developer tools and the infrastructure that keeps them running.</p>
+    <div class="hero-kicker"><div class="hero-eyebrow">CS · University of Cincinnati · Open to Summer 2027 opportunities</div></div>
+    <h1 class="hero-h"><b>Anshul Raman</b></h1>
+    <p class="hero-tagline">I take &ldquo;someone should build that&rdquo; a little too personally.</p>
+    <p class="hero-letterspaced">I'm a Computer Science student, former founding engineer and someone who has a hard time leaving an interesting problem alone. I build software, experiment with AI and occasionally turn a minor inconvenience into an entire engineering project.</p>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-val">3.68</div><div class="stat-label">Fall 2025 GPA</div></div>
       <div class="stat"><div class="stat-val">30<em>+</em></div><div class="stat-label">Projects</div></div>
-      <div class="stat"><div class="stat-val">2</div><div class="stat-label">Scholarships</div></div>
-      <div class="stat"><div class="stat-val">#1</div><div class="stat-label">District Tennis</div></div>
+      <div class="stat"><div class="stat-val">4</div><div class="stat-label">Hackathon Awards</div></div>
+      <div class="stat"><div class="stat-val">5</div><div class="stat-label">Operating Systems, Flick</div></div>
+      <div class="stat"><div class="stat-val">150<em>+</em></div><div class="stat-label">Tools, ARIA</div></div>
     </div>
     <div class="hero-bottom">
-      <a class="btn-orange" href="/portfolio/v2.html#work">Browse the projects ⌬</a>
+      <a class="btn-orange" href="/portfolio/v2.html#work">See what I've been building ⌬</a>
     </div>
   </div>
   <div class="hero-photo" id="heroPhoto" aria-hidden="true">
@@ -1013,39 +1086,87 @@ footer {
   </div>
 </section>
 
-<!-- ════════ ABOUT ════════ -->
-<section class="section-pad" id="about">
-  <div class="section-eyebrow"><span class="glyph">⌬</span> About</div>
-  <h2 class="about-h">A little <em>about</em> me</h2>
-
-  <div class="about-body">
-    <p>I enjoy taking ideas from ambiguity to implementation. I'm drawn to problems where engineering and product thinking overlap, where I can define what needs to be built, understand the systems behind it and take ownership of turning an idea into something that works. I like being involved in the decisions that shape a product, from its underlying architecture to the experience it delivers.</p>
-
-    <p><strong>I'm a sophomore at the University of Cincinnati</strong> studying Computer Science, <span class="accent">Founder at Batch and former Founding Engineer at OpenPrem.</span> My work spans distributed computing, compiler engineering, AI infrastructure, developer tooling and product development. I'm interested in building systems that are technically ambitious, reliable in operation and useful to the people interacting with them.</p>
-
-    <p>My method is short feedback loops: <strong>prototype, validate, break, harden.</strong> I prefer testing assumptions through working implementations, investigating failures early and using what I learn to improve both the product and its underlying architecture. I approach engineering as a responsibility that continues after release, with attention to security, reliability, observability, deployment and long term maintainability. Building something is only the beginning; keeping it useful and dependable is part of the work.</p>
-
-    <p>Outside the terminal, <strong>I used to play tennis at the national level back in India</strong>, reaching the top 150 on the All India Tennis Association circuit. I still play tennis at UC, and I'll happily lose to you at badminton, cricket, soccer or volleyball. On campus, I'm involved with Tennis Club, Bearcat Tech Innovators, IEEE, AAEO, UC Robotics and the AI Society.</p>
+<!-- ════════ CURRENTLY BUILDING ════════ -->
+<section class="section-pad build-section" id="building">
+  <div class="section-eyebrow"><span class="glyph">⌬</span> Currently Building</div>
+  <h2 class="section-h">Currently down these <em>rabbit holes.</em></h2>
+  <p class="section-sub">Some projects are finished. Some are ongoing. Some have simply escaped their original scope.</p>
+  <div class="building-grid">
+  <article class="building-card">
+  <img src="portfolio/assets/project-previews/flick/01-tell-your-computer.webp" width="1280" height="640" alt="Flick artwork: telling a computer what to do" loading="lazy" decoding="async"/>
+  <div class="building-label">Currently building · Open source</div>
+  <h3>Flick</h3>
+  <p class="building-hook">I didn't want another AI subscription. Things escalated.</p>
+  <p>An open-source computer-use agent connecting phones and computers through natural language.</p>
+  <div class="building-links"><a href="https://flick.anshullabs.com/" target="_blank" rel="noopener">Website <span aria-hidden="true">&#8599;&#65038;</span></a><a href="https://github.com/itsramananshul/flick" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;&#65038;</span></a><a href="https://github.com/itsramananshul/flick/releases/latest" target="_blank" rel="noopener">Latest release <span aria-hidden="true">&#8599;&#65038;</span></a></div>
+  </article>
+  <article class="building-card">
+  <img src="portfolio/assets/project-previews/roo/01-agent-at-work.webp" width="1440" height="810" alt="Roo promotional image: the agent books a hotel while the side panel shows each step" loading="lazy" decoding="async"/>
+  <div class="building-label">Currently building · Open source</div>
+  <h3>Roo</h3>
+  <p class="building-hook">Because paying for another browser subscription wasn't part of my plans either.</p>
+  <p>An open-source AI browser that runs on the AI models, subscriptions and coding agents you already have.</p>
+  <div class="building-links"><a href="https://roo.anshullabs.com/" target="_blank" rel="noopener">Website <span aria-hidden="true">&#8599;&#65038;</span></a><a href="https://github.com/itsramananshul/Roo" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;&#65038;</span></a><a href="https://github.com/itsramananshul/Roo/releases/latest" target="_blank" rel="noopener">Latest release <span aria-hidden="true">&#8599;&#65038;</span></a></div>
+  </article>
   </div>
+</section>
 
-  <div class="about-pills">
-    <span class="about-pill">Distributed Systems</span>
-    <span class="about-pill">Compilers</span>
-    <span class="about-pill">AI Infrastructure</span>
-    <span class="about-pill">Product Engineering</span>
-    <span class="about-pill">Native Apps</span>
-    <span class="about-pill">Cloud Operations</span>
-    <span class="about-pill">Security Engineering</span>
-    <span class="about-pill">Dean's List</span>
-    <span class="about-pill">Co-op Summer 2027</span>
-    <span class="about-pill">Tennis #1 District</span>
+<!-- ════════ PROJECTS ════════ -->
+<section class="work-section" id="work">
+  <div class="section-eyebrow"><span class="glyph">⌬</span> Featured Projects</div>
+  <h2 class="section-h">Things I've actually built. And some that got <b>slightly out of hand.</b></h2>
+
+  <div class="tracks">
+    <button aria-label="Open Flick case study" class="track featured" data-id="flick" type="button">
+    <div class="track-num">TRACK 01 · OPEN SOURCE</div>
+    <div class="track-t">Flick</div>
+    <div class="track-meta"><span>Computer-Use Agent</span><span>·</span><span>5 Operating Systems</span></div>
+    <div class="track-d"><b class="hook">I didn't want another AI subscription. Things escalated.</b> An open-source computer-use agent that lets AI interact with native applications through voice and text, connecting computers and phones across 5 operating systems.</div>
+    <div class="track-cta">Open full case study →</div>
+    </button>
+    <button aria-label="Open Roo case study" class="track" data-id="roo" type="button">
+    <div class="track-num">TRACK 02 · OPEN SOURCE</div>
+    <div class="track-t">Roo</div>
+    <div class="track-meta"><span>AI Browser</span><span>·</span><span>Bring Your Own AI</span></div>
+    <div class="track-d"><b class="hook">I wanted an AI browser without another AI subscription. So I built one.</b> An open-source Chromium-based AI browser that lets users automate the web using existing AI subscriptions, API providers, installed coding agents or locally running models.</div>
+    <div class="track-cta">Open full case study →</div>
+    </button>
+    <button aria-label="Open ARIA case study" class="track" data-id="aria" type="button">
+    <div class="track-num">TRACK 03 · PERSONAL PROJECT</div>
+    <div class="track-t">ARIA</div>
+    <div class="track-meta"><span>Personal AI Operating System</span><span>·</span><span>Independent Engineering</span></div>
+    <div class="track-d"><b class="hook">I got tired of explaining myself to AI. So I gave it a memory.</b> A persistent personal AI operating system connecting memory, 150+ tools, desktop applications, messaging, voice and custom embedded hardware.</div>
+    <div class="track-cta">Open full case study →</div>
+    </button>
+    <button aria-label="Open Chalk case study" class="track" data-id="chalk" type="button">
+    <div class="track-num">TRACK 04 · HACKNITE 2026</div>
+    <div class="track-t">Chalk</div>
+    <div class="track-meta"><span>Interactive STEM Learning</span><span>·</span><span>Best Use of the Google Gemini API</span></div>
+    <div class="track-d"><b class="hook">Physics equations are slightly less terrifying when you can play with them.</b> An interactive STEM notebook that turns mathematics, physics and chemistry questions into worked derivations, adjustable 3D simulations and narrated explanations.</div>
+    <div class="track-cta">Open full case study →</div>
+    </button>
+    <button aria-label="Open Gaslight Maps case study" class="track" data-id="gaslight" type="button">
+    <div class="track-num">TRACK 05 · MAKEUC 2026</div>
+    <div class="track-t">Gaslight Maps</div>
+    <div class="track-meta"><span>Disaster Response Mapping</span><span>·</span><span>MLH Best Use of Vultr</span></div>
+    <div class="track-d"><b class="hook">A map should know when it doesn't know.</b> A disaster response mapping system combining aerial imagery, field observations and evidence-aware graph routing to identify potentially usable paths through changing environments.</div>
+    <div class="track-cta">Open full case study →</div>
+    </button>
+    <button aria-label="Open AllCode case study" class="track" data-id="allcode" type="button">
+    <div class="track-num">TRACK 06 · OPEN SOURCE</div>
+    <div class="track-t">AllCode</div>
+    <div class="track-meta"><span>Developer Tooling</span><span>·</span><span>One Task, Any Agent</span></div>
+    <div class="track-d"><b class="hook">My coding agents needed to learn how to share.</b> An open-source terminal workspace that carries a coding conversation across different AI coding agents without forcing developers to restart the task.</div>
+    <div class="track-cta">Open full case study →</div>
+    </button>
   </div>
 </section>
 
 <!-- ════════ EXPERIENCE ════════ -->
 <section class="exp-section" id="experience">
-  <div class="section-eyebrow"><span class="glyph">⌬</span> Experience · Session log</div>
-  <h2 class="section-h">Where I've <em>shown up.</em></h2>
+  <div class="section-eyebrow"><span class="glyph">⌬</span> Experience</div>
+  <h2 class="section-h">Things I've done <em>professionally.</em></h2>
+  <p class="section-sub">Occasionally, people have trusted me to build things that weren't just my own side projects.</p>
 
   <div class="exp-timeline">
     <div class="exp-card live">
@@ -1060,203 +1181,210 @@ footer {
     </div>
     <div class="exp-role">Founding Engineer</div>
     <ul class="exp-pts">
-    <li><strong>PanDOS:</strong> Led platform engineering from August, coordinating product, networking and deployment teams. Defined the roadmap and application architecture for PanDOS, an integrated computing platform for managing distributed networks and applications.</li>
-    <li><strong>Developer platform:</strong> Designed a capability registry with discovery, publishing, installation and configuration workflows; established reusable application modules and consistent integration standards for developers.</li>
-    <li><strong>SolFlow:</strong> Conceived and built a visual programming environment for connecting devices such as factory cameras and robotic arms. Wrote the SOL compiler in Rust and brought its virtual machine into the browser so diagrams and code share one execution model.</li>
-    <li>Engineered two-way conversion between written programs and visual workflows, with diagnostics tracing failures to exact source lines. Reduced sample workflow creation from 45 minutes to under 10, backed by approximately 500 automated tests.</li>
-    <li>Built a workflow execution service with scheduling, cancellation, saved state and device connectors, so workflows created in SolFlow run on the real network instead of remaining diagrams.</li>
-    <li><strong>Relix:</strong> Developed a distributed AI agent platform with approval controls, signed actions and audit records. Reduced unsafe execution risk by 28% in internal policy tests and cut local setup from 30 minutes to under three; delivered signed releases for five operating system and processor targets.</li>
-    <li>Ran two adversarial security audits of the Relix codebase that surfaced 1,052 and 1,206 defects, then led remediation covering credentials, authorization and software supply chain integrity.</li>
-    <li>Shipped Relix as a single binary Windows deployment spanning 14 Rust crates, 90 API routes and 46 versioned releases.</li>
-    <li>Built a 37 page management console with secure sign in, access controls and live network monitoring; developed seven connected manufacturing applications across 15 demonstration deployments, exposing 102 network capabilities.</li>
-    <li>Coordinated installation, testing and integration readiness for a Fortune 25 enterprise client; designed demonstrations of manufacturing operations, interoperability and automated recovery from network failures.</li>
+    <li>Built a visual programming environment for distributed systems, implementing a compiler in Rust and a WebAssembly bytecode VM with bidirectional conversion between visual workflows and source code; reduced sample workflow development from 45 to under 10 minutes, backed by approximately 500 automated tests.</li>
+    <li>Developed a distributed AI agent runtime in Rust, comprising 14 crates and 90 API routes, with deterministic authorization, signed approvals and process isolation; reduced local deployment time from 30 to under 3 minutes through single-binary deployment and unsafe execution risk by 28% in internal policy tests.</li>
+    <li>Designed the application architecture for a peer-to-peer distributed computing platform, establishing reusable interfaces and integration standards for network capabilities, application orchestration and developer services.</li>
+    <li>Conducted adversarial security audits and remediated vulnerabilities across authorization, credential management, execution isolation and software supply chain integrity; implemented automated security validation and signed releases across 5 platform targets.</li>
+    <li>Developed an enterprise management platform and 7 industrial applications supporting 15 deployments and 102 network capabilities, integrating OIDC/SAML SSO, RBAC, network topology visualization and real-time observability for demonstrations and integration with a Fortune 25 client.</li>
     </ul>
+    <div class="exp-more-group">
+    <div class="exp-more-title">The products behind that work</div>
+    <details class="exp-more"><summary><b>SolFlow</b> <span>visual programming environment</span></summary><ul class="exp-pts">
+    <li>Conceived and built the environment for connecting devices such as factory cameras and robotic arms.</li>
+    <li>Wrote the SOL compiler in Rust and brought its bytecode VM into the browser through WebAssembly, so diagrams and code share one execution model.</li>
+    <li>Engineered two-way conversion between written programs and visual workflows, with structured diagnostics that trace failures to exact source lines.</li>
+    <li>Built a workflow execution service with scheduling, cancellation, saved state and device connectors, so workflows run on the real network instead of remaining diagrams.</li>
+    </ul></details>
+    <details class="exp-more"><summary><b>Relix</b> <span>distributed AI agent runtime</span></summary><ul class="exp-pts">
+    <li>Deterministic authorization decides what an agent may do, with signed approvals for sensitive actions and an audit record of what happened.</li>
+    <li>Agents run in isolated processes, with careful handling of credentials.</li>
+    <li>Security audits were followed by remediation covering credentials, authorization and software supply chain integrity.</li>
+    <li>Shipped as a single-binary Windows deployment, with signed releases for five operating system and processor targets.</li>
+    </ul></details>
+    <details class="exp-more"><summary><b>PanDOS</b> <span>peer-to-peer computing platform</span></summary><ul class="exp-pts">
+    <li>PanDOS was a team product. My part was the application architecture and the standards that applications are built against.</li>
+    <li>Designed a capability registry with discovery, publishing, installation and configuration workflows.</li>
+    <li>Established reusable application modules and consistent integration standards for developers.</li>
+    </ul></details>
     </div>
-
-    <div class="exp-card live">
-    <img class="exp-logo" src="assets/batch-logo.svg" alt="Batch logo" width="48" height="48" loading="lazy" />
-    <div class="exp-head">
-    <span class="exp-period">Jul 2026 → Now</span>
-    <span class="exp-org"><a href="https://batchcampus.com" rel="noopener" target="_blank">Batch</a> · Cincinnati, Ohio, USA</span>
-    </div>
-    <div class="exp-role">Founder</div>
-    <ul class="exp-pts">
-    <li>Founded a verified student network focused on US universities, improving access to peers, mentors and campus opportunities. Investigated student markets in the US and India, with detailed research covering 180 Indian campuses.</li>
-    <li>Engineered a live web application, native iOS beta and Android test build on one independently managed backend; established shared authorization rules so student data remains protected consistently across all clients.</li>
-    <li>Designed institutional email and document verification, with private evidence review and malware screening. Built messaging, campus communities, events, mentorship, marketplace and roommate discovery around verified identities.</li>
-    <li>Developed a personalized feed that combines relevant posts with discovery of unfamiliar communities, diversifies recommendations and limits distribution of reported content to support healthier campus interactions.</li>
-    <li>Engineered Batch Drop for encrypted file transfers across devices and built a separate support and moderation workspace for verification cases, appeals and auditable decisions.</li>
-    <li>Established release controls, automated database recovery checks and production monitoring; the launch readiness report recorded 19,108 passing tests and zero failures.</li>
-    <li>Built searchable campus discovery from imported Indian and US university directories.</li>
-    <li>Presented Batch at UC Startup Weekend in November 2026, developing its market positioning and business model; pitch records reported 70 waitlist signups from over 500 link clicks.</li>
-    </ul>
     </div>
 
     <div class="exp-card live">
     <img class="exp-logo" src="assets/revolutionuc-logo.jpg" alt="RevolutionUC logo" width="48" height="48" loading="lazy" />
     <div class="exp-head">
     <span class="exp-period">Sep 2026 → Oct 2026</span>
-    <span class="exp-org"><a href="https://www.linkedin.com/company/86806987/" target="_blank" rel="noopener">RevolutionUC</a> · Cincinnati, Ohio, USA · Hybrid</span>
+    <span class="exp-org"><a href="https://www.linkedin.com/company/86806987/" rel="noopener" target="_blank">RevolutionUC</a> · Cincinnati, Ohio, USA · Hybrid</span>
     </div>
     <div class="exp-role">Web Team Organizer</div>
     <ul class="exp-pts">
-    <li>Building and maintaining the web platform for the University of Cincinnati's student-run hackathon, serving registration and event operations for hundreds of attendees, organizers, judges and sponsors.</li>
+    <li>Worked on the web platform behind the University of Cincinnati's student-run hackathon, supporting registration and event operations for attendees, organizers, judges and sponsors.</li>
+    <li>Building software for people who also build software is a particularly effective way to discover bugs.</li>
     </ul>
     </div>
   </div>
 </section>
 
-<!-- ════════ PROJECTS ════════ -->
-<section class="work-section" id="work">
-  <div class="section-eyebrow"><span class="glyph" style="color:var(--orange)">⌬</span>Selected Projects · TRACKS</div>
-  <h2 class="section-h">Things I've <b>actually built.</b></h2>
+<!-- ════════ ABOUT ════════ -->
+<section class="section-pad" id="about">
+  <div class="section-eyebrow"><span class="glyph">⌬</span> About</div>
+  <h2 class="about-h">A little about the person <em>behind the repositories.</em></h2>
 
-  <div class="tracks">
-    <button aria-label="Open ARIA case study" class="track featured" data-id="aria" type="button">
-    <div class="track-num">TRACK 01 · FEATURED</div>
-    <div class="track-t">ARIA</div>
-    <div class="track-meta"><span>Personal AI Operating System</span><span>·</span><span>Independent Engineering</span></div>
-    <div class="track-d">An independently engineered personal AI system with persistent memory, more than 150 tools, supervised execution and interfaces across messaging, web, voice and wearable hardware. Built to preserve context across the tools I use every day and turn requests into controlled, verifiable actions.</div>
-    <div class="track-cta">Open full case study →</div>
-    </button>
-    <button aria-label="Open Roo case study" class="track" data-id="roo" type="button">
-    <div class="track-num">TRACK 02 · OPEN SOURCE</div>
-    <div class="track-t">Roo</div>
-    <div class="track-meta"><span>AI Browser</span><span>·</span><span>Bring Your Own AI</span></div>
-    <div class="track-d">A free, open-source AI browser for Mac and Windows, built on Chromium. Tell the agent in the side panel what you need and it reads pages, clicks, fills things in and hands back the result, running on the AI you already pay for.</div>
-    <div class="track-cta">Open case study →</div>
-    </button>
-    <button aria-label="Open Chalk case study" class="track" data-id="chalk" type="button">
-    <div class="track-num">TRACK 03 · HACKNITE 2026</div>
-    <div class="track-t">Chalk</div>
-    <div class="track-meta"><span>Computational Education</span><span>·</span><span>Best Use of the Google Gemini API</span></div>
-    <div class="track-d">An interactive STEM notebook that turns mathematics, physics and chemistry questions into worked derivations, adjustable 3D simulations and narrated explanations. Change a variable and explore how the underlying model responds.</div>
-    <div class="track-cta">Open case study →</div>
-    </button>
-    <button aria-label="Open Gaslight Maps case study" class="track" data-id="gaslight" type="button">
-    <div class="track-num">TRACK 04 · MAKEUC 2026</div>
-    <div class="track-t">Gaslight Maps</div>
-    <div class="track-meta"><span>Geospatial Engineering</span><span>·</span><span>MLH Best Use of Vultr</span></div>
-    <div class="track-d">A disaster response mapping prototype combining aerial surveys, field observations and evidence-aware walking directions. Built web and native iPhone experiences that communicate where passage has been reported open, blocked or remains uncertain.</div>
-    <div class="track-cta">Open case study →</div>
-    </button>
-    <button aria-label="Open AllCode case study" class="track" data-id="allcode" type="button">
-    <div class="track-num">TRACK 05 · DEVELOPER TOOLING</div>
-    <div class="track-t">AllCode</div>
-    <div class="track-meta"><span>Developer Infrastructure</span><span>·</span><span>Open Source</span></div>
-    <div class="track-d">A terminal workspace that carries a coding conversation across installed agents without forcing developers to restart a task when a model, session or usage limit changes.</div>
-    <div class="track-cta">Open case study →</div>
-    </button>
+  <div class="about-body">
+    <p>I'm Anshul, a Computer Science student in the University Honors Program at the University of Cincinnati.</p>
+    <p>I have a habit of seeing something inconvenient and thinking, &ldquo;Surely I can build something better.&rdquo; Occasionally, I'm right. Occasionally, I end up with another GitHub repository and significantly less sleep.</p>
+    <p>Over the past year, I've built compilers, AI agents, browsers, distributed computing platforms, mobile applications and a personal AI system that I use every day. I've also worked as a founding engineer at OpenPrem, building software for industrial and enterprise environments.</p>
+    <p>I'm particularly excited about AI and the possibilities it opens up, but I don't want to limit myself to a particular technology or domain. I enjoy exploring unfamiliar problems, understanding how things work and figuring out how to make them work better.</p>
+    <p>I like building things from scratch, questioning assumptions and following ideas wherever they lead. Sometimes the result is a useful product. Sometimes it's a very expensive lesson in why the original approach was a bad idea. Both are worth something.</p>
+    <p>Outside technology, I used to play competitive tennis at the national level. I still play at UC, and I'll happily challenge you to badminton, cricket, soccer or volleyball. Whether I win is a separate engineering problem.</p>
+    <p>If you have an interesting problem, there's a decent chance I'll want to hear about it.</p>
   </div>
 
+  <div class="about-pills">
+    <span class="about-pill">Artificial Intelligence</span>
+    <span class="about-pill">Software Engineering</span>
+    <span class="about-pill">Systems Engineering</span>
+    <span class="about-pill">Open Source</span>
+    <span class="about-pill">Product Development</span>
+    <span class="about-pill">Developer Tools</span>
+    <span class="about-pill">Compilers</span>
+    <span class="about-pill">University Honors Program</span>
+    <span class="about-pill">Competitive Tennis</span>
+  </div>
+</section>
+
+<!-- ════════ ARCHIVE ════════ -->
+<section class="work-section archive-section" id="archive">
+  <div class="section-eyebrow"><span class="glyph">⌬</span> Project Archive</div>
+  <h2 class="section-h">The rabbit hole <b>continues.</b></h2>
+  <p class="section-sub">Not everything needs its own dramatic product launch. Here's the rest of the stuff I've been experimenting with.</p>
+
   <div class="compact" id="compact-list">
-    <button aria-label="Open VoxVitals case study" class="compact-row" data-id="voxvitals" type="button"><span class="n">06</span><span class="ttl">VoxVitals</span><span class="stack">Clinical trial monitoring · RevolutionUC 2026 · Two hackathon awards</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open HealthGPS case study" class="compact-row" data-id="healthgps" type="button"><span class="n">07</span><span class="ttl">HealthGPS</span><span class="stack">Digital health · Remote patient monitoring · Cintrifuse hackathon</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open ATLAS case study" class="compact-row" data-id="atlas" type="button"><span class="n">08</span><span class="ttl">ATLAS</span><span class="stack">Identity and access management · OIDC + SAML · 7 applications</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open Self Hosted Cloud case study" class="compact-row" data-id="cloud" type="button"><span class="n">09</span><span class="ttl">Self Hosted Cloud</span><span class="stack">Infrastructure engineering · Linux + Docker + Coolify · Disaster recovery</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open Aria OS case study" class="compact-row" data-id="ariaos" type="button"><span class="n">10</span><span class="ttl">Aria OS</span><span class="stack">Desktop systems · Electron · Windows + macOS releases</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open SpeechLens case study" class="compact-row" data-id="speechlens" type="button"><span class="n">11</span><span class="ttl">SpeechLens</span><span class="stack">Local AI and privacy · Whisper · GPU acceleration</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open Personal AI Programming Tutor case study" class="compact-row" data-id="tutor" type="button"><span class="n">12</span><span class="ttl">Personal AI Programming Tutor</span><span class="stack">Adaptive learning · Conversational C++ instruction</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open ESP8266 Secure Router case study" class="compact-row" data-id="esprouter" type="button"><span class="n">13</span><span class="ttl">ESP8266 Secure Router</span><span class="stack">Embedded networking · WPA2 access point · lwIP NAT</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open EMO Robot case study" class="compact-row" data-id="emo" type="button"><span class="n">14</span><span class="ttl">EMO Robot</span><span class="stack">Robotics and hardware integration · FastAPI + Bluetooth LE</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open HabitFuel case study" class="compact-row" data-id="habitfuel" type="button"><span class="n">15</span><span class="ttl">HabitFuel</span><span class="stack">Personal analytics and wellness · Supabase · ATLAS sign-in</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open LoopIn case study" class="compact-row" data-id="loopin" type="button"><span class="n">16</span><span class="ttl">LoopIn</span><span class="stack">Social computing · Next.js + Supabase · Prototype</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open Keyhole case study" class="compact-row" data-id="keyhole" type="button"><span class="n">17</span><span class="ttl">Keyhole</span><span class="stack">Privacy and credential management · Vaultwarden · Docker</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open UniSpec case study" class="compact-row" data-id="unispec" type="button"><span class="n">18</span><span class="ttl">UniSpec</span><span class="stack">Open source developer tooling · Rust · 2 merged PRs</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open Auriva AI case study" class="compact-row" data-id="auriva" type="button"><span class="n">19</span><span class="ttl">Auriva AI</span><span class="stack">Multi-faith learning · 19 scripture sources · Voice</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open GradIntel case study" class="compact-row" data-id="gradintel" type="button"><span class="n">20</span><span class="ttl">GradIntel</span><span class="stack">Academic planning · Canvas LMS · 45+ students</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open Credix case study" class="compact-row" data-id="credix" type="button"><span class="n">21</span><span class="ttl">Credix</span><span class="stack">Budgeting prototype · Plaid bank sync · Auto-categorization</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open ReachOut case study" class="compact-row" data-id="reachout" type="button"><span class="n">22</span><span class="ttl">ReachOut</span><span class="stack">Cold-outreach engine · Gmail-OAuth send · 4 job boards</span><span class="yr">2026</span><span class="arr">→</span></button>
-    <button aria-label="Open AI Phone Agent case study" class="compact-row" data-id="phone" type="button"><span class="n">23</span><span class="ttl">AI Phone Agent</span><span class="stack">Local voice agent · Twilio + LLaMA + Whisper · $1/mo</span><span class="yr">Mar 2026</span><span class="arr">→</span></button>
-    <button aria-label="Open EV3 Autonomous Robot case study" class="compact-row" data-id="ev3" type="button"><span class="n">24</span><span class="ttl">EV3 Autonomous Robot</span><span class="stack">Autonomous robot · LabVIEW state machine · 45 test runs</span><span class="yr">Spring 2026</span><span class="arr">→</span></button>
-    <button aria-label="Open Python ATM System case study" class="compact-row" data-id="atm" type="button"><span class="n">25</span><span class="ttl">Python ATM System</span><span class="stack">Console banking · file-backed ledger · 3-strike PIN</span><span class="yr">2024</span><span class="arr">→</span></button>
-    <button aria-label="Open Bus Booking System case study" class="compact-row" data-id="bus" type="button"><span class="n">26</span><span class="ttl">Bus Booking System</span><span class="stack">Reservation engine · seat tracking · crash-safe</span><span class="yr">2024</span><span class="arr">→</span></button>
-    <button aria-label="Open AI Medicine Dispenser case study" class="compact-row" data-id="med" type="button"><span class="n">27</span><span class="ttl">AI Medicine Dispenser</span><span class="stack">Prototype · face-verified dosing · caregiver alerts</span><span class="yr">2024</span><span class="arr">→</span></button>
-    <button aria-label="Open RAT &amp; Pen-Test Lab case study" class="compact-row" data-id="rat" type="button"><span class="n">28</span><span class="ttl">RAT &amp; Pen-Test Lab</span><span class="stack">Cross-platform compromise · ethical lab · Metasploit</span><span class="yr">2024</span><span class="arr">→</span></button>
-    <button aria-label="Open Wi-Fi Pen-Test Device case study" class="compact-row" data-id="wifi" type="button"><span class="n">29</span><span class="ttl">Wi-Fi Pen-Test Device</span><span class="stack">Wireless audit · evil-twin AP · ESP8266 + Aircrack-ng</span><span class="yr">2024</span><span class="arr">→</span></button>
-    <button aria-label="Open Phishing Simulation case study" class="compact-row" data-id="phish" type="button"><span class="n">30</span><span class="ttl">Phishing Simulation</span><span class="stack">Phishing workflows · credential harvesting · MFA defense</span><span class="yr">2024</span><span class="arr">→</span></button>
+    <button aria-label="Open Batch case study" class="compact-row" data-id="batch" data-cats="web systems" type="button"><span class="n">07</span><span class="ttl">Batch</span><span class="stack"><span class="row-hook">I tried building a better internet for college students. Turns out building the software is only half the problem.</span><span class="row-meta">Web, iOS and Android · Student verification · Encrypted file transfer</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open VoxVitals case study" class="compact-row" data-id="voxvitals" data-cats="ai web hackathons" type="button"><span class="n">08</span><span class="ttl">VoxVitals</span><span class="stack"><span class="row-hook">Clinical trial check-ins shouldn't feel like homework when you're already unwell.</span><span class="row-meta">Clinical trial monitoring · RevolutionUC 2026 · Two hackathon awards</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open HealthGPS case study" class="compact-row" data-id="healthgps" data-cats="ai web hackathons" type="button"><span class="n">09</span><span class="ttl">HealthGPS</span><span class="stack"><span class="row-hook">Healthcare shouldn't end the moment someone leaves the clinic.</span><span class="row-meta">Digital health · Remote patient monitoring · Cintrifuse hackathon</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open ATLAS case study" class="compact-row" data-id="atlas" data-cats="systems security opensource" type="button"><span class="n">10</span><span class="ttl">ATLAS</span><span class="stack"><span class="row-hook">I had too many accounts across my own applications. Naturally, I built an identity platform.</span><span class="row-meta">Identity and access management · OIDC + SAML · 7 applications</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open Self Hosted Cloud case study" class="compact-row" data-id="cloud" data-cats="systems" type="button"><span class="n">11</span><span class="ttl">Self Hosted Cloud</span><span class="stack"><span class="row-hook">At some point, paying for subscriptions became more annoying than maintaining servers.</span><span class="row-meta">Infrastructure engineering · Linux + Docker + Coolify · Disaster recovery</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open Aria OS case study" class="compact-row" data-id="ariaos" data-cats="ai systems" type="button"><span class="n">12</span><span class="ttl">Aria OS</span><span class="stack"><span class="row-hook">Because my AI assistant apparently needed its own desktop environment.</span><span class="row-meta">Desktop systems · Electron · Windows + macOS releases</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open SpeechLens case study" class="compact-row" data-id="speechlens" data-cats="ai opensource" type="button"><span class="n">13</span><span class="ttl">SpeechLens</span><span class="stack"><span class="row-hook">Your microphone. Your computer. Your transcription.</span><span class="row-meta">Local AI and privacy · Whisper · GPU acceleration</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open Personal AI Programming Tutor case study" class="compact-row" data-id="tutor" data-cats="ai" type="button"><span class="n">14</span><span class="ttl">Personal AI Programming Tutor</span><span class="stack"><span class="row-hook">Apparently, learning programming also had to become a programming project.</span><span class="row-meta">Adaptive learning · Conversational C++ instruction</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open ESP8266 Secure Router case study" class="compact-row" data-id="esprouter" data-cats="hardware systems opensource" type="button"><span class="n">15</span><span class="ttl">ESP8266 Secure Router</span><span class="stack"><span class="row-hook">How much networking can you fit inside a tiny microcontroller?</span><span class="row-meta">Embedded networking · WPA2 access point · lwIP NAT</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open EMO Robot case study" class="compact-row" data-id="emo" data-cats="hardware" type="button"><span class="n">16</span><span class="ttl">EMO Robot</span><span class="stack"><span class="row-hook">The robot already had a personality. I wanted it to have a few more capabilities.</span><span class="row-meta">Robotics and hardware integration · FastAPI + Bluetooth LE</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open HabitFuel case study" class="compact-row" data-id="habitfuel" data-cats="web" type="button"><span class="n">17</span><span class="ttl">HabitFuel</span><span class="stack"><span class="row-hook">I tried to make tracking habits more interesting than forgetting to track them.</span><span class="row-meta">Personal analytics and wellness · Supabase · ATLAS sign-in</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open LoopIn case study" class="compact-row" data-id="loopin" data-cats="web" type="button"><span class="n">18</span><span class="ttl">LoopIn</span><span class="stack"><span class="row-hook">An experiment in making online communities feel a little more connected.</span><span class="row-meta">Social computing · Next.js + Supabase · Prototype</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open Keyhole case study" class="compact-row" data-id="keyhole" data-cats="systems security opensource" type="button"><span class="n">19</span><span class="ttl">Keyhole</span><span class="stack"><span class="row-hook">I wanted a password manager that fit the rest of my self-hosted setup.</span><span class="row-meta">Privacy and credential management · Vaultwarden · Docker</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open UniSpec case study" class="compact-row" data-id="unispec" data-cats="devtools opensource" type="button"><span class="n">20</span><span class="ttl">UniSpec</span><span class="stack"><span class="row-hook">Sometimes the best thing to build is an improvement to something someone else already built.</span><span class="row-meta">Open source developer tooling · Rust · 2 merged PRs</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open Auriva AI case study" class="compact-row" data-id="auriva" data-cats="ai web" type="button"><span class="n">21</span><span class="ttl">Auriva AI</span><span class="stack"><span class="row-hook">An experiment in making complex texts easier to explore through conversation.</span><span class="row-meta">Multi-faith learning · 19 scripture sources · Voice</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open GradIntel case study" class="compact-row" data-id="gradintel" data-cats="ai web" type="button"><span class="n">22</span><span class="ttl">GradIntel</span><span class="stack"><span class="row-hook">Sometimes calculating your GPA is more stressful than the exam itself.</span><span class="row-meta">Academic planning · Canvas LMS · 45+ students</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open Credix case study" class="compact-row" data-id="credix" data-cats="ai web" type="button"><span class="n">23</span><span class="ttl">Credix</span><span class="stack"><span class="row-hook">Understanding where your money went shouldn't require detective work.</span><span class="row-meta">Budgeting prototype · Plaid bank sync · Auto-categorization</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open ReachOut case study" class="compact-row" data-id="reachout" data-cats="web" type="button"><span class="n">24</span><span class="ttl">ReachOut</span><span class="stack"><span class="row-hook">Job applications are already enough work. I wanted to see which parts software could make easier.</span><span class="row-meta">Outreach workflows · Gmail OAuth · 4 job boards</span></span><span class="yr">2026</span><span class="arr">→</span></button>
+    <button aria-label="Open AI Phone Agent case study" class="compact-row" data-id="phone" data-cats="ai" type="button"><span class="n">25</span><span class="ttl">AI Phone Agent</span><span class="stack"><span class="row-hook">What happens when you give an AI a phone number? I wanted to find out.</span><span class="row-meta">Local voice agent · Twilio + LLaMA + Whisper · $1/mo</span></span><span class="yr">Mar 2026</span><span class="arr">→</span></button>
+    <button aria-label="Open EV3 Autonomous Robot case study" class="compact-row" data-id="ev3" data-cats="hardware" type="button"><span class="n">26</span><span class="ttl">EV3 Autonomous Robot</span><span class="stack"><span class="row-hook">The first few prototypes taught us more about what didn't work than what did.</span><span class="row-meta">Autonomous robot · LabVIEW state machine · 45 test runs</span></span><span class="yr">Spring 2026</span><span class="arr">→</span></button>
+    <button aria-label="Open Python ATM System case study" class="compact-row" data-id="atm" data-cats="systems" type="button"><span class="n">27</span><span class="ttl">Python ATM System</span><span class="stack"><span class="row-hook">One of my earlier experiments in making software remember things correctly.</span><span class="row-meta">Console banking · file-backed ledger · 3-strike PIN</span></span><span class="yr">2024</span><span class="arr">→</span></button>
+    <button aria-label="Open Bus Booking System case study" class="compact-row" data-id="bus" data-cats="systems" type="button"><span class="n">28</span><span class="ttl">Bus Booking System</span><span class="stack"><span class="row-hook">Even a small booking system has a surprising number of things that can go wrong.</span><span class="row-meta">Reservation engine · seat tracking · crash-safe</span></span><span class="yr">2024</span><span class="arr">→</span></button>
+    <button aria-label="Open AI Medicine Dispenser case study" class="compact-row" data-id="med" data-cats="hardware ai" type="button"><span class="n">29</span><span class="ttl">AI Medicine Dispenser</span><span class="stack"><span class="row-hook">An early experiment in connecting hardware, software and a practical everyday problem.</span><span class="row-meta">Prototype · identity verification · caregiver notifications</span></span><span class="yr">2024</span><span class="arr">→</span></button>
+    <div class="compact-group"><h3>Security Experiments &amp; Labs</h3><p>Controlled, permission-based learning environments focused on understanding vulnerabilities, defensive controls and security awareness.</p></div>
+    <button aria-label="Open Remote Access Security Lab case study" class="compact-row" data-id="rat" data-cats="security" data-lab="true" type="button"><span class="n">30</span><span class="ttl">Remote Access Security Lab</span><span class="stack"><span class="row-hook">A controlled lab for understanding how remote access software can be abused, and how to defend against it.</span><span class="row-meta">Isolated lab · permission weaknesses · mitigation</span></span><span class="yr">2024</span><span class="arr">→</span></button>
+    <button aria-label="Open Wi-Fi Security Testing Device case study" class="compact-row" data-id="wifi" data-cats="security hardware" data-lab="true" type="button"><span class="n">31</span><span class="ttl">Wi-Fi Security Testing Device</span><span class="stack"><span class="row-hook">A small ESP8266 device for studying how wireless networks hold up under stress.</span><span class="row-meta">ESP8266 · wireless resilience · controlled testing</span></span><span class="yr">2024</span><span class="arr">→</span></button>
+    <button aria-label="Open Phishing Awareness Simulation case study" class="compact-row" data-id="phish" data-cats="security" data-lab="true" type="button"><span class="n">32</span><span class="ttl">Phishing Awareness Simulation</span><span class="stack"><span class="row-hook">A local simulation for studying why phishing works and which defenses help stop it.</span><span class="row-meta">Local simulation · user awareness · MFA defense</span></span><span class="yr">2024</span><span class="arr">→</span></button>
   </div>
 </section>
 
 <!-- ════════ SKILLS ════════ -->
 <section class="skills-section" id="skills">
-  <div class="section-eyebrow"><span class="glyph">⌬</span> Skills · Console</div>
-  <h2 class="section-h">What I actually <em>reach for.</em></h2>
-  <p class="skills-intro">The tools behind the work above, <strong>from languages and frameworks to the infrastructure I run myself.</strong> <kbd>Hover</kbd> any tile.</p>
+  <div class="section-eyebrow"><span class="glyph">⌬</span> Skills</div>
+  <h2 class="section-h">The stuff I <em>build with.</em></h2>
+  <p class="skills-intro"><strong>Not all at once. Usually.</strong> Tiles marked with a dot open the projects where I used them.</p>
 
-  <div class="stack-grid" id="stackGrid"></div>
+  <div id="stackGrid"></div>
 </section>
 
 <!-- ════════ EDUCATION ════════ -->
 <section class="edu-section" id="education">
-  <div class="section-eyebrow"><span class="glyph">⌬</span> Education · Where I'm learning</div>
-  <h2 class="section-h">Where I'm <em>learning.</em></h2>
+  <div class="section-eyebrow"><span class="glyph">⌬</span> Education &amp; Awards</div>
+  <h2 class="section-h">Still a student. <em>Somehow.</em></h2>
 
   <div class="edu-grid">
-    <div class="edu-card">
-      <div class="edu-school">University of Cincinnati</div>
-      <div class="edu-deg">B.S. Computer Science · Graduating May 2030</div>
-      <ul class="edu-pts">
-        <li>Fall 2025 GPA: 3.68 · Dean's List</li>
-        <li>Interests: systems engineering, software engineering, AI infrastructure and security</li>
-        <li>Data Structures · Algorithms · Systems · Security Labs</li>
-        <li>Professional development: AI Ready Ohio (Cincy AI Week, 2026); Anthropic coursework; Google Python coursework</li>
-      </ul>
-    </div>
-    <div class="honors-card">
-      <div class="honors-title">Honors &amp; Awards</div>
-      <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">HackNite 2026</div><div class="honor-desc">Best Use of the Google Gemini API, Chalk.</div></div></div>
-      <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">MakeUC 2026</div><div class="honor-desc">MLH Best Use of Vultr, Gaslight Maps.</div></div></div>
-      <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">RevolutionUC 2026</div><div class="honor-desc">3rd Place, Medpace Clinical Trial Challenge; MLH Best Use of Presage API, VoxVitals.</div></div></div>
-      <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Handshake AI Showcase, 2026</div><div class="honor-desc">VoxVitals selected for the student AI project showcase.</div></div></div>
-      <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Dean's List, Fall 2025</div><div class="honor-desc">Academic excellence, UC College of Engineering and Applied Science.</div></div></div>
-      <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">CEAS International Outreach Scholarship</div><div class="honor-desc">$15,000 per year, renewable.</div></div></div>
-      <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">UC Global Scholarship</div><div class="honor-desc">$1,500 per year, renewable.</div></div></div>
-      <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Gold Medals, 2023</div><div class="honor-desc">National Science Olympiad and National Abacus Competition.</div></div></div>
-      <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">District U-19 Tennis Champion, 2022</div><div class="honor-desc">1st place; ranked in the top 150 nationally by the All India Tennis Association.</div></div></div>
-    </div>
+  <div class="edu-card">
+  <div class="edu-school">University of Cincinnati</div>
+  <div class="edu-deg">College of Engineering and Applied Science<br>B.S. Computer Science · Expected May 2030</div>
+  <div class="edu-honors"><strong>University Honors Program</strong><span>Admitted December 2026</span></div>
+  <ul class="edu-pts">
+  <li>Cumulative GPA: 3.48/4.00</li>
+  <li>Dean's List, Fall 2025</li>
+  <li>CEAS International Outreach Scholarship</li>
+  <li>UC Global Scholarship</li>
+  <li>Professional development: AI Ready Ohio (Cincy AI Week, 2026); Anthropic coursework; Google Python coursework</li>
+  </ul>
+  </div>
+  <div class="honors-card">
+  <h3 class="honors-heading">Proof that some of my experiments actually worked.</h3>
+  <div class="honors-title">Awards &amp; Honors</div>
+  <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">HackNite 2026</div><div class="honor-desc">Best Use of the Google Gemini API, Chalk.</div></div></div>
+  <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">MakeUC 2026</div><div class="honor-desc">MLH Best Use of Vultr, Gaslight Maps.</div></div></div>
+  <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">RevolutionUC 2026</div><div class="honor-desc">3rd Place, Medpace Clinical Trial Challenge; MLH Best Use of Presage API, VoxVitals.</div></div></div>
+  <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Handshake AI Showcase 2026</div><div class="honor-desc">VoxVitals selected for the student AI project showcase.</div></div></div>
+  <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Academic distinctions</div><div class="honor-desc">University Honors Program; Dean's List, Fall 2025; CEAS International Outreach Scholarship; UC Global Scholarship.</div></div></div>
+  <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Gold Medals, 2023</div><div class="honor-desc">National Science Olympiad and National Abacus Competition.</div></div></div>
+  <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Competitive Tennis</div><div class="honor-desc">District U-19 Champion, 2022; formerly ranked in the top 150 juniors nationally by the All India Tennis Association.</div></div></div>
+  </div>
   </div>
 </section>
 
 <!-- ════════ COMMUNITY ════════ -->
 <section class="edu-section" id="community">
-  <div class="section-eyebrow"><span class="glyph">⌬</span> Community · Leadership &amp; service</div>
-  <h2 class="section-h">Beyond <em>the code.</em></h2>
+  <div class="section-eyebrow"><span class="glyph">⌬</span> Community &amp; Interests</div>
+  <h2 class="section-h">Yes, I occasionally <em>go outside.</em></h2>
+  <p class="section-sub">Outside software, I enjoy competitive sports, making videos, experimenting with hardware and learning about things that have absolutely nothing to do with whatever I was originally supposed to be doing.</p>
 
   <div class="edu-grid">
-    <div class="honors-card">
-    <div class="honors-title">Leadership &amp; Campus</div>
-    <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Science Club President, 2023 to 2024</div><div class="honor-desc">Led school science events and interactive STEM activities at Sant Gyaneshwar Model School, Delhi, India.</div></div></div>
-    <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">UC Organizations</div><div class="honor-desc">IEEE, UC Robotics, AI Society, Bearcat Tech Innovators, AAEO and Tennis Club.</div></div></div>
-    <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Creative Production</div><div class="honor-desc">Produced product explainer videos for OpenPrem, Batch and Gaslight Maps; developed interactive 3D portfolios and experimental technology and history videos.</div></div></div>
-    </div>
-    <div class="honors-card">
-    <div class="honors-title">Community Service</div>
-    <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Falah Handicraft Society, 2023 to 2024</div><div class="honor-desc">Supported community health camps, hygiene initiatives and artisan training.</div></div></div>
-    <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Tapan Rehabilitation Centre, 2022 to 2023</div><div class="honor-desc">Supported children with special needs and helped organize an inclusion awareness event in Karnal, India.</div></div></div>
-    <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Cincinnati Volunteering, 2025 to 2026</div><div class="honor-desc">Mary Magdalen House: clothing donations. Bearcat Recycling: event waste sorting. Epic House: artwork for elderly residents.</div></div></div>
-    </div>
+  <div class="honors-card">
+  <div class="honors-title">Leadership &amp; Campus</div>
+  <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Science Club President, 2023 to 2024</div><div class="honor-desc">Led school science events and interactive STEM activities at Sant Gyaneshwar Model School, Delhi, India.</div></div></div>
+  <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">UC Organizations</div><div class="honor-desc">IEEE, UC Robotics, AI Society, Bearcat Tech Innovators, AAEO and Tennis Club.</div></div></div>
+  <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Creative Production</div><div class="honor-desc">Produced product explainer videos for OpenPrem, Batch and Gaslight Maps; developed interactive 3D portfolios and experimental technology and history videos.</div></div></div>
   </div>
+  <div class="honors-card">
+  <div class="honors-title">Community Service</div>
+  <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Falah Handicraft Society, 2023 to 2024</div><div class="honor-desc">Supported community health camps, hygiene initiatives and artisan training.</div></div></div>
+  <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Tapan Rehabilitation Centre, 2022 to 2023</div><div class="honor-desc">Supported children with special needs and helped organize an inclusion awareness event in Karnal, India.</div></div></div>
+  <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">Cincinnati Volunteering, 2025 to 2026</div><div class="honor-desc">Mary Magdalen House: clothing donations. Bearcat Recycling: event waste sorting. Epic House: artwork for elderly residents.</div></div></div>
+  </div>
+  </div>
+</section>
+
+<!-- ════════ ENGINEERING NOTES ════════ -->
+<section class="edu-section" id="notes">
+  <div class="section-eyebrow"><span class="glyph">⌬</span> Engineering Notes</div>
+  <h2 class="section-h">Things I learned <em>the hard way.</em></h2>
+  <p class="section-sub">Occasionally, building something teaches me enough that it's worth writing down.</p>
+  <ul class="notes-list">
+  <li><div class="note-source">Flick documentation</div><h3>Making computer-use agents faster without relying exclusively on faster models</h3><div class="note-links"><a href="https://github.com/itsramananshul/flick/blob/main/docs/instant.md" target="_blank" rel="noopener">How instant commands work <span aria-hidden="true">&#8599;&#65038;</span></a><a href="https://github.com/itsramananshul/flick/blob/main/docs/element-first.md" target="_blank" rel="noopener">Reading the interface before the pixels <span aria-hidden="true">&#8599;&#65038;</span></a></div></li>
+  <li><div class="note-source">Flick documentation</div><h3>Connecting AI agents across different devices and operating systems</h3><div class="note-links"><a href="https://github.com/itsramananshul/flick/blob/main/docs/link.md" target="_blank" rel="noopener">The Flick Link protocol <span aria-hidden="true">&#8599;&#65038;</span></a></div></li>
+  <li><div class="note-source">Roo changelog</div><h3>Why giving smaller AI models more tools can make them less capable</h3><div class="note-links"><a href="https://github.com/itsramananshul/Roo/blob/main/docs/changelog.mdx" target="_blank" rel="noopener">How Roo handles small context windows <span aria-hidden="true">&#8599;&#65038;</span></a></div></li>
+  <li><div class="note-source">Roo changelog</div><h3>Preventing an AI agent from repeating consequential actions</h3><div class="note-links"><a href="https://github.com/itsramananshul/Roo/blob/main/docs/changelog.mdx" target="_blank" rel="noopener">How Roo avoids doing a task twice <span aria-hidden="true">&#8599;&#65038;</span></a></div></li>
+  </ul>
+  <p class="notes-next">Still exploring, not written yet: building persistent memory for an assistant used every day, and what building a compiler taught me about software design.</p>
 </section>
 
 <!-- ════════ CONTACT ════════ -->
 <section id="contact">
-  <div class="tag">⌬ Let's make something</div>
-  <h2>Let's <em>build</em> something real.</h2>
-  <p class="lede">Interested in software and systems engineering, AI infrastructure, developer tools, or building a useful product? I'm open to Summer 2027 co-op opportunities and always happy to talk about an interesting technical problem.</p>
+  <div class="tag">⌬ Find me here</div>
+  <h2>Have a problem worth <em>overengineering?</em></h2>
+  <p class="lede">I'm looking for Summer 2027 engineering opportunities, particularly in AI and early-stage startups. I like building things, solving real problems and working with people who get genuinely excited about what they're creating.</p>
+  <p class="lede">If you have an interesting idea, an open-source project, a difficult engineering problem or simply something cool you want to talk about, I'd love to hear from you.</p>
   <div class="contact-btns">
-    <a class="btn-dark" href="mailto:ramanal@mail.uc.edu">✉ Email Me</a>
+    <a class="btn-dark" href="mailto:ramanal@mail.uc.edu">✉ Say hello</a>
     <a class="btn-outline" href="https://www.linkedin.com/in/anshulraman06" target="_blank" rel="noopener">LinkedIn</a>
     <a class="btn-outline" href="https://github.com/itsramananshul" target="_blank" rel="noopener">GitHub</a>
     <a class="btn-outline" href="/resume.pdf" target="_blank" rel="noopener">↓ Resume</a>
   </div>
-  <div class="contact-avail"><span class="ca-dot"></span>Available for co-op · Summer 2027</div>
+  <div class="contact-avail"><span class="ca-dot"></span>Open to Summer 2027 engineering internships</div>
 </section>
 
 <footer>
-  <span>© 2026 made by Anshul Raman</span>
+  <span>Built by Anshul Raman. Probably overthought the architecture.</span>
   <span>CS @ University of Cincinnati</span>
-  <span>Cincinnati · OH</span>
+  <span>© <span data-year>2026</span> Anshul Raman</span>
 </footer>
 
 <!-- HOVER PREVIEW -->
@@ -1284,41 +1412,69 @@ footer {
 
 <script>
 const PROJECTS = {
-  aria: {
-    num:'TRACK 01 · PERSONAL AI OPERATING SYSTEM', title:'ARIA: Personal AI Operating System',
-    oneliner:`<b>An independently engineered personal AI system with persistent memory, more than 150 tools, supervised execution and interfaces across messaging, web, voice and wearable hardware.</b> Built to preserve context across the tools I use every day and turn requests into controlled, verifiable actions.`,
-    tags:['Node.js','TypeScript','Python','PostgreSQL','Supabase','Qdrant','Docker','Coolify','Electron','ESP-IDF','MCP'],
+  flick: {
+    num:'TRACK 01 · OPEN SOURCE COMPUTER-USE AGENT', title:'Flick: Open Source Computer-Use Agent',
+    oneliner:`<b>I didn't want another AI subscription. Things escalated.</b> An open-source computer-use agent that lets AI interact with native applications through voice and text, connecting computers and phones across 5 operating systems.`,
+    tags:['Python','Swift','Rust','Kotlin','WebSockets','MCP'],
     body:`
-      <h4>Why I built it</h4>
-      <p>I wanted an assistant that could carry context across conversations and applications instead of making me explain the same information repeatedly. That led me to build a shared memory and execution system capable of operating across the services I already use.</p>
+      <video class="case-film" controls playsinline preload="none" poster="portfolio/assets/project-previews/flick/02-demo-poster.webp" aria-label="Flick demo video">
+        <source src="portfolio/assets/flick-demo.mp4" type="video/mp4">
+      </video>
+      <h4>How it started</h4>
+      <p>When OpenAI released Skydive, my first thought was, "This is really cool." My second thought was, "Do I really need another subscription?"</p>
+      <p>I came across an open-source alternative called Freefall, but it didn't work reliably enough for me. So I decided to build my own.</p>
+      <p>What started as an attempt to create a free alternative eventually turned into a much more ambitious question: what would a computer-use agent look like if I built it around the way I actually use my devices?</p>
+      <p>That's how Flick started.</p>
+      <h4>Why stop at one device?</h4>
+      <p>I use multiple devices, and I didn't want an AI assistant that was restricted to whichever computer or phone I happened to be using.</p>
+      <p>I developed Flick Link, an authenticated communication system that allows paired phones and computers to send tasks to one another.</p>
+      <p>You can speak to your phone and have your computer execute the task, or send instructions from your computer to a paired phone.</p>
+      <p>The goal is to make interacting with devices feel like one connected experience rather than several isolated operating systems.</p>
+      <img class="case-shot" src="portfolio/assets/project-previews/flick/06-link-devices.webp" alt="Flick settings on a Mac: the Link page with a Windows PC, an iPhone and an Android phone paired" width="1440" height="1061" loading="lazy" decoding="async">
+      <h4>Making it fast enough to actually use</h4>
+      <p>Getting an AI agent to click buttons is one thing. Getting it to respond quickly enough that you don't give up and click the buttons yourself is another.</p>
+      <p>I developed a low-latency execution pipeline using deterministic command routing, speculative planning, batched API calls and parallel accessibility tree traversal.</p>
+      <p>On a 436-node macOS Finder accessibility tree, the optimized traversal reduced scan latency from <b>480-1,027 ms to 45-56 ms</b>. That measures one accessibility scan on a real Mac, not a whole task from start to finish.</p>
+      <p>For common commands, Flick can bypass model inference entirely.</p>
       <h4>Engineering highlights</h4>
       <ul>
-        <li>Engineered a persistent memory architecture with hybrid search across a knowledge vault of more than 1,000 notes, conversation history, dated facts and relationship context. Users can review and control remembered information.</li>
-        <li>Integrated more than 150 tools for research, communication, scheduling, file operations and delegated computing, with deterministic approval gates for sensitive actions and isolation between personal and group conversations.</li>
-        <li>Developed an always-on execution environment for lengthy research, coding and browser tasks, with durable job state, progress reporting, scheduling, cancellation and recovery.</li>
-        <li>Built interfaces across Telegram, Discord, web, Siri, live voice and custom ESP32 wearable hardware, including wake word detection, camera integration and interruptible speech.</li>
-        <li>Released Aria OS for Windows and macOS. Maintained 107 test, probe and simulation suites across the ARIA system.</li>
+        <li>Built an open-source computer-use agent combining multimodal LLM planning, accessibility tree analysis and native input automation to execute natural language instructions across 5 operating systems.</li>
+        <li>Developed a low-latency execution pipeline using deterministic command routing, speculative planning, batched API calls and parallel tree traversal.</li>
+        <li>Implemented an asynchronous agent runtime with concurrent planning and execution, stale state validation, action verification and interruptible workflows.</li>
+        <li>Developed authenticated cross-device task delegation using certificate-pinned TLS, alongside a WebSocket-based client-runtime protocol.</li>
+        <li>Integrated local speech recognition, interchangeable AI providers and real-time user corrections.</li>
+        <li>Published source code, public releases and developer documentation.</li>
       </ul>
+      <h4>What I learned</h4>
+      <p>An impressive AI demo and a genuinely useful AI product are very different things.</p>
+      <p>Most of the interesting engineering happens in the gap between the two: latency, verification, recovery, state management and dealing with everything that can go wrong when a model interacts with real software.</p>
+      <p>Apparently, avoiding another subscription was enough motivation to build an entire cross-platform computer-use agent.</p>
+      <h4>The fine print</h4>
+      <p>Flick is free and MIT licensed, but the AI provider you connect may charge for model access. Features differ by platform: Linux is in beta, the iPhone app is built through Xcode, and Flick Link covers Mac, Windows, Android and iPhone. Devices need to be paired and given permission before anything can be controlled.</p>
+      <p>Flick builds on open-source work by Farza, the Freefall contributors and the OpenSkydive contributors. Full credits are in the repository's license files.</p>
       <h4>Stack</h4>
-      <p class="stack-line">Node.js · TypeScript · Python · PostgreSQL · Supabase · Qdrant · Docker · Coolify · Electron · ESP-IDF · MCP</p>`,
+      <p class="stack-line">Python · Swift · Rust · Kotlin · WebSockets · MCP</p>`,
     links:[
-      {label:'Project website ↗', url:'https://aria.anshulraman.com/', primary:true},
-      {label:'Desktop releases ↗', url:'https://github.com/itsramananshul/aria-os-releases'},
-      {label:'Wearable firmware ↗', url:'https://github.com/itsramananshul/ARIA-WatcherFirmware'},
-      {label:'Wearable web console ↗', url:'https://github.com/itsramananshul/ARIA-WatcherWeb'}
+      {label:'Website ↗', url:'https://flick.anshullabs.com/', primary:true},
+      {label:'Download ↗', url:'https://github.com/itsramananshul/flick/releases/latest'},
+      {label:'GitHub ↗', url:'https://github.com/itsramananshul/flick'},
+      {label:'Architecture ↗', url:'https://github.com/itsramananshul/flick/blob/main/desktop/README.md'},
+      {label:'Device communication ↗', url:'https://github.com/itsramananshul/flick/blob/main/docs/link.md'}
     ]
   },
   roo: {
-    num:'TRACK 02 · AI BROWSER', title:'Roo: The AI Browser',
-    oneliner:`<b>A free, open-source web browser with an AI agent built in.</b> Tell the agent in the side panel what you need and it does the work in your browser, running on the AI you already pay for instead of locking you into its own plan.`,
-    tags:['Chromium','TypeScript','React','Bun','MCP','Open Source'],
+    num:'TRACK 02 · OPEN SOURCE AI BROWSER', title:'Roo: The AI Browser',
+    oneliner:`<b>I wanted an AI browser without another AI subscription. So I built one.</b> An open-source Chromium-based AI browser that lets users automate the web using existing AI subscriptions, API providers, installed coding agents or locally running models.`,
+    tags:['TypeScript','React','Bun','Chromium','MCP'],
     body:`
       <h4>Why I built it</h4>
-      <p>AI browsers usually tie you to their own model and their own subscription. I wanted a complete browser whose agent could run on whatever AI I already use: a coding agent I already pay for, my own API keys, or a model running entirely on my machine.</p>
+      <p>Most AI browsers want you to use their AI, their subscription and their ecosystem.</p>
+      <p>I already had access to multiple AI models and coding agents. I wanted a browser that could use those instead of asking me to pay for another service.</p>
+      <p>Roo started as an experiment in building that experience.</p>
       <h4>What it does</h4>
-      <p><b>The agent does the work.</b> Tell the agent in the side panel what you need and it reads the page you're on, clicks, fills things in and hands back the result, using 47 browser tools. Here it books a hotel while the side panel shows each step.</p>
+      <p><b>The agent does the work.</b> Tell the agent in the side panel what you need and it reads the page you're on, clicks, fills things in and hands back the result, using 57 browser tools. Here it books a hotel while the side panel shows each step.</p>
       <img class="case-shot" src="portfolio/assets/project-previews/roo/01-agent-at-work.webp" alt="Roo promotional image: the agent books a hotel while the side panel shows each step" width="1440" height="810" loading="lazy" decoding="async">
-      <p><b>Bring your own AI.</b> Roo runs on the AI you already pay for instead of its own plan: coding agents such as Claude Code, Codex and OpenCode signed in with your own subscription, your own API keys for OpenAI, Anthropic and Gemini, or fully local models through Ollama.</p>
+      <p><b>Bring your own AI.</b> Roo can find 11 known coding agent CLIs on your computer, including Claude Code, Codex and OpenCode, and run on the subscription you already have. You can also use your own API keys for OpenAI, Anthropic and Gemini, or fully local models through Ollama.</p>
       <img class="case-shot" src="portfolio/assets/project-previews/roo/02-bring-your-own-ai.webp" alt="Roo promotional image: choosing Claude Code, Codex, OpenCode or your own OpenAI, Anthropic, Gemini or Ollama key" width="1440" height="810" loading="lazy" decoding="async">
       <p><b>Work that runs on its own.</b> Scheduled tasks run on their own with retries and show what changed since the last run, and page watches tell you when a page you care about changes.</p>
       <img class="case-shot" src="portfolio/assets/project-previews/roo/03-schedules-and-watches.webp" alt="Roo promotional image: scheduled tasks and page watches" width="1440" height="810" loading="lazy" decoding="async">
@@ -1328,26 +1484,84 @@ const PROJECTS = {
       <img class="case-shot" src="portfolio/assets/project-previews/roo/05-voice.webp" alt="Roo promotional image: voice input" width="1440" height="810" loading="lazy" decoding="async">
       <p><b>A home page built for the agent.</b> Every new tab opens to a page where you pick a provider or agent and start a task, with your recent sites and the results of scheduled tasks alongside.</p>
       <img class="case-shot" src="portfolio/assets/project-previews/roo/06-new-home-page.webp" alt="Roo promotional image: the new tab home page" width="1440" height="810" loading="lazy" decoding="async">
+      <h4>Making smaller models useful</h4>
+      <p>One of the most interesting problems I encountered was context management.</p>
+      <p>The agent's complete tool catalogue could consume roughly 40K tokens, while smaller local models might only support an 8K-token context window.</p>
+      <p>Giving those models more tools was actually making them less capable because they couldn't retain enough useful context.</p>
+      <p>I implemented dynamic token budgeting, selective tool exposure, on-demand tool discovery and prompt compaction to make the broader tool catalogue accessible without loading all of it into the context window at once.</p>
+      <h4>When agents do things twice</h4>
+      <p>An AI agent repeating a harmless search is annoying. An agent repeating an email submission or purchase is a much more interesting problem.</p>
+      <p>I implemented persistent action journaling and retry reconciliation so the system can check whether a consequential action already occurred before attempting it again.</p>
+      <p>This helps preserve recoverable task state and guard against duplicate actions across failures and restarts.</p>
+      <h4>Engineering highlights</h4>
+      <ul>
+        <li>Built and released an open-source Chromium-based browser agent platform supporting 57 browser tools, local and cloud inference, interoperability with installed coding agent CLIs, multimodal document processing and scheduled automation.</li>
+        <li>Implemented adaptive context management for resource-constrained models through dynamic token budgeting, selective tool exposure, on-demand discovery and prompt compaction.</li>
+        <li>Developed persistent action journaling, retry reconciliation and sequential tool execution to improve execution reliability.</li>
+        <li>Integrated local speech input, browser session management, scheduled workflows, page monitoring and user steering.</li>
+        <li>Implemented or extended browser integration and document-processing tools, including OCR, PDF forms, code execution and multimodal analysis.</li>
+      </ul>
       <h4>Under the hood</h4>
       <ul>
-        <li>Built on a custom Chromium build, compiled from source, and shipped as a desktop browser for macOS and Windows, with tabs, sign-ins, extensions and history working the way you expect.</li>
+        <li>Roo is a fork of BrowserOS, so the base browser and many of its components come from that project. My work is in extending it: the agent experience, tools and reliability changes described here.</li>
+        <li>Ships as a desktop browser for macOS and Windows on a custom Chromium build, with tabs, sign-ins, extensions and history working the way you expect.</li>
         <li>Verified in-app updates from GitHub Releases: an installer is refused unless its SHA-256 matches. Conversations, memory and keys stay in a local database, with no Roo account.</li>
       </ul>
+      <p>Turns out getting AI to browse the internet responsibly is a considerably bigger problem than getting it to open a tab.</p>
       <h4>Stack</h4>
-      <p class="stack-line">Chromium (custom build) · TypeScript · React · Bun</p>`,
+      <p class="stack-line">TypeScript · React · Bun · Chromium · MCP</p>`,
     links:[
       {label:'Website ↗', url:'https://roo.anshullabs.com/', primary:true},
       {label:'Download ↗', url:'https://github.com/itsramananshul/Roo/releases/latest'},
       {label:'GitHub ↗', url:'https://github.com/itsramananshul/Roo'}
     ]
   },
+  aria: {
+    num:'TRACK 03 · PERSONAL AI OPERATING SYSTEM', title:'ARIA: Personal AI Operating System',
+    oneliner:`<b>I got tired of explaining myself to AI. So I gave it a memory.</b> A persistent personal AI operating system connecting memory, 150+ tools, desktop applications, messaging, voice and custom embedded hardware.`,
+    tags:['TypeScript','Python','Node.js','PostgreSQL','Qdrant','Docker','Electron','ESP32','MCP'],
+    body:`
+      <h4>Why I built it</h4>
+      <p>I was using multiple AI platforms, but every new conversation felt like introducing myself to someone who had immediately forgotten everything I had told them yesterday.</p>
+      <p>I wanted an assistant that could retain useful knowledge, understand my routines and work across the applications I already used.</p>
+      <p>So I started building ARIA.</p>
+      <p>What began as a personal assistant gradually became a shared memory, execution and communication system that I now use every day.</p>
+      <h4>The problem with memory</h4>
+      <p>Storing information is relatively easy. Deciding which information is useful, when to retrieve it and how to keep it up to date is considerably more interesting.</p>
+      <p>ARIA combines semantic retrieval, exact-term search, reranking, dated information and incremental indexing to maintain useful context across independent conversations.</p>
+      <p>The goal isn't simply to remember everything. It's to make the right information available when it matters.</p>
+      <h4>From software to hardware</h4>
+      <p>Eventually, I wanted ARIA to be accessible without opening another application.</p>
+      <p>That led me to build custom ESP32-based voice and vision hardware with wake-word detection, live interaction and camera integration.</p>
+      <p>Apparently, building a personal AI assistant wasn't enough. I also needed to give it a physical presence.</p>
+      <h4>Engineering highlights</h4>
+      <ul>
+        <li>Developed a persistent AI orchestration platform coordinating 150+ tools through a shared execution architecture with multi-provider model routing, delegated computing, persistent job state, background scheduling and automated failure recovery.</li>
+        <li>Implemented a long-term memory and retrieval architecture indexing 1,000+ knowledge base documents and conversations from 6 AI platforms, combining vector search, lexical retrieval, semantic reranking, temporal metadata and incremental indexing.</li>
+        <li>Built a supervised execution environment with sandboxed workers, deterministic approval gates, authenticated system access and private context isolation.</li>
+        <li>Maintained 107 test, probe and simulation suites across the system.</li>
+        <li>Developed desktop applications and custom ESP32-S3 voice and vision firmware with wake-word detection, camera integration and interruptible speech.</li>
+        <li>Achieved approximately 1 to 2 seconds to first audio in documented internal use.</li>
+      </ul>
+      <p>ARIA is reachable through Telegram, Discord, web, Siri, live voice, the wearable and a desktop app. The desktop side has its own entry: <button class="case-jump" type="button" data-id="ariaos">Aria OS</button>.</p>
+      <h4>Stack</h4>
+      <p class="stack-line">TypeScript · Python · Node.js · PostgreSQL · Qdrant · Docker · Electron · ESP32 · MCP</p>`,
+    links:[
+      {label:'Project website ↗', url:'https://aria.anshulraman.com/', primary:true},
+      {label:'Desktop releases ↗', url:'https://github.com/itsramananshul/aria-os-releases'},
+      {label:'Wearable firmware ↗', url:'https://github.com/itsramananshul/ARIA-WatcherFirmware'},
+      {label:'Wearable web console ↗', url:'https://github.com/itsramananshul/ARIA-WatcherWeb'}
+    ]
+  },
   chalk: {
-    num:'TRACK 03 · INTERACTIVE STEM LEARNING', title:'Chalk: Interactive STEM Notebook',
-    oneliner:`<b>An interactive STEM notebook that turns mathematics, physics and chemistry questions into worked derivations, adjustable 3D simulations and narrated explanations.</b> Change a variable and explore how the underlying model responds.`,
+    num:'TRACK 04 · INTERACTIVE STEM LEARNING', title:'Chalk: Interactive STEM Notebook',
+    oneliner:`<b>Physics equations are slightly less terrifying when you can play with them.</b> An interactive STEM notebook that turns mathematics, physics and chemistry questions into worked derivations, adjustable 3D simulations and narrated explanations.`,
     tags:['TypeScript','Next.js','React','Three.js','mathjs','KaTeX','Gemini','Supabase','Vercel','Python','FFmpeg'],
     body:`
       <h4>Why we built it</h4>
-      <p>Understanding an equation does not always mean being able to visualize the system it describes. Physics I made that gap especially apparent. Chalk was built to connect a written solution with a model that students can manipulate, helping them investigate the relationship between the calculation and the physical behavior.</p>
+      <p>Physics taught me that understanding an equation and understanding what the equation actually describes are two very different things.</p>
+      <p>We wanted to build something that connects the mathematics with an interactive representation of the underlying system.</p>
+      <p>Instead of simply reading an explanation, students can change variables, observe what happens and explore why the result changes.</p>
       <h4>Engineering highlights</h4>
       <ul>
         <li>Built a notebook workflow that accepts typed or photographed questions and preserves the original problem, worked solution and interactive visualization together.</li>
@@ -1368,22 +1582,28 @@ const PROJECTS = {
     ]
   },
   gaslight: {
-    num:'TRACK 04 · GEOSPATIAL SYSTEMS AND DISASTER RESPONSE', title:'Gaslight Maps: Evidence-Aware Disaster Mapping',
-    oneliner:`<b>A disaster response mapping prototype combining aerial surveys, field observations and evidence-aware walking directions.</b> Built web and native iPhone experiences that communicate where passage has been reported open, blocked or remains uncertain.`,
+    num:'TRACK 05 · GEOSPATIAL SYSTEMS AND DISASTER RESPONSE', title:'Gaslight Maps: Evidence-Aware Disaster Mapping',
+    oneliner:`<b>A map should know when it doesn't know.</b> A disaster response mapping system combining aerial imagery, field observations and evidence-aware graph routing to identify potentially usable paths through changing environments.`,
     tags:['Next.js','TypeScript','SwiftUI','MapLibre','OpenStreetMap','GeoTIFF','NodeODM','SQLite','Graphology','Vultr','Docker'],
     body:`
       <h4>Why we built it</h4>
-      <p>After a disaster, the street network on a conventional map may no longer describe the routes people can actually use. Reports from people on the ground and aerial imagery can reveal changing conditions, but those observations need to be connected to specific locations before they can inform a navigation decision.</p>
+      <p>A conventional map assumes the roads on it still exist and remain usable.</p>
+      <p>After a disaster, that assumption can become dangerous.</p>
+      <p>We wanted to build a mapping system that incorporates recent aerial imagery and observations from people on the ground, while communicating uncertainty rather than pretending every route is safe.</p>
       <h4>Engineering highlights</h4>
       <ul>
-        <li>Led development of the web and iOS applications, including incident creation, field reporting, aerial imagery uploads and shared incident data.</li>
-        <li>Integrated OpenStreetMap geometry and georeferenced imagery. The aerial processing workflow assembled an 18-photo drone survey into a map overlay using NodeODM on Vultr.</li>
-        <li>Developed evidence-aware routing over passages reported open, excluding blocked, hazardous, disputed and unverified segments within incidents. The prototype can return a partial route or no route when available evidence is insufficient.</li>
-        <li>Connected native field reporting to the same incident backend as the web experience, with separate reporting and verification roles and an observation history.</li>
-        <li>Tested the Cincinnati example from imagery upload through rerouting around a reported closure. The project remains a prototype; emergency deployment requires further validation with responders.</li>
+        <li>Combined drone orthomosaics, GeoTIFF imagery and field observations into a shared geospatial platform. The aerial workflow assembled an 18-photo drone survey into a map overlay using NodeODM.</li>
+        <li>Built web and native iOS interfaces for collecting and reviewing field information, with separate reporting and verification roles and an observation history.</li>
+        <li>Implemented evidence-aware graph routing over OpenStreetMap data, excluding blocked, hazardous and unverified road segments.</li>
+        <li>Designed the routing system to return partial or no routes when available evidence cannot establish a valid path.</li>
+        <li>Deployed the backend on Vultr.</li>
       </ul>
+      <h4>My part</h4>
+      <p>This was a team project. I led development of the web and iOS applications, including incident creation, field reporting, aerial imagery uploads and shared incident data.</p>
+      <h4>Limits</h4>
+      <p>We tested the Cincinnati example from imagery upload through rerouting around a reported closure. Gaslight Maps is a hackathon prototype and has not been validated for live emergency response.</p>
       <h4>Recognition</h4>
-      <p>MLH Best Use of Vultr, MakeUC 2026. Team project; my personal contribution is described above.</p>
+      <p>MLH Best Use of Vultr, MakeUC 2026.</p>
       <h4>Stack</h4>
       <p class="stack-line">Next.js · TypeScript · SwiftUI · MapLibre · OpenStreetMap · GeoTIFF · NodeODM · SQLite · Graphology · Vultr · Docker</p>`,
     links:[
@@ -1394,21 +1614,24 @@ const PROJECTS = {
     ]
   },
   allcode: {
-    num:'TRACK 05 · DEVELOPER TOOLING', title:'AllCode: One Task, Any Coding Agent',
-    oneliner:`<b>A terminal workspace that carries a coding conversation across installed agents</b> without forcing developers to restart a task when a model, session or usage limit changes.`,
+    num:'TRACK 06 · DEVELOPER TOOLING', title:'AllCode: One Task, Any Coding Agent',
+    oneliner:`<b>My coding agents needed to learn how to share.</b> An open-source terminal workspace that carries a coding conversation across different AI coding agents without forcing developers to restart the task.`,
     tags:['TypeScript','Node.js','node-pty','MCP','Vitest','Open Source'],
     body:`
       <video class="case-film" controls playsinline preload="metadata" poster="portfolio/assets/allcode-launch-light-poster.jpg" aria-label="AllCode launch film">
         <source src="portfolio/assets/allcode-launch-light.mp4" type="video/mp4">
       </video>
       <h4>Why I built it</h4>
-      <p>Development tools often keep their own separate conversation state. Switching to another tool can mean losing context, reproducing decisions and explaining work that has already been completed. AllCode addresses that problem at the workspace level.</p>
+      <p>I regularly switch between different coding agents depending on the problem I'm working on.</p>
+      <p>The frustrating part was losing conversation context, task progress or session information whenever I switched tools.</p>
+      <p>I wanted one workspace that could preserve the ongoing task while allowing the underlying agent to change.</p>
       <h4>Engineering highlights</h4>
       <ul>
-        <li>Engineered a unified terminal workspace supporting Claude Code, OpenCode, Codex, Hermes and extensible adapters, while preserving each tool's native sessions and settings.</li>
-        <li>Implemented controlled context handoff through per-agent delivery cursors, bounded transcript transfer and persistent shared session state.</li>
-        <li>Added task delegation through MCP, model and permission selection, approval review, and update-safe adapter extensions.</li>
-        <li>Maintained a versioned MIT-licensed CLI with automated checks.</li>
+        <li>Built a shared terminal workspace spanning Claude Code, Codex, OpenCode and Hermes.</li>
+        <li>Implemented native session tracking, transcript handoffs, atomic persistence and session recovery.</li>
+        <li>Developed extensible CLI adapters and approval-based permission controls.</li>
+        <li>Added cross-agent task delegation through MCP.</li>
+        <li>Published the project under an MIT license, with versioned releases and automated checks.</li>
       </ul>
       <h4>Stack</h4>
       <p class="stack-line">TypeScript · Node.js · node-pty · MCP · Vitest</p>`,
@@ -1417,9 +1640,31 @@ const PROJECTS = {
       {label:'Watch film ↗', url:'portfolio/assets/allcode-launch-light.mp4'}
     ]
   },
+  batch: {
+    num:'07 · UNIVERSITY NETWORKING PLATFORM', title:'Batch: A Verified Network for Students',
+    oneliner:`<b>I tried building a better internet for college students. Turns out building the software is only half the problem.</b> A verified university networking platform spanning web, iOS and Android, with student verification, messaging, communities, recommendations and encrypted cross-device file transfer.`,
+    tags:['TypeScript','Swift','Kotlin','PostgreSQL','Supabase','Docker'],
+    body:`
+      <h4>Why I built it</h4>
+      <p>I wanted to give students better access to peers, mentors and opportunities on their own campus, in a place where everyone is verified. I looked at student markets in the US and India along the way, including detailed research covering 180 Indian campuses.</p>
+      <h4>Engineering highlights</h4>
+      <ul>
+        <li>Built a live web application, a native iOS beta and an Android test build on one independently managed backend, with shared authorization rules so student data is protected consistently on every client.</li>
+        <li>Designed institutional email and document verification with private evidence review and malware screening, then built messaging, campus communities, events, mentorship, marketplace and roommate discovery around verified identities.</li>
+        <li>Developed a recommendation feed that combines relevant posts with discovery of unfamiliar communities, diversifies what people see and limits distribution of reported content.</li>
+        <li>Engineered Batch Drop for encrypted file transfers across devices, plus a separate support and moderation workspace for verification cases, appeals and auditable decisions.</li>
+        <li>Built searchable campus discovery from imported Indian and US university directories.</li>
+        <li>Established release controls, automated database recovery checks and production monitoring. The launch readiness report recorded 19,108 passing tests and zero failures.</li>
+      </ul>
+      <h4>Where it stands</h4>
+      <p>I presented Batch at UC Startup Weekend in November 2026. Pitch records reported 70 waitlist signups from over 500 link clicks. Those are waitlist registrations, not active users, and a launch readiness report is not the same thing as adoption.</p>
+      <h4>Stack</h4>
+      <p class="stack-line">TypeScript · Swift · Kotlin · PostgreSQL · Supabase · Docker</p>`,
+    links:[{label:'Website ↗', url:'https://batchcampus.com/', primary:true}]
+  },
   voxvitals: {
-    num:'06 · CLINICAL TRIAL MONITORING', title:'VoxVitals: Clinical Trial Monitoring',
-    oneliner:`<b>A clinical trial monitoring prototype combining voice check-ins, physiological sensing demonstrations, structured risk insights and role-specific clinical workspaces.</b> Designed to reduce the effort of reporting symptoms and help research teams review incoming information.`,
+    num:'08 · CLINICAL TRIAL MONITORING', title:'VoxVitals: Clinical Trial Monitoring',
+    oneliner:`<b>Clinical trial check-ins shouldn't feel like homework when you're already unwell.</b> An AI-assisted clinical trial monitoring prototype combining voice check-ins, physiological sensing and clinician dashboards.`,
     tags:['Next.js','React','TypeScript','Supabase','Gemini','ElevenLabs','Presage SDK'],
     body:`
       <h4>Why we built it</h4>
@@ -1442,8 +1687,8 @@ const PROJECTS = {
     ]
   },
   healthgps: {
-    num:'07 · DIGITAL HEALTH', title:'HealthGPS: Pediatric Home Monitoring',
-    oneliner:`<b>A pediatric home monitoring prototype that converts voice-based symptom reports into structured information, symptom trends and prioritized alerts for clinician review.</b>`,
+    num:'09 · DIGITAL HEALTH', title:'HealthGPS: Pediatric Home Monitoring',
+    oneliner:`<b>Healthcare shouldn't end the moment someone leaves the clinic.</b> A remote patient monitoring prototype supporting communication between patients, caregivers and healthcare teams.`,
     tags:['Next.js','TypeScript','Supabase','Gemini','ElevenLabs'],
     body:`
       <h4>Why I worked on it</h4>
@@ -1455,8 +1700,8 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/Centrifuse-Hackathon', primary:true}]
   },
   atlas: {
-    num:'08 · IDENTITY AND ACCESS MANAGEMENT', title:'ATLAS: Identity and Access Platform',
-    oneliner:`<b>Engineered and deployed a centralized identity platform connecting seven applications through a shared sign-in experience and scoped access controls.</b>`,
+    num:'10 · IDENTITY AND ACCESS MANAGEMENT', title:'ATLAS: Identity and Access Platform',
+    oneliner:`<b>I had too many accounts across my own applications. Naturally, I built an identity platform.</b> A centralized identity and access management system integrating authentication across 7 applications, built on the open-source authentik identity engine.`,
     tags:['authentik','OAuth2/OIDC','SAML','Python','MCP','Docker','Coolify'],
     body:`
       <h4>Why I built it</h4>
@@ -1469,8 +1714,8 @@ const PROJECTS = {
     ]
   },
   cloud: {
-    num:'09 · INFRASTRUCTURE ENGINEERING', title:'Self Hosted Cloud: Production Operations',
-    oneliner:`<b>Engineered and operate independently managed Linux infrastructure supporting application deployment, private Git hosting, databases, identity, mail, monitoring and disaster recovery.</b>`,
+    num:'11 · INFRASTRUCTURE ENGINEERING', title:'Self Hosted Cloud: Production Operations',
+    oneliner:`<b>At some point, paying for subscriptions became more annoying than maintaining servers.</b> Independently managed infrastructure for applications, databases, identity, containerized deployments, backups and recovery.`,
     tags:['Linux','Docker','Coolify','PostgreSQL','Supabase','Gitea','Qdrant','n8n'],
     body:`
       <h4>Why I built it</h4>
@@ -1480,19 +1725,19 @@ const PROJECTS = {
     links:[]
   },
   ariaos: {
-    num:'10 · DESKTOP SYSTEMS AND AI INFRASTRUCTURE', title:'Aria OS: Desktop AI Workspace',
-    oneliner:`<b>An Electron desktop workspace extending ARIA into Windows and macOS</b> with integrated agent execution, workspace isolation and centralized sign-in.`,
+    num:'12 · DESKTOP SYSTEMS AND AI INFRASTRUCTURE', title:'Aria OS: Desktop AI Workspace',
+    oneliner:`<b>Because my AI assistant apparently needed its own desktop environment.</b> Desktop clients connecting ARIA with supervised system access, authenticated execution and personal workflows.`,
     tags:['Electron','TypeScript','Next.js','Supabase','GitHub Actions'],
     body:`
       <h4>Why I built it</h4>
       <p>I wanted the assistant to participate in a persistent desktop environment rather than remain confined to individual chat interfaces.</p>
       <h4>Case study</h4>
-      <p>Developed an OS-style shell, window management, application registry, local execution worker and workspace-aware data model. Established a release pipeline for Windows and Apple Silicon and Intel macOS packages, with releases v1.0.0 through v1.0.4. Aria OS is the desktop surface of ARIA, the personal AI system featured above.</p>`,
+      <p>Developed an OS-style shell, window management, application registry, local execution worker and workspace-aware data model. Established a release pipeline for Windows and Apple Silicon and Intel macOS packages, with releases v1.0.0 through v1.0.4. Aria OS is the desktop surface of <button class="case-jump" type="button" data-id="aria">ARIA</button>, which has the full story.</p>`,
     links:[{label:'Releases ↗', url:'https://github.com/itsramananshul/aria-os-releases', primary:true}]
   },
   speechlens: {
-    num:'11 · LOCAL AI AND PRIVACY', title:'SpeechLens: Local Transcription',
-    oneliner:`<b>A local transcription application that keeps audio on the user's computer</b> while providing editable, searchable and timestamped transcripts.`,
+    num:'13 · LOCAL AI AND PRIVACY', title:'SpeechLens: Local Transcription',
+    oneliner:`<b>Your microphone. Your computer. Your transcription.</b> A local speech transcription application supporting CPU and GPU execution.`,
     tags:['Python','Flask','Whisper','PyTorch','JavaScript'],
     body:`
       <h4>Why I built it</h4>
@@ -1502,8 +1747,8 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/SpeechLens', primary:true}]
   },
   tutor: {
-    num:'12 · ADAPTIVE LEARNING SYSTEMS', title:'Personal AI Programming Tutor',
-    oneliner:`<b>A conversational learning environment built to help me understand C++ at my own pace</b>, with interactive questions and alternative explanations of programming concepts.`,
+    num:'14 · ADAPTIVE LEARNING SYSTEMS', title:'Personal AI Programming Tutor',
+    oneliner:`<b>Apparently, learning programming also had to become a programming project.</b> An AI-assisted tutoring system exploring conversational programming instruction and personalized explanations.`,
     tags:['C++','Conversational AI','Self-directed Learning'],
     body:`
       <h4>Why I built it</h4>
@@ -1513,8 +1758,8 @@ const PROJECTS = {
     links:[]
   },
   esprouter: {
-    num:'13 · EMBEDDED NETWORKING', title:'ESP8266 Secure Router',
-    oneliner:`<b>Microcontroller firmware that turns an ESP8266 into a configurable Wi-Fi router</b> with protected wireless access and browser-based administration.`,
+    num:'15 · EMBEDDED NETWORKING', title:'ESP8266 Secure Router',
+    oneliner:`<b>How much networking can you fit inside a tiny microcontroller?</b> An embedded networking project using an ESP8266 to implement configurable wireless connectivity and routing.`,
     tags:['C++','Arduino','ESP8266','lwIP'],
     body:`
       <h4>Case study</h4>
@@ -1522,8 +1767,8 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/esp8266-secure-ap-router', primary:true}]
   },
   emo: {
-    num:'14 · ROBOTICS AND HARDWARE INTEGRATION', title:'EMO Robot: Custom Device Integration',
-    oneliner:`<b>Custom control and voice integration for a physical desktop robot.</b>`,
+    num:'16 · ROBOTICS AND HARDWARE INTEGRATION', title:'EMO Robot: Custom Device Integration',
+    oneliner:`<b>The robot already had a personality. I wanted it to have a few more capabilities.</b> A custom Bluetooth control and voice integration experiment for a desktop robot.`,
     tags:['Python','FastAPI','Bluetooth LE','Voice'],
     body:`
       <h4>Case study</h4>
@@ -1531,8 +1776,8 @@ const PROJECTS = {
     links:[]
   },
   habitfuel: {
-    num:'15 · PERSONAL ANALYTICS AND WELLNESS', title:'HabitFuel: Routines and Wellness',
-    oneliner:`<b>A personal routine and wellness application for tracking goals, completions and progress.</b>`,
+    num:'17 · PERSONAL ANALYTICS AND WELLNESS', title:'HabitFuel: Routines and Wellness',
+    oneliner:`<b>I tried to make tracking habits more interesting than forgetting to track them.</b> A personal wellness and habit analytics application.`,
     tags:['JavaScript','Supabase','ATLAS SSO'],
     body:`
       <h4>Case study</h4>
@@ -1540,8 +1785,8 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/habitfuel', primary:true}]
   },
   loopin: {
-    num:'16 · SOCIAL COMPUTING', title:'LoopIn: Social Platform Prototype',
-    oneliner:`<b>A social application prototype for sharing live moments and media within authenticated communities.</b>`,
+    num:'18 · SOCIAL COMPUTING', title:'LoopIn: Social Platform Prototype',
+    oneliner:`<b>An experiment in making online communities feel a little more connected.</b> A social computing prototype built using Next.js and Supabase.`,
     tags:['Next.js','TypeScript','Supabase','PostgreSQL'],
     body:`
       <h4>Case study</h4>
@@ -1549,8 +1794,8 @@ const PROJECTS = {
     links:[]
   },
   keyhole: {
-    num:'17 · PRIVACY AND CREDENTIAL MANAGEMENT', title:'Keyhole: Self-Hosted Password Vault',
-    oneliner:`<b>A customized password vault interface packaged for repeatable self-hosted deployment.</b>`,
+    num:'19 · PRIVACY AND CREDENTIAL MANAGEMENT', title:'Keyhole: Self-Hosted Password Vault',
+    oneliner:`<b>I wanted a password manager that fit the rest of my self-hosted setup.</b> A customized Vaultwarden interface and repeatable container deployment.`,
     tags:['Vaultwarden','Docker','CSS'],
     body:`
       <h4>Case study</h4>
@@ -1558,8 +1803,8 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/vaultwarden-keyhole', primary:true}]
   },
   unispec: {
-    num:'18 · OPEN SOURCE DEVELOPER TOOLING', title:'UniSpec: Open Source Contributions',
-    oneliner:`<b>Merged contributions to a Rust tool for specification-driven software development.</b>`,
+    num:'20 · OPEN SOURCE DEVELOPER TOOLING', title:'UniSpec: Open Source Contributions',
+    oneliner:`<b>Sometimes the best thing to build is an improvement to something someone else already built.</b> Open-source contributions to a Rust specification-driven development tool, including 2 merged pull requests.`,
     tags:['Rust','MCP','CLI','Open Source'],
     body:`
       <h4>Case study</h4>
@@ -1571,8 +1816,8 @@ const PROJECTS = {
     ]
   },
   auriva: {
-    num:'19 · MULTI-FAITH LEARNING', title:'Auriva AI: Multi-Faith Learning and Reflection',
-    oneliner:`<b>A multi-faith learning and reflection platform spanning 19 selectable scripture sources</b>, with source-specific conversations, daily readings and voice interaction engineered differently for iOS, Android and desktop.`,
+    num:'21 · MULTI-FAITH LEARNING', title:'Auriva AI: Multi-Faith Learning and Reflection',
+    oneliner:`<b>An experiment in making complex texts easier to explore through conversation.</b> An AI-assisted learning application exploring multiple scripture sources and voice interaction.`,
     tags:['JavaScript','Vercel Edge','Supabase','Gemini 2.5','Web Speech API','Voice AI','API.Bible','Multi-Faith'],
     body:`
       <h4>What's actually built</h4>
@@ -1596,8 +1841,8 @@ const PROJECTS = {
     ]
   },
   gradintel: {
-    num:'20 · ACADEMIC PLATFORM', title:'GradIntel: Academic Performance Platform',
-    oneliner:`<b>Full-stack GPA dashboard with AI assistants, grade simulator, study planner, and Canvas LMS integration.</b> Live at gradintel.anshulraman.com. Project records report 45+ students and 450+ GPA simulations.`,
+    num:'22 · ACADEMIC PLATFORM', title:'GradIntel: Academic Performance Platform',
+    oneliner:`<b>Sometimes calculating your GPA is more stressful than the exam itself.</b> An academic planning and GPA simulation platform integrating course data, grade scenarios and AI-assisted academic guidance.`,
     tags:['JavaScript','Supabase','Canvas LMS','Gemini','Groq','Claude','OpenAI'],
     body:`
       <h4>What's inside</h4>
@@ -1618,8 +1863,8 @@ const PROJECTS = {
     ]
   },
   credix: {
-    num:'21 · FINTECH', title:'Credix: Fintech-grade Budgeting MVP',
-    oneliner:`<b>Connect a real bank account, watch transactions categorize themselves, set budgets, and get AI spending insights, with international currency conversion baked in.</b> Live at <em>credix.anshulraman.com</em>.`,
+    num:'23 · FINTECH', title:'Credix: Personal Budgeting Prototype',
+    oneliner:`<b>Understanding where your money went shouldn't require detective work.</b> A personal finance and budgeting prototype exploring transaction synchronization and automated categorization.`,
     tags:['Next.js','React','TypeScript','Tailwind','Supabase','PostgreSQL','Plaid','OpenAI GPT-4o-mini','SWR','Vercel','GitHub Actions'],
     body:`
       <h4>What's actually built</h4>
@@ -1642,8 +1887,8 @@ const PROJECTS = {
     ]
   },
   reachout: {
-    num:'22 · OUTREACH AUTOMATION', title:'ReachOut: Automated Job Outreach Platform',
-    oneliner:`<b>Full-stack cold email automation that finds recruiters across 4 job boards, generates personalized emails, and sends them from your own Gmail.</b> Built for job seekers who want to skip the queue.`,
+    num:'24 · OUTREACH AUTOMATION', title:'ReachOut: Job Outreach Experiment',
+    oneliner:`<b>Job applications are already enough work. I wanted to see which parts software could make easier.</b> A developer experiment exploring job discovery and organized outreach workflows.`,
     tags:['JavaScript','Supabase','Gmail API','Google OAuth','Microsoft OAuth','Hunter.io','RapidAPI'],
     body:`
       <h4>What it does</h4>
@@ -1662,8 +1907,8 @@ const PROJECTS = {
     ]
   },
   phone: {
-    num:'23 · LOCAL VOICE AI', title:'AI Phone Agent: Local Voice AI System',
-    oneliner:`<b>Fully working AI phone agent that answers calls and holds real conversations</b>, running completely free on a local machine. No OpenAI, no paid APIs.`,
+    num:'25 · LOCAL VOICE AI', title:'AI Phone Agent: Local Voice AI System',
+    oneliner:`<b>What happens when you give an AI a phone number? I wanted to find out.</b> An experimental voice agent connecting phone calls with speech recognition, language models and synthesized responses.`,
     tags:['Twilio','Node.js','Python','Ollama','Faster-Whisper','Flask','gTTS'],
     body:`
       <h4>How it works</h4>
@@ -1677,11 +1922,12 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/ai-phone-agent/', primary:true}]
   },
   ev3: {
-    num:'24 · ENGINEERING DESIGN', title:'EV3 Autonomous Robot: UC Engineering Design Project',
-    oneliner:`<b>Fully autonomous robot that navigates a line track, detects and grabs a bin by weight classification, and delivers it to the correct drop zone.</b> Built from scratch with zero prior hardware experience.`,
+    num:'26 · ENGINEERING DESIGN', title:'EV3 Autonomous Robot: UC Engineering Design Project',
+    oneliner:`<b>The first few prototypes taught us more about what didn't work than what did.</b> An autonomous robotics project developed using state-machine control and iterative physical testing.`,
     tags:['LabVIEW','LEGO Mindstorms EV3','Sensors','State Machine','ENED1002C'],
     body:`
-      <h4>What I built</h4>
+      <h4>What we built</h4>
+      <p>A robot for UC's engineering design course that navigates a line track, detects and grabs a bin by weight classification, and delivers it to the correct drop zone.</p>
       <ul>
         <li>Single LabVIEW While Loop with a Grabbed boolean state machine controlling every behavior in real time: line following, bin detection, claw actuation, carry, and drop-off. No sequential structures, no human input.</li>
         <li>Dual color sensors in Detect mode straddle the 1-inch black line edges for real-time directional correction. Ultrasonic proximity sensor triggers motorized gear-driven claw at under 5cm distance.</li>
@@ -1692,8 +1938,8 @@ const PROJECTS = {
     links:[{label:'View LinkedIn post ↗', url:'https://www.linkedin.com/posts/anshulraman06_engineering-robotics-labview-ugcPost-7454015401723719680-FJUj', primary:true}]
   },
   atm: {
-    num:'25 · SYSTEMS', title:'Python Banking & ATM System',
-    oneliner:`<b>Full console-based banking with persistent storage, PIN security &amp; admin panel.</b>`,
+    num:'27 · SYSTEMS', title:'Python Banking & ATM System',
+    oneliner:`<b>One of my earlier experiments in making software remember things correctly.</b> A console banking application with persistent records and transaction handling.`,
     tags:['Python','File I/O','ATM Logic'],
     body:`
       <h4>Features</h4>
@@ -1706,8 +1952,8 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/atm-system', primary:true}]
   },
   bus: {
-    num:'26 · SYSTEMS', title:'Python Bus Booking System',
-    oneliner:`<b>File-backed bus reservation with seat tracking, cancellation, and unique booking IDs.</b>`,
+    num:'28 · SYSTEMS', title:'Python Bus Booking System',
+    oneliner:`<b>Even a small booking system has a surprising number of things that can go wrong.</b> An early reservation system involving seat tracking, persistence and booking logic.`,
     tags:['Python','File I/O','Booking Logic'],
     body:`
       <h4>Features</h4>
@@ -1720,55 +1966,55 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/bus-booking-system/', primary:true}]
   },
   med: {
-    num:'27 · AI HARDWARE', title:'AI-Integrated Medicine Dispensing Machine',
-    oneliner:`<b>Assistive hardware prototype for Alzheimer's and dementia patients</b>, designed to reduce missed doses and improve caregiver visibility.`,
+    num:'29 · AI HARDWARE', title:'AI-Integrated Medicine Dispensing Machine',
+    oneliner:`<b>An early experiment in connecting hardware, software and a practical everyday problem.</b> A connected medication dispensing prototype exploring identity verification and caregiver notifications.`,
     tags:['AI Hardware','Facial Recognition','IoT','ENED'],
     body:`
       <h4>What it does</h4>
+      <p>The idea was to help people living with Alzheimer's and dementia keep track of scheduled doses, and to give caregivers better visibility.</p>
       <ul>
-        <li>4-person team prototype: a smart dispenser that verifies the patient, delivers the scheduled dose, and escalates emergencies.</li>
+        <li>4-person team prototype: a smart dispenser that verifies the patient, delivers the scheduled dose, and notifies caregivers.</li>
         <li>Camera-based facial recognition verifies the patient before dispensing, reducing the chance of a wrong-patient dose in the prototype.</li>
-        <li>Automated alerts to caregivers + emergency call trigger in life-threatening scenarios.</li>
+        <li>Automated alerts to caregivers, with an emergency call trigger explored in the prototype.</li>
         <li>Explores medication adherence, caregiver burden, and patient safety. A prototype, not a certified medical device.</li>
       </ul>`,
     links:[]
   },
   rat: {
-    num:'28 · OFFENSIVE SECURITY', title:'RAT Development & Pen Testing',
-    oneliner:`<b>Controlled Remote Access Trojan lab</b>: full-device compromise, 12+ remote functions, ethical documentation. Lab-only, ethically operated.`,
-    tags:['Metasploit','Kali Linux','Offensive Labs'],
+    num:'30 · SECURITY LAB', title:'Remote Access Security Lab',
+    oneliner:`<b>A controlled lab for understanding how remote access software can be abused, and how to defend against it.</b> Permission-based, isolated and kept to a learning environment.`,
+    tags:['Kali Linux','Metasploit','Defensive Analysis'],
     body:`
-      <h4>What I researched</h4>
+      <h4>What I studied</h4>
       <ul>
-        <li>Cross-platform RAT: real-time surveillance, GPS tracking, SMS exfiltration in isolated lab.</li>
-        <li>Post-exploitation research on Android &amp; Windows: documented system permission weaknesses.</li>
-        <li>Compiled ethical-use guidelines and mitigation steps as final deliverable.</li>
+        <li>How remote access tools take advantage of system permissions on Android and Windows, examined only inside an isolated lab.</li>
+        <li>The permission weaknesses involved, documented alongside mitigation steps.</li>
+        <li>Responsible practice: the final deliverable was a set of ethical-use guidelines and mitigation steps.</li>
       </ul>`,
     links:[]
   },
   wifi: {
-    num:'29 · WIRELESS SECURITY', title:'Wi-Fi Penetration Testing Device',
-    oneliner:`<b>ESP8266 wireless auditing</b>: evil twin APs, deauth testing, 50+ beacon floods.`,
+    num:'31 · SECURITY LAB', title:'Wi-Fi Security Testing Device',
+    oneliner:`<b>A small ESP8266 device for studying how wireless networks hold up under stress.</b> Built and tested in a controlled, permission-based environment.`,
     tags:['ESP8266','Aircrack-ng','Wireless Security'],
     body:`
       <h4>What I built</h4>
       <ul>
-        <li>Portable tool evaluating 802.11 vulnerabilities and deauthentication resilience.</li>
-        <li>"Evil Twin" APs audited 20+ device connection attempts in a controlled environment.</li>
-        <li>50+ simultaneous beacon signals to study wireless congestion thresholds.</li>
+        <li>A portable tool for evaluating known 802.11 weaknesses and how resilient a network is to forced disconnections.</li>
+        <li>A controlled test of how devices respond to look-alike networks, covering 20+ connection attempts.</li>
+        <li>A congestion experiment using 50+ simultaneous beacon signals to study wireless limits.</li>
       </ul>`,
     links:[{label:'View LinkedIn post ↗', url:'https://www.linkedin.com/posts/anshulraman06_hardware-embeddedsystems-developerjourney-activity-7422510046862835712-nYUH', primary:true}]
   },
   phish: {
-    num:'30 · SOCIAL ENGINEERING', title:'Phishing Website Simulation',
-    oneliner:`<b>End-to-end phishing campaigns in a secure lab</b>: credential harvesting, MFA mitigation, defensive analysis.`,
-    tags:['SET','Social Engineering','User Defense'],
+    num:'32 · SECURITY LAB', title:'Phishing Awareness Simulation',
+    oneliner:`<b>A local simulation for studying why phishing works and which defenses help stop it.</b> Run entirely inside a secure lab, with the focus on user awareness and protection.`,
+    tags:['Social Engineering','MFA','User Defense'],
     body:`
       <h4>What I learned</h4>
       <ul>
-        <li>Rebuilt phishing workflows to study password capture and social engineering tactics.</li>
-        <li>Fake login portals and credential harvesting flows recreated in secure local lab.</li>
-        <li>Mitigation: MFA enforcement, user awareness training, email filtering policies.</li>
+        <li>How social engineering tactics work in practice, recreated in a secure local lab.</li>
+        <li>Mitigation: MFA enforcement, user awareness training and email filtering policies.</li>
       </ul>`,
     links:[]
   }
@@ -1786,7 +2032,8 @@ let modalTrigger = null;
 
 function openModal(id) {
   const p = PROJECTS[id]; if (!p) return;
-  modalTrigger = document.activeElement;
+  // A case study can link to another one, so the dialog may already be open.
+  if (!overlay.classList.contains('open')) modalTrigger = document.activeElement;
   mNum.textContent = p.num;
   mTitle.textContent = p.title;
   mOneliner.innerHTML = p.oneliner;
@@ -1800,13 +2047,15 @@ function openModal(id) {
   mClose.focus({preventScroll:true});
 }
 function closeModal() {
+  mBody.querySelectorAll('video').forEach(video => video.pause());
   overlay.classList.remove('open');
   overlay.setAttribute('aria-hidden','true');
   document.body.style.overflow = '';
   modalTrigger?.focus({preventScroll:true});
 }
 
-document.querySelectorAll('[data-id]').forEach(el => el.addEventListener('click', () => openModal(el.dataset.id)));
+document.addEventListener('click', e => { const el = e.target.closest('[data-id]'); if (el) openModal(el.dataset.id); });
+document.querySelectorAll('[data-year]').forEach(el => { el.textContent = Math.max(2026, new Date().getFullYear()); });
 mClose.addEventListener('click', closeModal);
 overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
@@ -1843,117 +2092,143 @@ document.querySelectorAll('.compact-row').forEach(row => {
   row.addEventListener('mouseleave', () => hp.classList.remove('show'));
 });
 
-// Skills — 3D icon stack (every brand-tool I actually use)
-// `c` = glow color on hover. `d` = display color at rest (brightened for dark brands).
+// Six groups. `in` lists the projects that actually use a skill; ids open the case study.
+const ELSEWHERE = { SolFlow:'#experience', Relix:'#experience' };
 const STACK = [
-  // Languages & runtimes
-  { name:'Python',       slug:'python',          c:'#3776AB', d:'3776AB' },
-  { name:'TypeScript',   slug:'typescript',      c:'#3178C6', d:'3178C6' },
-  { name:'JavaScript',   slug:'javascript',      c:'#F7DF1E', d:'F7DF1E' },
-  { name:'C',            slug:'c',               c:'#A8B9CC', d:'A8B9CC' },
-  { name:'C++',          slug:'cplusplus',       c:'#00599C', d:'4F8DD4' },
-  { name:'Go',           slug:'go',              c:'#00ADD8', d:'00ADD8' },
-  { name:'Rust',         slug:'rust',            c:'#FFFFFF', d:'FFFFFF' },
-  { name:'Kotlin',       slug:'kotlin',          c:'#7F52FF', d:'A88BFF' },
-  { name:'Swift',        slug:'swift',           c:'#F05138', d:'F05138' },
-  { name:'WebAssembly',  slug:'webassembly',     c:'#654FF0', d:'8F7DFF' },
-  { name:'Bash',         slug:'gnubash',         c:'#4EAA25', d:'4EAA25' },
-  { name:'PowerShell',   slug:'powershell',      c:'#5391FE', d:'5391FE' },
-  { name:'Node.js',      slug:'nodedotjs',       c:'#5FA04E', d:'5FA04E' },
-  { name:'Deno',         slug:'deno',            c:'#70FFAF', d:'70FFAF' },
-  // Frontend / frameworks
-  { name:'React',        slug:'react',           c:'#61DAFB', d:'61DAFB' },
-  { name:'Next.js',      slug:'nextdotjs',       c:'#FFFFFF', d:'FFFFFF' },
-  { name:'Vue',          slug:'vuedotjs',        c:'#4FC08D', d:'4FC08D' },
-  { name:'Jetpack Compose', slug:'jetpackcompose', c:'#4285F4', d:'4285F4' },
-  { name:'Electron',     slug:'electron',        c:'#47848F', d:'9FEAF9' },
-  { name:'Express',      slug:'express',         c:'#FFFFFF', d:'FFFFFF' },
-  { name:'FastAPI',      slug:'fastapi',         c:'#009688', d:'05C3A8' },
-  { name:'MapLibre',     slug:'maplibre',        c:'#396CB2', d:'6E9BE0' },
-  { name:'Tailwind',     slug:'tailwindcss',     c:'#06B6D4', d:'06B6D4' },
-  { name:'Three.js',     slug:'threedotjs',      c:'#FFFFFF', d:'FFFFFF' },
-  { name:'Flask',        slug:'flask',           c:'#FFFFFF', d:'FFFFFF' },
-  { name:'SWR',          slug:'swr',             c:'#FFFFFF', d:'FFFFFF' },
-  { name:'HTML5',        slug:'html5',           c:'#E34F26', d:'E34F26' },
-  { name:'CSS3',         slug:'css3',            c:'#1572B6', d:'1572B6' },
-  { name:'PWA',          slug:'pwa',             c:'#5A0FC8', d:'A077F5' },
-  // Data / cloud / deploy
-  { name:'PostgreSQL',   slug:'postgresql',      c:'#4169E1', d:'4169E1' },
-  { name:'Supabase',     slug:'supabase',        c:'#3ECF8E', d:'3ECF8E' },
-  { name:'SQLite',       slug:'sqlite',          c:'#003B57', d:'4FA8D4' },
-  { name:'Qdrant',       slug:'qdrant',          c:'#DC244C', d:'DC244C' },
-  { name:'Docker',       slug:'docker',          c:'#2496ED', d:'2496ED' },
-  { name:'Coolify',      slug:'coolify',         c:'#6B16ED', d:'9A6BFF' },
-  { name:'Cloudflare',   slug:'cloudflare',      c:'#F38020', d:'F38020' },
-  { name:'Gitea',        slug:'gitea',           c:'#609926', d:'7CC233' },
-  { name:'authentik',    slug:'authentik',       c:'#FD4B2D', d:'FD4B2D' },
-  { name:'n8n',          slug:'n8n',             c:'#EA4B71', d:'EA4B71' },
-  { name:'Vercel',       slug:'vercel',          c:'#FFFFFF', d:'FFFFFF' },
-  { name:'Google Cloud', slug:'googlecloud',     c:'#4285F4', d:'4285F4' },
-  { name:'GH Actions',   slug:'githubactions',   c:'#2088FF', d:'2088FF' },
-  // AI / LLMs / Voice
-  { name:'OpenAI',       slug:'openai',          c:'#74AA9C', d:'EFEFEF' },
-  { name:'Claude',       slug:'anthropic',       c:'#D97757', d:'D97757' },
-  { name:'Gemini',       slug:'googlegemini',    c:'#8E75B2', d:'8E75B2' },
-  { name:'Meta · LLaMA', slug:'meta',            c:'#0866FF', d:'4F8DFF' },
-  { name:'DeepSeek',     slug:'deepseek',        c:'#4D6BFE', d:'4D6BFE' },
-  { name:'Ollama',       slug:'ollama',          c:'#FFFFFF', d:'FFFFFF' },
-  { name:'HuggingFace',  slug:'huggingface',     c:'#FFD21E', d:'FFD21E' },
-  { name:'ElevenLabs',   slug:'elevenlabs',      c:'#FFFFFF', d:'FFFFFF' },
-  // APIs / integrations
-  { name:'Google',       slug:'google',          c:'#4285F4', d:'4285F4' },
-  { name:'Gmail',        slug:'gmail',           c:'#EA4335', d:'EA4335' },
-  { name:'Calendar',     slug:'googlecalendar',  c:'#4285F4', d:'4285F4' },
-  { name:'Microsoft',    slug:'microsoft',       c:'#5E5E5E', d:'B7B7B7' },
-  { name:'Outlook',      slug:'microsoftoutlook',c:'#0078D4', d:'2EA7E0' },
-  { name:'Telegram',     slug:'telegram',        c:'#26A5E4', d:'26A5E4' },
-  { name:'GitHub',       slug:'github',          c:'#9CA3AF', d:'FFFFFF' },
-  { name:'Twilio',       slug:'twilio',          c:'#F22F46', d:'F22F46' },
-  { name:'Canvas',       slug:'instructure',     c:'#E72429', d:'E72429' },
-  // Security
-  { name:'Kali',         slug:'kalilinux',       c:'#557C94', d:'9DB7C9' },
-  { name:'Parrot',       slug:'parrotsecurity',  c:'#15D3F6', d:'15D3F6' },
-  { name:'Wireshark',    slug:'wireshark',       c:'#1679A7', d:'4FA8D4' },
-  { name:'Metasploit',   slug:'metasploit',      c:'#2596CD', d:'2596CD' },
-  { name:'Hashcat',      slug:'hashcat',         c:'#FFFFFF', d:'FFFFFF' },
-  // Systems / tools / hardware
-  { name:'Linux',        slug:'linux',           c:'#FCC624', d:'FCC624' },
-  { name:'Ubuntu',       slug:'ubuntu',          c:'#E95420', d:'E95420' },
-  { name:'Arch Linux',   slug:'archlinux',       c:'#1793D1', d:'2EB8F0' },
-  { name:'macOS',        slug:'apple',           c:'#FFFFFF', d:'FFFFFF' },
-  { name:'Windows',      slug:'windows11',       c:'#0078D4', d:'2EA7E0' },
-  { name:'Git',          slug:'git',             c:'#F05032', d:'F05032' },
-  { name:'VS Code',      slug:'visualstudiocode',c:'#007ACC', d:'2EA7E0' },
-  { name:'Raspberry Pi', slug:'raspberrypi',     c:'#A22846', d:'CC4477' },
-  { name:'Arduino',      slug:'arduino',         c:'#00979D', d:'00979D' },
-  { name:'Espressif',    slug:'espressif',       c:'#E7352C', d:'E7352C' }
+  { group:'Programming languages', items:[
+    { name:'Python', slug:'python', c:'#3776AB', in:['flick','aria','speechlens'] },
+    { name:'Rust', slug:'rust', c:'#FFFFFF', in:['flick','SolFlow','Relix','unispec'] },
+    { name:'C', slug:'c', c:'#A8B9CC' },
+    { name:'C++', slug:'cplusplus', c:'#4F8DD4', in:['esprouter','tutor'] },
+    { name:'Java', slug:'openjdk', c:'#F89820' },
+    { name:'TypeScript', slug:'typescript', c:'#3178C6', in:['roo','aria','chalk','batch'] },
+    { name:'JavaScript', slug:'javascript', c:'#F7DF1E', in:['gradintel','auriva','reachout'] },
+    { name:'Swift', slug:'swift', c:'#F05138', in:['flick','batch','gaslight'] },
+    { name:'Kotlin', slug:'kotlin', c:'#A88BFF', in:['flick','batch'] },
+    { name:'SQL', mark:'SQL', c:'#4FA8D4', in:['credix'] },
+    { name:'Bash', slug:'gnubash', c:'#4EAA25' }
+  ]},
+  { group:'Product development', items:[
+    { name:'React', slug:'react', c:'#61DAFB', in:['roo','chalk','voxvitals','credix'] },
+    { name:'Next.js', slug:'nextdotjs', c:'#FFFFFF', in:['chalk','gaslight','voxvitals','credix'] },
+    { name:'Vue.js', slug:'vuedotjs', c:'#4FC08D' },
+    { name:'Node.js', slug:'nodedotjs', c:'#5FA04E', in:['aria','allcode','phone'] },
+    { name:'FastAPI', slug:'fastapi', c:'#05C3A8', in:['emo'] },
+    { name:'Axum', mark:'Ax', c:'#E8A87C' },
+    { name:'Electron', slug:'electron', c:'#9FEAF9', in:['ariaos'] },
+    { name:'SwiftUI', slug:'swift', c:'#2EA7E0', in:['gaslight'] },
+    { name:'Jetpack Compose', slug:'jetpackcompose', c:'#4285F4' },
+    { name:'Bun', slug:'bun', c:'#FBF0DF', in:['roo'] }
+  ]},
+  { group:'AI engineering', items:[
+    { name:'AI Agents', mark:'Ag', c:'#FF9152', in:['flick','roo','aria','Relix'] },
+    { name:'LLM Orchestration', mark:'Lo', c:'#FF9152', in:['aria'] },
+    { name:'RAG', mark:'RAG', c:'#FF9152', in:['aria'] },
+    { name:'MCP', slug:'modelcontextprotocol', c:'#FFFFFF', in:['aria','roo','flick','allcode'] },
+    { name:'PyTorch', slug:'pytorch', c:'#EE4C2C', in:['speechlens'] },
+    { name:'Qdrant', slug:'qdrant', c:'#DC244C', in:['aria'] },
+    { name:'Local Inference', slug:'ollama', c:'#FFFFFF', in:['roo','speechlens','phone'] },
+    { name:'Context Management', mark:'Cx', c:'#FF9152', in:['roo','allcode'] },
+    { name:'Semantic Retrieval', mark:'Sr', c:'#FF9152', in:['aria'] },
+    { name:'Multimodal AI', mark:'Mm', c:'#FF9152', in:['flick','roo'] }
+  ]},
+  { group:'Systems and infrastructure', items:[
+    { name:'Linux', slug:'linux', c:'#FCC624', in:['cloud'] },
+    { name:'Docker', slug:'docker', c:'#2496ED', in:['aria','cloud','keyhole'] },
+    { name:'Git', slug:'git', c:'#F05032' },
+    { name:'CI/CD', slug:'githubactions', c:'#2088FF', in:['ariaos','credix'] },
+    { name:'PostgreSQL', slug:'postgresql', c:'#6E8BF0', in:['aria','batch','cloud'] },
+    { name:'MySQL', slug:'mysql', c:'#4FA8D4' },
+    { name:'Firebase', slug:'firebase', c:'#FFCA28' },
+    { name:'Supabase', slug:'supabase', c:'#3ECF8E', in:['chalk','voxvitals','gradintel'] },
+    { name:'WebAssembly', slug:'webassembly', c:'#8F7DFF', in:['SolFlow'] },
+    { name:'WebSockets', mark:'Ws', c:'#05C3A8', in:['flick'] },
+    { name:'libp2p', mark:'p2p', c:'#05C3A8' },
+    { name:'Coolify', slug:'coolify', c:'#9A6BFF', in:['cloud'] }
+  ]},
+  { group:'Security and identity', items:[
+    { name:'OAuth 2.0', mark:'2.0', c:'#F78C40', in:['atlas','reachout'] },
+    { name:'OIDC', slug:'openid', c:'#F78C40', in:['atlas'] },
+    { name:'SAML', mark:'SA', c:'#F78C40', in:['atlas'] },
+    { name:'RBAC', mark:'Rb', c:'#F78C40', in:['atlas'] },
+    { name:'TLS', slug:'letsencrypt', c:'#6E9BE0', in:['flick'] },
+    { name:'Authentication', mark:'Au', c:'#F78C40', in:['atlas','batch'] },
+    { name:'Execution Isolation', mark:'Ei', c:'#F78C40', in:['Relix','aria'] }
+  ]},
+  { group:'Embedded systems', items:[
+    { name:'ESP32', slug:'espressif', c:'#E7352C', in:['aria'] },
+    { name:'ESP8266', slug:'espressif', c:'#E7352C', in:['esprouter','wifi'] },
+    { name:'ESP-IDF', slug:'espressif', c:'#E7352C', in:['aria'] },
+    { name:'Bluetooth LE', slug:'bluetooth', c:'#4F8DFF', in:['emo'] },
+    { name:'Hardware Integration', mark:'Hw', c:'#9DB7C9', in:['emo','ev3','aria','med'] }
+  ]}
 ];
 
 (function renderStack() {
-  const grid = document.getElementById('stackGrid');
-  if (!grid) return;
-  STACK.forEach((s, i) => {
-    const tile = document.createElement('div');
-    tile.className = 'ic-tile';
-    tile.style.setProperty('--c', s.c);
-    tile.style.setProperty('--d', (i * 25) + 'ms');
-    const iconURL = `https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${s.slug}.svg`;
-    tile.style.setProperty('--d', '#' + s.d);
-    tile.innerHTML = `
-      <div class="icon" style="--icon-url:url('${iconURL}')" role="img" aria-label="${s.name}"></div>
-      <span>${s.name}</span>`;
-    grid.appendChild(tile);
+  const root = document.getElementById('stackGrid');
+  if (!root) return;
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+  let open = null;
+  const close = () => {
+    if (!open) return;
+    open.tile.setAttribute('aria-expanded', 'false');
+    open.panel.hidden = true;
+    open = null;
+  };
+  STACK.forEach((set, g) => {
+    const group = make('div', 'stack-group');
+    const grid = make('div', 'stack-grid');
+    const panel = make('div', 'stack-used');
+    panel.id = `stackUsed${g}`;
+    panel.hidden = true;
+    group.append(make('h3', 'stack-group-h', set.group), grid, panel);
+    set.items.forEach(s => {
+      const tile = make(s.in ? 'button' : 'div', 'ic-tile');
+      tile.style.setProperty('--c', s.c);
+      const icon = make('i', s.slug ? 'icon' : 'icon-mark', s.slug ? '' : s.mark);
+      icon.setAttribute('aria-hidden', 'true');
+      if (s.slug) icon.style.setProperty('--icon-url', `url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${s.slug}.svg')`);
+      tile.append(icon, make('span', '', s.name));
+      if (s.in) {
+        tile.type = 'button';
+        tile.setAttribute('aria-expanded', 'false');
+        tile.setAttribute('aria-controls', panel.id);
+        tile.addEventListener('click', () => {
+          const same = open && open.tile === tile;
+          close();
+          if (same) return;
+          panel.replaceChildren(make('span', 'stack-used-h', `${s.name}, used in`), ...s.in.map(id => {
+            if (ELSEWHERE[id]) {
+              const a = make('a', '', `${id} (Experience)`);
+              a.href = location.pathname + location.search + ELSEWHERE[id];
+              return a;
+            }
+            const b = make('button', '', PROJECTS[id].title.split(':')[0]);
+            b.type = 'button';
+            b.dataset.id = id;
+            return b;
+          }));
+          panel.hidden = false;
+          tile.setAttribute('aria-expanded', 'true');
+          open = { tile, panel };
+        });
+      }
+      grid.append(tile);
+    });
+    root.append(group);
   });
   // 3D mouse-tilt only on devices with a fine pointer (skip touch)
-  const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if (fine) {
-    grid.querySelectorAll('.ic-tile').forEach(tile => {
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    root.querySelectorAll('.ic-tile').forEach(tile => {
       tile.addEventListener('mousemove', e => {
         const r = tile.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        tile.style.setProperty('--rx', (-y * 22) + 'deg');
-        tile.style.setProperty('--ry', (x * 22) + 'deg');
+        tile.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - 0.5) * 22) + 'deg');
+        tile.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 22) + 'deg');
       });
       tile.addEventListener('mouseleave', () => {
         tile.style.setProperty('--rx', '0deg');
@@ -1964,7 +2239,7 @@ const STACK = [
 })();
 
 // scroll-spy nav (only highlights the section links, not brand or CTA)
-const sections = ['hero','about','experience','work','skills','education','contact'];
+const sections = ['hero','work','experience','about','archive','skills','education','community','contact'];
 const linkLinks = Array.from(document.querySelectorAll('.tab-links a'));
 const drawerLinks = Array.from(document.querySelectorAll('.mobile-drawer a'));
 const io = new IntersectionObserver(entries => {

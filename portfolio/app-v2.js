@@ -10,9 +10,20 @@ const previewImages = {
   gradintel: 'assets/project-previews/gradintel.webp',
   chalk: 'assets/project-previews/chalk.webp',
   gaslight: 'assets/project-previews/gaslight.webp',
-  roo: 'assets/project-previews/roo/01-agent-at-work.webp'
+  roo: 'assets/project-previews/roo/01-agent-at-work.webp',
+  flick: 'assets/project-previews/flick/01-tell-your-computer.webp',
+  aria: 'assets/project-previews/aria/01-workspace.webp',
+  batch: 'assets/brands/batch-current.svg'
 };
 const previewGalleries = {
+  flick: [
+    'assets/project-previews/flick/01-tell-your-computer.webp',
+    'assets/project-previews/flick/03-say-it.webp',
+    'assets/project-previews/flick/02-demo-poster.webp',
+    'assets/project-previews/flick/04-works-in-your-apps.webp',
+    'assets/project-previews/flick/05-change-your-mind.webp',
+    'assets/project-previews/flick/06-link-devices.webp'
+  ],
   roo: [
     'assets/project-previews/roo/01-agent-at-work.webp',
     'assets/project-previews/roo/06-new-home-page.webp',
@@ -21,6 +32,9 @@ const previewGalleries = {
   ]
 };
 const previewAlts = {
+  flick: 'Flick artwork: telling a computer what to do',
+  aria: 'ARIA artwork: the Aria OS workspace',
+  batch: 'Batch logo',
   chalk: 'Chalk promotional artwork',
   gaslight: 'Gaslight Maps screenshot: aerial survey incident view',
   roo: 'Roo promotional image: the agent books a hotel while the side panel shows each step'
@@ -74,7 +88,7 @@ tracks.forEach(track => {
   track.addEventListener('mouseenter', () => previewProject(track.dataset.id));
   track.addEventListener('focus', () => previewProject(track.dataset.id));
 });
-previewProject('aria');
+previewProject('flick');
 
 let motionPaused = false;
 
@@ -83,7 +97,10 @@ let projectTrigger = null;
 function openModal(id, trigger) {
   const project = PROJECTS[id];
   if (!project) return;
-  projectTrigger = trigger || document.activeElement;
+  // A case study can link to another one, so the dialog may already be open.
+  if (!caseStudy.open) projectTrigger = trigger || document.activeElement;
+  else caseStudy.querySelectorAll('video').forEach(video => video.pause());
+  caseStudy.dataset.project = id;
   $('#mNum').textContent = project.num;
   $('#mTitle').textContent = project.title;
   $('#mOneliner').innerHTML = project.oneliner;
@@ -95,7 +112,7 @@ function openModal(id, trigger) {
     return a;
   }));
   $('#hoverPreview').classList.remove('show');
-  caseStudy.showModal();
+  if (!caseStudy.open) caseStudy.showModal();
   caseStudy.scrollTop = 0;
   document.body.classList.add('locked');
   $('#mClose').focus({preventScroll: true});
@@ -103,7 +120,7 @@ function openModal(id, trigger) {
 function closeModal() { caseStudy.close(); }
 document.addEventListener('click', event => {
   const trigger = event.target.closest('[data-id]');
-  if (trigger) openModal(trigger.dataset.id, trigger);
+  if (trigger && trigger.dataset.id in PROJECTS) openModal(trigger.dataset.id, trigger);
 });
 $('#mClose').addEventListener('click', closeModal);
 caseStudy.addEventListener('click', event => {
@@ -173,6 +190,8 @@ if (!reducedMotion.matches) {
     el.classList.add('reveal'); revealObserver.observe(el);
   });
 }
+
+$$('[data-year]').forEach(el => { el.textContent = Math.max(2026, new Date().getFullYear()); });
 
 let lastY = 0, framePending = false;
 addEventListener('scroll', () => {

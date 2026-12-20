@@ -1,40 +1,68 @@
 // Content preserved from the original portfolio.
 const PROJECTS = {
-  aria: {
-    num:'TRACK 01 · PERSONAL AI OPERATING SYSTEM', title:'ARIA: Personal AI Operating System',
-    oneliner:`<b>An independently engineered personal AI system with persistent memory, more than 150 tools, supervised execution and interfaces across messaging, web, voice and wearable hardware.</b> Built to preserve context across the tools I use every day and turn requests into controlled, verifiable actions.`,
-    tags:['Node.js','TypeScript','Python','PostgreSQL','Supabase','Qdrant','Docker','Coolify','Electron','ESP-IDF','MCP'],
+  flick: {
+    num:'TRACK 01 · OPEN SOURCE COMPUTER-USE AGENT', title:'Flick: Open Source Computer-Use Agent',
+    oneliner:`<b>I didn't want another AI subscription. Things escalated.</b> An open-source computer-use agent that lets AI interact with native applications through voice and text, connecting computers and phones across 5 operating systems.`,
+    tags:['Python','Swift','Rust','Kotlin','WebSockets','MCP'],
     body:`
-      <h4>Why I built it</h4>
-      <p>I wanted an assistant that could carry context across conversations and applications instead of making me explain the same information repeatedly. That led me to build a shared memory and execution system capable of operating across the services I already use.</p>
+      <video class="case-film" controls playsinline preload="none" poster="assets/project-previews/flick/02-demo-poster.webp" aria-label="Flick demo video">
+        <source src="assets/flick-demo.mp4" type="video/mp4">
+      </video>
+      <h4>How it started</h4>
+      <p>When OpenAI released Skydive, my first thought was, "This is really cool." My second thought was, "Do I really need another subscription?"</p>
+      <p>I came across an open-source alternative called Freefall, but it didn't work reliably enough for me. So I decided to build my own.</p>
+      <p>What started as an attempt to create a free alternative eventually turned into a much more ambitious question: what would a computer-use agent look like if I built it around the way I actually use my devices?</p>
+      <p>That's how Flick started.</p>
+      <h4>Why stop at one device?</h4>
+      <p>I use multiple devices, and I didn't want an AI assistant that was restricted to whichever computer or phone I happened to be using.</p>
+      <p>I developed Flick Link, an authenticated communication system that allows paired phones and computers to send tasks to one another.</p>
+      <p>You can speak to your phone and have your computer execute the task, or send instructions from your computer to a paired phone.</p>
+      <p>The goal is to make interacting with devices feel like one connected experience rather than several isolated operating systems.</p>
+      <img class="case-shot" src="assets/project-previews/flick/06-link-devices.webp" alt="Flick settings on a Mac: the Link page with a Windows PC, an iPhone and an Android phone paired" width="1440" height="1061" loading="lazy" decoding="async">
+      <h4>Making it fast enough to actually use</h4>
+      <p>Getting an AI agent to click buttons is one thing. Getting it to respond quickly enough that you don't give up and click the buttons yourself is another.</p>
+      <p>I developed a low-latency execution pipeline using deterministic command routing, speculative planning, batched API calls and parallel accessibility tree traversal.</p>
+      <p>On a 436-node macOS Finder accessibility tree, the optimized traversal reduced scan latency from <b>480-1,027 ms to 45-56 ms</b>. That measures one accessibility scan on a real Mac, not a whole task from start to finish.</p>
+      <p>For common commands, Flick can bypass model inference entirely.</p>
       <h4>Engineering highlights</h4>
       <ul>
-        <li>Engineered a persistent memory architecture with hybrid search across a knowledge vault of more than 1,000 notes, conversation history, dated facts and relationship context. Users can review and control remembered information.</li>
-        <li>Integrated more than 150 tools for research, communication, scheduling, file operations and delegated computing, with deterministic approval gates for sensitive actions and isolation between personal and group conversations.</li>
-        <li>Developed an always-on execution environment for lengthy research, coding and browser tasks, with durable job state, progress reporting, scheduling, cancellation and recovery.</li>
-        <li>Built interfaces across Telegram, Discord, web, Siri, live voice and custom ESP32 wearable hardware, including wake word detection, camera integration and interruptible speech.</li>
-        <li>Released Aria OS for Windows and macOS. Maintained 107 test, probe and simulation suites across the ARIA system.</li>
+        <li>Built an open-source computer-use agent combining multimodal LLM planning, accessibility tree analysis and native input automation to execute natural language instructions across 5 operating systems.</li>
+        <li>Developed a low-latency execution pipeline using deterministic command routing, speculative planning, batched API calls and parallel tree traversal.</li>
+        <li>Implemented an asynchronous agent runtime with concurrent planning and execution, stale state validation, action verification and interruptible workflows.</li>
+        <li>Developed authenticated cross-device task delegation using certificate-pinned TLS, alongside a WebSocket-based client-runtime protocol.</li>
+        <li>Integrated local speech recognition, interchangeable AI providers and real-time user corrections.</li>
+        <li>Published source code, public releases and developer documentation.</li>
       </ul>
+      <h4>What I learned</h4>
+      <p>An impressive AI demo and a genuinely useful AI product are very different things.</p>
+      <p>Most of the interesting engineering happens in the gap between the two: latency, verification, recovery, state management and dealing with everything that can go wrong when a model interacts with real software.</p>
+      <p>Apparently, avoiding another subscription was enough motivation to build an entire cross-platform computer-use agent.</p>
+      <h4>The fine print</h4>
+      <p>Flick is free and MIT licensed, but the AI provider you connect may charge for model access. Features differ by platform: Linux is in beta, the iPhone app is built through Xcode, and Flick Link covers Mac, Windows, Android and iPhone. Devices need to be paired and given permission before anything can be controlled.</p>
+      <p>Flick builds on open-source work by Farza, the Freefall contributors and the OpenSkydive contributors. Full credits are in the repository's license files.</p>
       <h4>Stack</h4>
-      <p class="stack-line">Node.js · TypeScript · Python · PostgreSQL · Supabase · Qdrant · Docker · Coolify · Electron · ESP-IDF · MCP</p>`,
+      <p class="stack-line">Python · Swift · Rust · Kotlin · WebSockets · MCP</p>`,
     links:[
-      {label:'Project website ↗', url:'https://aria.anshulraman.com/', primary:true},
-      {label:'Desktop releases ↗', url:'https://github.com/itsramananshul/aria-os-releases'},
-      {label:'Wearable firmware ↗', url:'https://github.com/itsramananshul/ARIA-WatcherFirmware'},
-      {label:'Wearable web console ↗', url:'https://github.com/itsramananshul/ARIA-WatcherWeb'}
+      {label:'Website ↗', url:'https://flick.anshullabs.com/', primary:true},
+      {label:'Download ↗', url:'https://github.com/itsramananshul/flick/releases/latest'},
+      {label:'GitHub ↗', url:'https://github.com/itsramananshul/flick'},
+      {label:'Architecture ↗', url:'https://github.com/itsramananshul/flick/blob/main/desktop/README.md'},
+      {label:'Device communication ↗', url:'https://github.com/itsramananshul/flick/blob/main/docs/link.md'}
     ]
   },
   roo: {
-    num:'TRACK 02 · AI BROWSER', title:'Roo: The AI Browser',
-    oneliner:`<b>A free, open-source web browser with an AI agent built in.</b> Tell the agent in the side panel what you need and it does the work in your browser, running on the AI you already pay for instead of locking you into its own plan.`,
-    tags:['Chromium','TypeScript','React','Bun','MCP','Open Source'],
+    num:'TRACK 02 · OPEN SOURCE AI BROWSER', title:'Roo: The AI Browser',
+    oneliner:`<b>I wanted an AI browser without another AI subscription. So I built one.</b> An open-source Chromium-based AI browser that lets users automate the web using existing AI subscriptions, API providers, installed coding agents or locally running models.`,
+    tags:['TypeScript','React','Bun','Chromium','MCP'],
     body:`
       <h4>Why I built it</h4>
-      <p>AI browsers usually tie you to their own model and their own subscription. I wanted a complete browser whose agent could run on whatever AI I already use: a coding agent I already pay for, my own API keys, or a model running entirely on my machine.</p>
+      <p>Most AI browsers want you to use their AI, their subscription and their ecosystem.</p>
+      <p>I already had access to multiple AI models and coding agents. I wanted a browser that could use those instead of asking me to pay for another service.</p>
+      <p>Roo started as an experiment in building that experience.</p>
       <h4>What it does</h4>
-      <p><b>The agent does the work.</b> Tell the agent in the side panel what you need and it reads the page you're on, clicks, fills things in and hands back the result, using 47 browser tools. Here it books a hotel while the side panel shows each step.</p>
+      <p><b>The agent does the work.</b> Tell the agent in the side panel what you need and it reads the page you're on, clicks, fills things in and hands back the result, using 57 browser tools. Here it books a hotel while the side panel shows each step.</p>
       <img class="case-shot" src="assets/project-previews/roo/01-agent-at-work.webp" alt="Roo promotional image: the agent books a hotel while the side panel shows each step" width="1440" height="810" loading="lazy" decoding="async">
-      <p><b>Bring your own AI.</b> Roo runs on the AI you already pay for instead of its own plan: coding agents such as Claude Code, Codex and OpenCode signed in with your own subscription, your own API keys for OpenAI, Anthropic and Gemini, or fully local models through Ollama.</p>
+      <p><b>Bring your own AI.</b> Roo can find 11 known coding agent CLIs on your computer, including Claude Code, Codex and OpenCode, and run on the subscription you already have. You can also use your own API keys for OpenAI, Anthropic and Gemini, or fully local models through Ollama.</p>
       <img class="case-shot" src="assets/project-previews/roo/02-bring-your-own-ai.webp" alt="Roo promotional image: choosing Claude Code, Codex, OpenCode or your own OpenAI, Anthropic, Gemini or Ollama key" width="1440" height="810" loading="lazy" decoding="async">
       <p><b>Work that runs on its own.</b> Scheduled tasks run on their own with retries and show what changed since the last run, and page watches tell you when a page you care about changes.</p>
       <img class="case-shot" src="assets/project-previews/roo/03-schedules-and-watches.webp" alt="Roo promotional image: scheduled tasks and page watches" width="1440" height="810" loading="lazy" decoding="async">
@@ -44,26 +72,84 @@ const PROJECTS = {
       <img class="case-shot" src="assets/project-previews/roo/05-voice.webp" alt="Roo promotional image: voice input" width="1440" height="810" loading="lazy" decoding="async">
       <p><b>A home page built for the agent.</b> Every new tab opens to a page where you pick a provider or agent and start a task, with your recent sites and the results of scheduled tasks alongside.</p>
       <img class="case-shot" src="assets/project-previews/roo/06-new-home-page.webp" alt="Roo promotional image: the new tab home page" width="1440" height="810" loading="lazy" decoding="async">
+      <h4>Making smaller models useful</h4>
+      <p>One of the most interesting problems I encountered was context management.</p>
+      <p>The agent's complete tool catalogue could consume roughly 40K tokens, while smaller local models might only support an 8K-token context window.</p>
+      <p>Giving those models more tools was actually making them less capable because they couldn't retain enough useful context.</p>
+      <p>I implemented dynamic token budgeting, selective tool exposure, on-demand tool discovery and prompt compaction to make the broader tool catalogue accessible without loading all of it into the context window at once.</p>
+      <h4>When agents do things twice</h4>
+      <p>An AI agent repeating a harmless search is annoying. An agent repeating an email submission or purchase is a much more interesting problem.</p>
+      <p>I implemented persistent action journaling and retry reconciliation so the system can check whether a consequential action already occurred before attempting it again.</p>
+      <p>This helps preserve recoverable task state and guard against duplicate actions across failures and restarts.</p>
+      <h4>Engineering highlights</h4>
+      <ul>
+        <li>Built and released an open-source Chromium-based browser agent platform supporting 57 browser tools, local and cloud inference, interoperability with installed coding agent CLIs, multimodal document processing and scheduled automation.</li>
+        <li>Implemented adaptive context management for resource-constrained models through dynamic token budgeting, selective tool exposure, on-demand discovery and prompt compaction.</li>
+        <li>Developed persistent action journaling, retry reconciliation and sequential tool execution to improve execution reliability.</li>
+        <li>Integrated local speech input, browser session management, scheduled workflows, page monitoring and user steering.</li>
+        <li>Implemented or extended browser integration and document-processing tools, including OCR, PDF forms, code execution and multimodal analysis.</li>
+      </ul>
       <h4>Under the hood</h4>
       <ul>
-        <li>Built on a custom Chromium build, compiled from source, and shipped as a desktop browser for macOS and Windows, with tabs, sign-ins, extensions and history working the way you expect.</li>
+        <li>Roo is a fork of BrowserOS, so the base browser and many of its components come from that project. My work is in extending it: the agent experience, tools and reliability changes described here.</li>
+        <li>Ships as a desktop browser for macOS and Windows on a custom Chromium build, with tabs, sign-ins, extensions and history working the way you expect.</li>
         <li>Verified in-app updates from GitHub Releases: an installer is refused unless its SHA-256 matches. Conversations, memory and keys stay in a local database, with no Roo account.</li>
       </ul>
+      <p>Turns out getting AI to browse the internet responsibly is a considerably bigger problem than getting it to open a tab.</p>
       <h4>Stack</h4>
-      <p class="stack-line">Chromium (custom build) · TypeScript · React · Bun</p>`,
+      <p class="stack-line">TypeScript · React · Bun · Chromium · MCP</p>`,
     links:[
       {label:'Website ↗', url:'https://roo.anshullabs.com/', primary:true},
       {label:'Download ↗', url:'https://github.com/itsramananshul/Roo/releases/latest'},
       {label:'GitHub ↗', url:'https://github.com/itsramananshul/Roo'}
     ]
   },
+  aria: {
+    num:'TRACK 03 · PERSONAL AI OPERATING SYSTEM', title:'ARIA: Personal AI Operating System',
+    oneliner:`<b>I got tired of explaining myself to AI. So I gave it a memory.</b> A persistent personal AI operating system connecting memory, 150+ tools, desktop applications, messaging, voice and custom embedded hardware.`,
+    tags:['TypeScript','Python','Node.js','PostgreSQL','Qdrant','Docker','Electron','ESP32','MCP'],
+    body:`
+      <h4>Why I built it</h4>
+      <p>I was using multiple AI platforms, but every new conversation felt like introducing myself to someone who had immediately forgotten everything I had told them yesterday.</p>
+      <p>I wanted an assistant that could retain useful knowledge, understand my routines and work across the applications I already used.</p>
+      <p>So I started building ARIA.</p>
+      <p>What began as a personal assistant gradually became a shared memory, execution and communication system that I now use every day.</p>
+      <h4>The problem with memory</h4>
+      <p>Storing information is relatively easy. Deciding which information is useful, when to retrieve it and how to keep it up to date is considerably more interesting.</p>
+      <p>ARIA combines semantic retrieval, exact-term search, reranking, dated information and incremental indexing to maintain useful context across independent conversations.</p>
+      <p>The goal isn't simply to remember everything. It's to make the right information available when it matters.</p>
+      <h4>From software to hardware</h4>
+      <p>Eventually, I wanted ARIA to be accessible without opening another application.</p>
+      <p>That led me to build custom ESP32-based voice and vision hardware with wake-word detection, live interaction and camera integration.</p>
+      <p>Apparently, building a personal AI assistant wasn't enough. I also needed to give it a physical presence.</p>
+      <h4>Engineering highlights</h4>
+      <ul>
+        <li>Developed a persistent AI orchestration platform coordinating 150+ tools through a shared execution architecture with multi-provider model routing, delegated computing, persistent job state, background scheduling and automated failure recovery.</li>
+        <li>Implemented a long-term memory and retrieval architecture indexing 1,000+ knowledge base documents and conversations from 6 AI platforms, combining vector search, lexical retrieval, semantic reranking, temporal metadata and incremental indexing.</li>
+        <li>Built a supervised execution environment with sandboxed workers, deterministic approval gates, authenticated system access and private context isolation.</li>
+        <li>Maintained 107 test, probe and simulation suites across the system.</li>
+        <li>Developed desktop applications and custom ESP32-S3 voice and vision firmware with wake-word detection, camera integration and interruptible speech.</li>
+        <li>Achieved approximately 1 to 2 seconds to first audio in documented internal use.</li>
+      </ul>
+      <p>ARIA is reachable through Telegram, Discord, web, Siri, live voice, the wearable and a desktop app. The desktop side has its own entry: <button class="case-jump" type="button" data-id="ariaos">Aria OS</button>.</p>
+      <h4>Stack</h4>
+      <p class="stack-line">TypeScript · Python · Node.js · PostgreSQL · Qdrant · Docker · Electron · ESP32 · MCP</p>`,
+    links:[
+      {label:'Project website ↗', url:'https://aria.anshulraman.com/', primary:true},
+      {label:'Desktop releases ↗', url:'https://github.com/itsramananshul/aria-os-releases'},
+      {label:'Wearable firmware ↗', url:'https://github.com/itsramananshul/ARIA-WatcherFirmware'},
+      {label:'Wearable web console ↗', url:'https://github.com/itsramananshul/ARIA-WatcherWeb'}
+    ]
+  },
   chalk: {
-    num:'TRACK 03 · INTERACTIVE STEM LEARNING', title:'Chalk: Interactive STEM Notebook',
-    oneliner:`<b>An interactive STEM notebook that turns mathematics, physics and chemistry questions into worked derivations, adjustable 3D simulations and narrated explanations.</b> Change a variable and explore how the underlying model responds.`,
+    num:'TRACK 04 · INTERACTIVE STEM LEARNING', title:'Chalk: Interactive STEM Notebook',
+    oneliner:`<b>Physics equations are slightly less terrifying when you can play with them.</b> An interactive STEM notebook that turns mathematics, physics and chemistry questions into worked derivations, adjustable 3D simulations and narrated explanations.`,
     tags:['TypeScript','Next.js','React','Three.js','mathjs','KaTeX','Gemini','Supabase','Vercel','Python','FFmpeg'],
     body:`
       <h4>Why we built it</h4>
-      <p>Understanding an equation does not always mean being able to visualize the system it describes. Physics I made that gap especially apparent. Chalk was built to connect a written solution with a model that students can manipulate, helping them investigate the relationship between the calculation and the physical behavior.</p>
+      <p>Physics taught me that understanding an equation and understanding what the equation actually describes are two very different things.</p>
+      <p>We wanted to build something that connects the mathematics with an interactive representation of the underlying system.</p>
+      <p>Instead of simply reading an explanation, students can change variables, observe what happens and explore why the result changes.</p>
       <h4>Engineering highlights</h4>
       <ul>
         <li>Built a notebook workflow that accepts typed or photographed questions and preserves the original problem, worked solution and interactive visualization together.</li>
@@ -84,22 +170,28 @@ const PROJECTS = {
     ]
   },
   gaslight: {
-    num:'TRACK 04 · GEOSPATIAL SYSTEMS AND DISASTER RESPONSE', title:'Gaslight Maps: Evidence-Aware Disaster Mapping',
-    oneliner:`<b>A disaster response mapping prototype combining aerial surveys, field observations and evidence-aware walking directions.</b> Built web and native iPhone experiences that communicate where passage has been reported open, blocked or remains uncertain.`,
+    num:'TRACK 05 · GEOSPATIAL SYSTEMS AND DISASTER RESPONSE', title:'Gaslight Maps: Evidence-Aware Disaster Mapping',
+    oneliner:`<b>A map should know when it doesn't know.</b> A disaster response mapping system combining aerial imagery, field observations and evidence-aware graph routing to identify potentially usable paths through changing environments.`,
     tags:['Next.js','TypeScript','SwiftUI','MapLibre','OpenStreetMap','GeoTIFF','NodeODM','SQLite','Graphology','Vultr','Docker'],
     body:`
       <h4>Why we built it</h4>
-      <p>After a disaster, the street network on a conventional map may no longer describe the routes people can actually use. Reports from people on the ground and aerial imagery can reveal changing conditions, but those observations need to be connected to specific locations before they can inform a navigation decision.</p>
+      <p>A conventional map assumes the roads on it still exist and remain usable.</p>
+      <p>After a disaster, that assumption can become dangerous.</p>
+      <p>We wanted to build a mapping system that incorporates recent aerial imagery and observations from people on the ground, while communicating uncertainty rather than pretending every route is safe.</p>
       <h4>Engineering highlights</h4>
       <ul>
-        <li>Led development of the web and iOS applications, including incident creation, field reporting, aerial imagery uploads and shared incident data.</li>
-        <li>Integrated OpenStreetMap geometry and georeferenced imagery. The aerial processing workflow assembled an 18-photo drone survey into a map overlay using NodeODM on Vultr.</li>
-        <li>Developed evidence-aware routing over passages reported open, excluding blocked, hazardous, disputed and unverified segments within incidents. The prototype can return a partial route or no route when available evidence is insufficient.</li>
-        <li>Connected native field reporting to the same incident backend as the web experience, with separate reporting and verification roles and an observation history.</li>
-        <li>Tested the Cincinnati example from imagery upload through rerouting around a reported closure. The project remains a prototype; emergency deployment requires further validation with responders.</li>
+        <li>Combined drone orthomosaics, GeoTIFF imagery and field observations into a shared geospatial platform. The aerial workflow assembled an 18-photo drone survey into a map overlay using NodeODM.</li>
+        <li>Built web and native iOS interfaces for collecting and reviewing field information, with separate reporting and verification roles and an observation history.</li>
+        <li>Implemented evidence-aware graph routing over OpenStreetMap data, excluding blocked, hazardous and unverified road segments.</li>
+        <li>Designed the routing system to return partial or no routes when available evidence cannot establish a valid path.</li>
+        <li>Deployed the backend on Vultr.</li>
       </ul>
+      <h4>My part</h4>
+      <p>This was a team project. I led development of the web and iOS applications, including incident creation, field reporting, aerial imagery uploads and shared incident data.</p>
+      <h4>Limits</h4>
+      <p>We tested the Cincinnati example from imagery upload through rerouting around a reported closure. Gaslight Maps is a hackathon prototype and has not been validated for live emergency response.</p>
       <h4>Recognition</h4>
-      <p>MLH Best Use of Vultr, MakeUC 2026. Team project; my personal contribution is described above.</p>
+      <p>MLH Best Use of Vultr, MakeUC 2026.</p>
       <h4>Stack</h4>
       <p class="stack-line">Next.js · TypeScript · SwiftUI · MapLibre · OpenStreetMap · GeoTIFF · NodeODM · SQLite · Graphology · Vultr · Docker</p>`,
     links:[
@@ -110,21 +202,24 @@ const PROJECTS = {
     ]
   },
   allcode: {
-    num:'TRACK 05 · DEVELOPER TOOLING', title:'AllCode: One Task, Any Coding Agent',
-    oneliner:`<b>A terminal workspace that carries a coding conversation across installed agents</b> without forcing developers to restart a task when a model, session or usage limit changes.`,
+    num:'TRACK 06 · DEVELOPER TOOLING', title:'AllCode: One Task, Any Coding Agent',
+    oneliner:`<b>My coding agents needed to learn how to share.</b> An open-source terminal workspace that carries a coding conversation across different AI coding agents without forcing developers to restart the task.`,
     tags:['TypeScript','Node.js','node-pty','MCP','Vitest','Open Source'],
     body:`
       <video class="case-film" controls playsinline preload="metadata" poster="assets/allcode-launch-light-poster.jpg" aria-label="AllCode launch film">
         <source src="assets/allcode-launch-light.mp4" type="video/mp4">
       </video>
       <h4>Why I built it</h4>
-      <p>Development tools often keep their own separate conversation state. Switching to another tool can mean losing context, reproducing decisions and explaining work that has already been completed. AllCode addresses that problem at the workspace level.</p>
+      <p>I regularly switch between different coding agents depending on the problem I'm working on.</p>
+      <p>The frustrating part was losing conversation context, task progress or session information whenever I switched tools.</p>
+      <p>I wanted one workspace that could preserve the ongoing task while allowing the underlying agent to change.</p>
       <h4>Engineering highlights</h4>
       <ul>
-        <li>Engineered a unified terminal workspace supporting Claude Code, OpenCode, Codex, Hermes and extensible adapters, while preserving each tool's native sessions and settings.</li>
-        <li>Implemented controlled context handoff through per-agent delivery cursors, bounded transcript transfer and persistent shared session state.</li>
-        <li>Added task delegation through MCP, model and permission selection, approval review, and update-safe adapter extensions.</li>
-        <li>Maintained a versioned MIT-licensed CLI with automated checks.</li>
+        <li>Built a shared terminal workspace spanning Claude Code, Codex, OpenCode and Hermes.</li>
+        <li>Implemented native session tracking, transcript handoffs, atomic persistence and session recovery.</li>
+        <li>Developed extensible CLI adapters and approval-based permission controls.</li>
+        <li>Added cross-agent task delegation through MCP.</li>
+        <li>Published the project under an MIT license, with versioned releases and automated checks.</li>
       </ul>
       <h4>Stack</h4>
       <p class="stack-line">TypeScript · Node.js · node-pty · MCP · Vitest</p>`,
@@ -133,9 +228,31 @@ const PROJECTS = {
       {label:'Watch film ↗', url:'assets/allcode-launch-light.mp4'}
     ]
   },
+  batch: {
+    num:'07 · UNIVERSITY NETWORKING PLATFORM', title:'Batch: A Verified Network for Students',
+    oneliner:`<b>I tried building a better internet for college students. Turns out building the software is only half the problem.</b> A verified university networking platform spanning web, iOS and Android, with student verification, messaging, communities, recommendations and encrypted cross-device file transfer.`,
+    tags:['TypeScript','Swift','Kotlin','PostgreSQL','Supabase','Docker'],
+    body:`
+      <h4>Why I built it</h4>
+      <p>I wanted to give students better access to peers, mentors and opportunities on their own campus, in a place where everyone is verified. I looked at student markets in the US and India along the way, including detailed research covering 180 Indian campuses.</p>
+      <h4>Engineering highlights</h4>
+      <ul>
+        <li>Built a live web application, a native iOS beta and an Android test build on one independently managed backend, with shared authorization rules so student data is protected consistently on every client.</li>
+        <li>Designed institutional email and document verification with private evidence review and malware screening, then built messaging, campus communities, events, mentorship, marketplace and roommate discovery around verified identities.</li>
+        <li>Developed a recommendation feed that combines relevant posts with discovery of unfamiliar communities, diversifies what people see and limits distribution of reported content.</li>
+        <li>Engineered Batch Drop for encrypted file transfers across devices, plus a separate support and moderation workspace for verification cases, appeals and auditable decisions.</li>
+        <li>Built searchable campus discovery from imported Indian and US university directories.</li>
+        <li>Established release controls, automated database recovery checks and production monitoring. The launch readiness report recorded 19,108 passing tests and zero failures.</li>
+      </ul>
+      <h4>Where it stands</h4>
+      <p>I presented Batch at UC Startup Weekend in November 2026. Pitch records reported 70 waitlist signups from over 500 link clicks. Those are waitlist registrations, not active users, and a launch readiness report is not the same thing as adoption.</p>
+      <h4>Stack</h4>
+      <p class="stack-line">TypeScript · Swift · Kotlin · PostgreSQL · Supabase · Docker</p>`,
+    links:[{label:'Website ↗', url:'https://batchcampus.com/', primary:true}]
+  },
   voxvitals: {
-    num:'06 · CLINICAL TRIAL MONITORING', title:'VoxVitals: Clinical Trial Monitoring',
-    oneliner:`<b>A clinical trial monitoring prototype combining voice check-ins, physiological sensing demonstrations, structured risk insights and role-specific clinical workspaces.</b> Designed to reduce the effort of reporting symptoms and help research teams review incoming information.`,
+    num:'08 · CLINICAL TRIAL MONITORING', title:'VoxVitals: Clinical Trial Monitoring',
+    oneliner:`<b>Clinical trial check-ins shouldn't feel like homework when you're already unwell.</b> An AI-assisted clinical trial monitoring prototype combining voice check-ins, physiological sensing and clinician dashboards.`,
     tags:['Next.js','React','TypeScript','Supabase','Gemini','ElevenLabs','Presage SDK'],
     body:`
       <h4>Why we built it</h4>
@@ -158,8 +275,8 @@ const PROJECTS = {
     ]
   },
   healthgps: {
-    num:'07 · DIGITAL HEALTH', title:'HealthGPS: Pediatric Home Monitoring',
-    oneliner:`<b>A pediatric home monitoring prototype that converts voice-based symptom reports into structured information, symptom trends and prioritized alerts for clinician review.</b>`,
+    num:'09 · DIGITAL HEALTH', title:'HealthGPS: Pediatric Home Monitoring',
+    oneliner:`<b>Healthcare shouldn't end the moment someone leaves the clinic.</b> A remote patient monitoring prototype supporting communication between patients, caregivers and healthcare teams.`,
     tags:['Next.js','TypeScript','Supabase','Gemini','ElevenLabs'],
     body:`
       <h4>Why I worked on it</h4>
@@ -171,8 +288,8 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/Centrifuse-Hackathon', primary:true}]
   },
   atlas: {
-    num:'08 · IDENTITY AND ACCESS MANAGEMENT', title:'ATLAS: Identity and Access Platform',
-    oneliner:`<b>Engineered and deployed a centralized identity platform connecting seven applications through a shared sign-in experience and scoped access controls.</b>`,
+    num:'10 · IDENTITY AND ACCESS MANAGEMENT', title:'ATLAS: Identity and Access Platform',
+    oneliner:`<b>I had too many accounts across my own applications. Naturally, I built an identity platform.</b> A centralized identity and access management system integrating authentication across 7 applications, built on the open-source authentik identity engine.`,
     tags:['authentik','OAuth2/OIDC','SAML','Python','MCP','Docker','Coolify'],
     body:`
       <h4>Why I built it</h4>
@@ -185,8 +302,8 @@ const PROJECTS = {
     ]
   },
   cloud: {
-    num:'09 · INFRASTRUCTURE ENGINEERING', title:'Self Hosted Cloud: Production Operations',
-    oneliner:`<b>Engineered and operate independently managed Linux infrastructure supporting application deployment, private Git hosting, databases, identity, mail, monitoring and disaster recovery.</b>`,
+    num:'11 · INFRASTRUCTURE ENGINEERING', title:'Self Hosted Cloud: Production Operations',
+    oneliner:`<b>At some point, paying for subscriptions became more annoying than maintaining servers.</b> Independently managed infrastructure for applications, databases, identity, containerized deployments, backups and recovery.`,
     tags:['Linux','Docker','Coolify','PostgreSQL','Supabase','Gitea','Qdrant','n8n'],
     body:`
       <h4>Why I built it</h4>
@@ -196,19 +313,19 @@ const PROJECTS = {
     links:[]
   },
   ariaos: {
-    num:'10 · DESKTOP SYSTEMS AND AI INFRASTRUCTURE', title:'Aria OS: Desktop AI Workspace',
-    oneliner:`<b>An Electron desktop workspace extending ARIA into Windows and macOS</b> with integrated agent execution, workspace isolation and centralized sign-in.`,
+    num:'12 · DESKTOP SYSTEMS AND AI INFRASTRUCTURE', title:'Aria OS: Desktop AI Workspace',
+    oneliner:`<b>Because my AI assistant apparently needed its own desktop environment.</b> Desktop clients connecting ARIA with supervised system access, authenticated execution and personal workflows.`,
     tags:['Electron','TypeScript','Next.js','Supabase','GitHub Actions'],
     body:`
       <h4>Why I built it</h4>
       <p>I wanted the assistant to participate in a persistent desktop environment rather than remain confined to individual chat interfaces.</p>
       <h4>Case study</h4>
-      <p>Developed an OS-style shell, window management, application registry, local execution worker and workspace-aware data model. Established a release pipeline for Windows and Apple Silicon and Intel macOS packages, with releases v1.0.0 through v1.0.4. Aria OS is the desktop surface of ARIA, the personal AI system featured above.</p>`,
+      <p>Developed an OS-style shell, window management, application registry, local execution worker and workspace-aware data model. Established a release pipeline for Windows and Apple Silicon and Intel macOS packages, with releases v1.0.0 through v1.0.4. Aria OS is the desktop surface of <button class="case-jump" type="button" data-id="aria">ARIA</button>, which has the full story.</p>`,
     links:[{label:'Releases ↗', url:'https://github.com/itsramananshul/aria-os-releases', primary:true}]
   },
   speechlens: {
-    num:'11 · LOCAL AI AND PRIVACY', title:'SpeechLens: Local Transcription',
-    oneliner:`<b>A local transcription application that keeps audio on the user's computer</b> while providing editable, searchable and timestamped transcripts.`,
+    num:'13 · LOCAL AI AND PRIVACY', title:'SpeechLens: Local Transcription',
+    oneliner:`<b>Your microphone. Your computer. Your transcription.</b> A local speech transcription application supporting CPU and GPU execution.`,
     tags:['Python','Flask','Whisper','PyTorch','JavaScript'],
     body:`
       <h4>Why I built it</h4>
@@ -218,8 +335,8 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/SpeechLens', primary:true}]
   },
   tutor: {
-    num:'12 · ADAPTIVE LEARNING SYSTEMS', title:'Personal AI Programming Tutor',
-    oneliner:`<b>A conversational learning environment built to help me understand C++ at my own pace</b>, with interactive questions and alternative explanations of programming concepts.`,
+    num:'14 · ADAPTIVE LEARNING SYSTEMS', title:'Personal AI Programming Tutor',
+    oneliner:`<b>Apparently, learning programming also had to become a programming project.</b> An AI-assisted tutoring system exploring conversational programming instruction and personalized explanations.`,
     tags:['C++','Conversational AI','Self-directed Learning'],
     body:`
       <h4>Why I built it</h4>
@@ -229,8 +346,8 @@ const PROJECTS = {
     links:[]
   },
   esprouter: {
-    num:'13 · EMBEDDED NETWORKING', title:'ESP8266 Secure Router',
-    oneliner:`<b>Microcontroller firmware that turns an ESP8266 into a configurable Wi-Fi router</b> with protected wireless access and browser-based administration.`,
+    num:'15 · EMBEDDED NETWORKING', title:'ESP8266 Secure Router',
+    oneliner:`<b>How much networking can you fit inside a tiny microcontroller?</b> An embedded networking project using an ESP8266 to implement configurable wireless connectivity and routing.`,
     tags:['C++','Arduino','ESP8266','lwIP'],
     body:`
       <h4>Case study</h4>
@@ -238,8 +355,8 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/esp8266-secure-ap-router', primary:true}]
   },
   emo: {
-    num:'14 · ROBOTICS AND HARDWARE INTEGRATION', title:'EMO Robot: Custom Device Integration',
-    oneliner:`<b>Custom control and voice integration for a physical desktop robot.</b>`,
+    num:'16 · ROBOTICS AND HARDWARE INTEGRATION', title:'EMO Robot: Custom Device Integration',
+    oneliner:`<b>The robot already had a personality. I wanted it to have a few more capabilities.</b> A custom Bluetooth control and voice integration experiment for a desktop robot.`,
     tags:['Python','FastAPI','Bluetooth LE','Voice'],
     body:`
       <h4>Case study</h4>
@@ -247,8 +364,8 @@ const PROJECTS = {
     links:[]
   },
   habitfuel: {
-    num:'15 · PERSONAL ANALYTICS AND WELLNESS', title:'HabitFuel: Routines and Wellness',
-    oneliner:`<b>A personal routine and wellness application for tracking goals, completions and progress.</b>`,
+    num:'17 · PERSONAL ANALYTICS AND WELLNESS', title:'HabitFuel: Routines and Wellness',
+    oneliner:`<b>I tried to make tracking habits more interesting than forgetting to track them.</b> A personal wellness and habit analytics application.`,
     tags:['JavaScript','Supabase','ATLAS SSO'],
     body:`
       <h4>Case study</h4>
@@ -256,8 +373,8 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/habitfuel', primary:true}]
   },
   loopin: {
-    num:'16 · SOCIAL COMPUTING', title:'LoopIn: Social Platform Prototype',
-    oneliner:`<b>A social application prototype for sharing live moments and media within authenticated communities.</b>`,
+    num:'18 · SOCIAL COMPUTING', title:'LoopIn: Social Platform Prototype',
+    oneliner:`<b>An experiment in making online communities feel a little more connected.</b> A social computing prototype built using Next.js and Supabase.`,
     tags:['Next.js','TypeScript','Supabase','PostgreSQL'],
     body:`
       <h4>Case study</h4>
@@ -265,8 +382,8 @@ const PROJECTS = {
     links:[]
   },
   keyhole: {
-    num:'17 · PRIVACY AND CREDENTIAL MANAGEMENT', title:'Keyhole: Self-Hosted Password Vault',
-    oneliner:`<b>A customized password vault interface packaged for repeatable self-hosted deployment.</b>`,
+    num:'19 · PRIVACY AND CREDENTIAL MANAGEMENT', title:'Keyhole: Self-Hosted Password Vault',
+    oneliner:`<b>I wanted a password manager that fit the rest of my self-hosted setup.</b> A customized Vaultwarden interface and repeatable container deployment.`,
     tags:['Vaultwarden','Docker','CSS'],
     body:`
       <h4>Case study</h4>
@@ -274,8 +391,8 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/vaultwarden-keyhole', primary:true}]
   },
   unispec: {
-    num:'18 · OPEN SOURCE DEVELOPER TOOLING', title:'UniSpec: Open Source Contributions',
-    oneliner:`<b>Merged contributions to a Rust tool for specification-driven software development.</b>`,
+    num:'20 · OPEN SOURCE DEVELOPER TOOLING', title:'UniSpec: Open Source Contributions',
+    oneliner:`<b>Sometimes the best thing to build is an improvement to something someone else already built.</b> Open-source contributions to a Rust specification-driven development tool, including 2 merged pull requests.`,
     tags:['Rust','MCP','CLI','Open Source'],
     body:`
       <h4>Case study</h4>
@@ -287,8 +404,8 @@ const PROJECTS = {
     ]
   },
   auriva: {
-    num:'19 · MULTI-FAITH LEARNING', title:'Auriva AI: Multi-Faith Learning and Reflection',
-    oneliner:`<b>A multi-faith learning and reflection platform spanning 19 selectable scripture sources</b>, with source-specific conversations, daily readings and voice interaction engineered differently for iOS, Android and desktop.`,
+    num:'21 · MULTI-FAITH LEARNING', title:'Auriva AI: Multi-Faith Learning and Reflection',
+    oneliner:`<b>An experiment in making complex texts easier to explore through conversation.</b> An AI-assisted learning application exploring multiple scripture sources and voice interaction.`,
     tags:['JavaScript','Vercel Edge','Supabase','Gemini 2.5','Web Speech API','Voice AI','API.Bible','Multi-Faith'],
     body:`
       <h4>What's actually built</h4>
@@ -312,8 +429,8 @@ const PROJECTS = {
     ]
   },
   gradintel: {
-    num:'20 · ACADEMIC PLATFORM', title:'GradIntel: Academic Performance Platform',
-    oneliner:`<b>Full-stack GPA dashboard with AI assistants, grade simulator, study planner, and Canvas LMS integration.</b> Live at gradintel.anshulraman.com. Project records report 45+ students and 450+ GPA simulations.`,
+    num:'22 · ACADEMIC PLATFORM', title:'GradIntel: Academic Performance Platform',
+    oneliner:`<b>Sometimes calculating your GPA is more stressful than the exam itself.</b> An academic planning and GPA simulation platform integrating course data, grade scenarios and AI-assisted academic guidance.`,
     tags:['JavaScript','Supabase','Canvas LMS','Gemini','Groq','Claude','OpenAI'],
     body:`
       <h4>What's inside</h4>
@@ -334,8 +451,8 @@ const PROJECTS = {
     ]
   },
   credix: {
-    num:'21 · FINTECH', title:'Credix: Fintech-grade Budgeting MVP',
-    oneliner:`<b>Connect a real bank account, watch transactions categorize themselves, set budgets, and get AI spending insights, with international currency conversion baked in.</b> Live at <em>credix.anshulraman.com</em>.`,
+    num:'23 · FINTECH', title:'Credix: Personal Budgeting Prototype',
+    oneliner:`<b>Understanding where your money went shouldn't require detective work.</b> A personal finance and budgeting prototype exploring transaction synchronization and automated categorization.`,
     tags:['Next.js','React','TypeScript','Tailwind','Supabase','PostgreSQL','Plaid','OpenAI GPT-4o-mini','SWR','Vercel','GitHub Actions'],
     body:`
       <h4>What's actually built</h4>
@@ -358,8 +475,8 @@ const PROJECTS = {
     ]
   },
   reachout: {
-    num:'22 · OUTREACH AUTOMATION', title:'ReachOut: Automated Job Outreach Platform',
-    oneliner:`<b>Full-stack cold email automation that finds recruiters across 4 job boards, generates personalized emails, and sends them from your own Gmail.</b> Built for job seekers who want to skip the queue.`,
+    num:'24 · OUTREACH AUTOMATION', title:'ReachOut: Job Outreach Experiment',
+    oneliner:`<b>Job applications are already enough work. I wanted to see which parts software could make easier.</b> A developer experiment exploring job discovery and organized outreach workflows.`,
     tags:['JavaScript','Supabase','Gmail API','Google OAuth','Microsoft OAuth','Hunter.io','RapidAPI'],
     body:`
       <h4>What it does</h4>
@@ -378,8 +495,8 @@ const PROJECTS = {
     ]
   },
   phone: {
-    num:'23 · LOCAL VOICE AI', title:'AI Phone Agent: Local Voice AI System',
-    oneliner:`<b>Fully working AI phone agent that answers calls and holds real conversations</b>, running completely free on a local machine. No OpenAI, no paid APIs.`,
+    num:'25 · LOCAL VOICE AI', title:'AI Phone Agent: Local Voice AI System',
+    oneliner:`<b>What happens when you give an AI a phone number? I wanted to find out.</b> An experimental voice agent connecting phone calls with speech recognition, language models and synthesized responses.`,
     tags:['Twilio','Node.js','Python','Ollama','Faster-Whisper','Flask','gTTS'],
     body:`
       <h4>How it works</h4>
@@ -393,11 +510,12 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/ai-phone-agent/', primary:true}]
   },
   ev3: {
-    num:'24 · ENGINEERING DESIGN', title:'EV3 Autonomous Robot: UC Engineering Design Project',
-    oneliner:`<b>Fully autonomous robot that navigates a line track, detects and grabs a bin by weight classification, and delivers it to the correct drop zone.</b> Built from scratch with zero prior hardware experience.`,
+    num:'26 · ENGINEERING DESIGN', title:'EV3 Autonomous Robot: UC Engineering Design Project',
+    oneliner:`<b>The first few prototypes taught us more about what didn't work than what did.</b> An autonomous robotics project developed using state-machine control and iterative physical testing.`,
     tags:['LabVIEW','LEGO Mindstorms EV3','Sensors','State Machine','ENED1002C'],
     body:`
-      <h4>What I built</h4>
+      <h4>What we built</h4>
+      <p>A robot for UC's engineering design course that navigates a line track, detects and grabs a bin by weight classification, and delivers it to the correct drop zone.</p>
       <ul>
         <li>Single LabVIEW While Loop with a Grabbed boolean state machine controlling every behavior in real time: line following, bin detection, claw actuation, carry, and drop-off. No sequential structures, no human input.</li>
         <li>Dual color sensors in Detect mode straddle the 1-inch black line edges for real-time directional correction. Ultrasonic proximity sensor triggers motorized gear-driven claw at under 5cm distance.</li>
@@ -408,8 +526,8 @@ const PROJECTS = {
     links:[{label:'View LinkedIn post ↗', url:'https://www.linkedin.com/posts/anshulraman06_engineering-robotics-labview-ugcPost-7454015401723719680-FJUj', primary:true}]
   },
   atm: {
-    num:'25 · SYSTEMS', title:'Python Banking & ATM System',
-    oneliner:`<b>Full console-based banking with persistent storage, PIN security &amp; admin panel.</b>`,
+    num:'27 · SYSTEMS', title:'Python Banking & ATM System',
+    oneliner:`<b>One of my earlier experiments in making software remember things correctly.</b> A console banking application with persistent records and transaction handling.`,
     tags:['Python','File I/O','ATM Logic'],
     body:`
       <h4>Features</h4>
@@ -422,8 +540,8 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/atm-system', primary:true}]
   },
   bus: {
-    num:'26 · SYSTEMS', title:'Python Bus Booking System',
-    oneliner:`<b>File-backed bus reservation with seat tracking, cancellation, and unique booking IDs.</b>`,
+    num:'28 · SYSTEMS', title:'Python Bus Booking System',
+    oneliner:`<b>Even a small booking system has a surprising number of things that can go wrong.</b> An early reservation system involving seat tracking, persistence and booking logic.`,
     tags:['Python','File I/O','Booking Logic'],
     body:`
       <h4>Features</h4>
@@ -436,137 +554,56 @@ const PROJECTS = {
     links:[{label:'GitHub ↗', url:'https://github.com/itsramananshul/bus-booking-system/', primary:true}]
   },
   med: {
-    num:'27 · AI HARDWARE', title:'AI-Integrated Medicine Dispensing Machine',
-    oneliner:`<b>Assistive hardware prototype for Alzheimer's and dementia patients</b>, designed to reduce missed doses and improve caregiver visibility.`,
+    num:'29 · AI HARDWARE', title:'AI-Integrated Medicine Dispensing Machine',
+    oneliner:`<b>An early experiment in connecting hardware, software and a practical everyday problem.</b> A connected medication dispensing prototype exploring identity verification and caregiver notifications.`,
     tags:['AI Hardware','Facial Recognition','IoT','ENED'],
     body:`
       <h4>What it does</h4>
+      <p>The idea was to help people living with Alzheimer's and dementia keep track of scheduled doses, and to give caregivers better visibility.</p>
       <ul>
-        <li>4-person team prototype: a smart dispenser that verifies the patient, delivers the scheduled dose, and escalates emergencies.</li>
+        <li>4-person team prototype: a smart dispenser that verifies the patient, delivers the scheduled dose, and notifies caregivers.</li>
         <li>Camera-based facial recognition verifies the patient before dispensing, reducing the chance of a wrong-patient dose in the prototype.</li>
-        <li>Automated alerts to caregivers + emergency call trigger in life-threatening scenarios.</li>
+        <li>Automated alerts to caregivers, with an emergency call trigger explored in the prototype.</li>
         <li>Explores medication adherence, caregiver burden, and patient safety. A prototype, not a certified medical device.</li>
       </ul>`,
     links:[]
   },
   rat: {
-    num:'28 · OFFENSIVE SECURITY', title:'RAT Development & Pen Testing',
-    oneliner:`<b>Controlled Remote Access Trojan lab</b>: full-device compromise, 12+ remote functions, ethical documentation. Lab-only, ethically operated.`,
-    tags:['Metasploit','Kali Linux','Offensive Labs'],
+    num:'30 · SECURITY LAB', title:'Remote Access Security Lab',
+    oneliner:`<b>A controlled lab for understanding how remote access software can be abused, and how to defend against it.</b> Permission-based, isolated and kept to a learning environment.`,
+    tags:['Kali Linux','Metasploit','Defensive Analysis'],
     body:`
-      <h4>What I researched</h4>
+      <h4>What I studied</h4>
       <ul>
-        <li>Cross-platform RAT: real-time surveillance, GPS tracking, SMS exfiltration in isolated lab.</li>
-        <li>Post-exploitation research on Android &amp; Windows: documented system permission weaknesses.</li>
-        <li>Compiled ethical-use guidelines and mitigation steps as final deliverable.</li>
+        <li>How remote access tools take advantage of system permissions on Android and Windows, examined only inside an isolated lab.</li>
+        <li>The permission weaknesses involved, documented alongside mitigation steps.</li>
+        <li>Responsible practice: the final deliverable was a set of ethical-use guidelines and mitigation steps.</li>
       </ul>`,
     links:[]
   },
   wifi: {
-    num:'29 · WIRELESS SECURITY', title:'Wi-Fi Penetration Testing Device',
-    oneliner:`<b>ESP8266 wireless auditing</b>: evil twin APs, deauth testing, 50+ beacon floods.`,
+    num:'31 · SECURITY LAB', title:'Wi-Fi Security Testing Device',
+    oneliner:`<b>A small ESP8266 device for studying how wireless networks hold up under stress.</b> Built and tested in a controlled, permission-based environment.`,
     tags:['ESP8266','Aircrack-ng','Wireless Security'],
     body:`
       <h4>What I built</h4>
       <ul>
-        <li>Portable tool evaluating 802.11 vulnerabilities and deauthentication resilience.</li>
-        <li>"Evil Twin" APs audited 20+ device connection attempts in a controlled environment.</li>
-        <li>50+ simultaneous beacon signals to study wireless congestion thresholds.</li>
+        <li>A portable tool for evaluating known 802.11 weaknesses and how resilient a network is to forced disconnections.</li>
+        <li>A controlled test of how devices respond to look-alike networks, covering 20+ connection attempts.</li>
+        <li>A congestion experiment using 50+ simultaneous beacon signals to study wireless limits.</li>
       </ul>`,
     links:[{label:'View LinkedIn post ↗', url:'https://www.linkedin.com/posts/anshulraman06_hardware-embeddedsystems-developerjourney-activity-7422510046862835712-nYUH', primary:true}]
   },
   phish: {
-    num:'30 · SOCIAL ENGINEERING', title:'Phishing Website Simulation',
-    oneliner:`<b>End-to-end phishing campaigns in a secure lab</b>: credential harvesting, MFA mitigation, defensive analysis.`,
-    tags:['SET','Social Engineering','User Defense'],
+    num:'32 · SECURITY LAB', title:'Phishing Awareness Simulation',
+    oneliner:`<b>A local simulation for studying why phishing works and which defenses help stop it.</b> Run entirely inside a secure lab, with the focus on user awareness and protection.`,
+    tags:['Social Engineering','MFA','User Defense'],
     body:`
       <h4>What I learned</h4>
       <ul>
-        <li>Rebuilt phishing workflows to study password capture and social engineering tactics.</li>
-        <li>Fake login portals and credential harvesting flows recreated in secure local lab.</li>
-        <li>Mitigation: MFA enforcement, user awareness training, email filtering policies.</li>
+        <li>How social engineering tactics work in practice, recreated in a secure local lab.</li>
+        <li>Mitigation: MFA enforcement, user awareness training and email filtering policies.</li>
       </ul>`,
     links:[]
   }
 };
-
-const STACK = [
-  // Languages & runtimes
-  { name:'Python',       slug:'python',          c:'#3776AB', d:'3776AB' },
-  { name:'TypeScript',   slug:'typescript',      c:'#3178C6', d:'3178C6' },
-  { name:'JavaScript',   slug:'javascript',      c:'#F7DF1E', d:'F7DF1E' },
-  { name:'Java',         slug:'openjdk',         c:'#ED8B00', d:'ED8B00' },
-  { name:'C',            slug:'c',               c:'#A8B9CC', d:'A8B9CC' },
-  { name:'C++',          slug:'cplusplus',       c:'#00599C', d:'4F8DD4' },
-  { name:'C#',           slug:'csharp',          c:'#239120', d:'4FB820' },
-  { name:'Go',           slug:'go',              c:'#00ADD8', d:'00ADD8' },
-  { name:'Rust',         slug:'rust',            c:'#FFFFFF', d:'FFFFFF' },
-  { name:'Kotlin',       slug:'kotlin',          c:'#7F52FF', d:'A88BFF' },
-  { name:'Swift',        slug:'swift',           c:'#F05138', d:'F05138' },
-  { name:'Dart',         slug:'dart',            c:'#0175C2', d:'2EA7E0' },
-  { name:'Ruby',         slug:'ruby',            c:'#CC342D', d:'CC342D' },
-  { name:'PHP',          slug:'php',             c:'#777BB4', d:'A8ADDD' },
-  { name:'MATLAB',       slug:'mathworks',       c:'#0076A8', d:'4FA8D4' },
-  { name:'Bash',         slug:'gnubash',         c:'#4EAA25', d:'4EAA25' },
-  { name:'PowerShell',   slug:'powershell',      c:'#5391FE', d:'5391FE' },
-  { name:'Node.js',      slug:'nodedotjs',       c:'#5FA04E', d:'5FA04E' },
-  { name:'Deno',         slug:'deno',            c:'#70FFAF', d:'70FFAF' },
-  // Frontend / frameworks
-  { name:'React',        slug:'react',           c:'#61DAFB', d:'61DAFB' },
-  { name:'Next.js',      slug:'nextdotjs',       c:'#FFFFFF', d:'FFFFFF' },
-  { name:'Tailwind',     slug:'tailwindcss',     c:'#06B6D4', d:'06B6D4' },
-  { name:'Three.js',     slug:'threedotjs',      c:'#FFFFFF', d:'FFFFFF' },
-  { name:'Flask',        slug:'flask',           c:'#FFFFFF', d:'FFFFFF' },
-  { name:'SWR',          slug:'swr',             c:'#FFFFFF', d:'FFFFFF' },
-  { name:'HTML5',        slug:'html5',           c:'#E34F26', d:'E34F26' },
-  { name:'CSS3',         slug:'css3',            c:'#1572B6', d:'1572B6' },
-  { name:'PWA',          slug:'pwa',             c:'#5A0FC8', d:'A077F5' },
-  // Data / cloud / deploy
-  { name:'PostgreSQL',   slug:'postgresql',      c:'#4169E1', d:'4169E1' },
-  { name:'Supabase',     slug:'supabase',        c:'#3ECF8E', d:'3ECF8E' },
-  { name:'Vercel',       slug:'vercel',          c:'#FFFFFF', d:'FFFFFF' },
-  { name:'Google Cloud', slug:'googlecloud',     c:'#4285F4', d:'4285F4' },
-  { name:'GH Actions',   slug:'githubactions',   c:'#2088FF', d:'2088FF' },
-  // AI / LLMs / Voice
-  { name:'OpenAI',       slug:'openai',          c:'#74AA9C', d:'EFEFEF' },
-  { name:'Claude',       slug:'anthropic',       c:'#D97757', d:'D97757' },
-  { name:'Gemini',       slug:'googlegemini',    c:'#8E75B2', d:'8E75B2' },
-  { name:'Grok / xAI',   slug:'x',               c:'#FFFFFF', d:'FFFFFF' },
-  { name:'Meta · LLaMA', slug:'meta',            c:'#0866FF', d:'4F8DFF' },
-  { name:'DeepSeek',     slug:'deepseek',        c:'#4D6BFE', d:'4D6BFE' },
-  { name:'Ollama',       slug:'ollama',          c:'#FFFFFF', d:'FFFFFF' },
-  { name:'HuggingFace',  slug:'huggingface',     c:'#FFD21E', d:'FFD21E' },
-  { name:'ElevenLabs',   slug:'elevenlabs',      c:'#FFFFFF', d:'FFFFFF' },
-  // APIs / integrations
-  { name:'Google',       slug:'google',          c:'#4285F4', d:'4285F4' },
-  { name:'Gmail',        slug:'gmail',           c:'#EA4335', d:'EA4335' },
-  { name:'Calendar',     slug:'googlecalendar',  c:'#4285F4', d:'4285F4' },
-  { name:'Microsoft',    slug:'microsoft',       c:'#5E5E5E', d:'B7B7B7' },
-  { name:'Outlook',      slug:'microsoftoutlook',c:'#0078D4', d:'2EA7E0' },
-  { name:'Edge',         slug:'microsoftedge',   c:'#0078D7', d:'2EA7E0' },
-  { name:'Telegram',     slug:'telegram',        c:'#26A5E4', d:'26A5E4' },
-  { name:'GitHub',       slug:'github',          c:'#9CA3AF', d:'FFFFFF' },
-  { name:'Twilio',       slug:'twilio',          c:'#F22F46', d:'F22F46' },
-  { name:'Canvas',       slug:'instructure',     c:'#E72429', d:'E72429' },
-  // Job-board scrape sources (ReachOut)
-  { name:'LinkedIn',     slug:'linkedin',        c:'#0A66C2', d:'2D87E2' },
-  { name:'Indeed',       slug:'indeed',          c:'#003A9B', d:'4D88E0' },
-  { name:'Glassdoor',    slug:'glassdoor',       c:'#0CAA41', d:'34D26B' },
-  // Security
-  { name:'Kali',         slug:'kalilinux',       c:'#557C94', d:'9DB7C9' },
-  { name:'Parrot',       slug:'parrotsecurity',  c:'#15D3F6', d:'15D3F6' },
-  { name:'Wireshark',    slug:'wireshark',       c:'#1679A7', d:'4FA8D4' },
-  { name:'Metasploit',   slug:'metasploit',      c:'#2596CD', d:'2596CD' },
-  { name:'Hashcat',      slug:'hashcat',         c:'#FFFFFF', d:'FFFFFF' },
-  // Systems / tools / hardware
-  { name:'Linux',        slug:'linux',           c:'#FCC624', d:'FCC624' },
-  { name:'Ubuntu',       slug:'ubuntu',          c:'#E95420', d:'E95420' },
-  { name:'Arch Linux',   slug:'archlinux',       c:'#1793D1', d:'2EB8F0' },
-  { name:'macOS',        slug:'apple',           c:'#FFFFFF', d:'FFFFFF' },
-  { name:'Windows',      slug:'windows11',       c:'#0078D4', d:'2EA7E0' },
-  { name:'Git',          slug:'git',             c:'#F05032', d:'F05032' },
-  { name:'VS Code',      slug:'visualstudiocode',c:'#007ACC', d:'2EA7E0' },
-  { name:'Raspberry Pi', slug:'raspberrypi',     c:'#A22846', d:'CC4477' },
-  { name:'Arduino',      slug:'arduino',         c:'#00979D', d:'00979D' },
-  { name:'Espressif',    slug:'espressif',       c:'#E7352C', d:'E7352C' }
-];

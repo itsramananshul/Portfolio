@@ -9,7 +9,7 @@ export function startReferenceMotion() {
   const media = gsap.matchMedia();
   media.add('(prefers-reduced-motion: no-preference)', () => {
     const splits: SplitText[] = [];
-    const headings = document.querySelectorAll<HTMLElement>('#about .about-h, #experience .section-h, #work>.section-h, #education>.section-h, #contact h2');
+    const headings = document.querySelectorAll<HTMLElement>('#about .about-h, #building>.section-h, #experience .section-h, #work>.section-h, #archive>.section-h, #education>.section-h, #community>.section-h, #notes>.section-h, #contact h2');
     const paragraphs = document.querySelectorAll<HTMLElement>('.hero-summary .intro-strip>p, #about .about-body>p, #contact .lede');
     const reveal = (element: HTMLElement, lines: boolean) => {
       element.classList.remove('reveal');
@@ -21,8 +21,10 @@ export function startReferenceMotion() {
         onSplit(self) {
           if (!lines) self.masks.forEach(mask => {
             mask.style.paddingInline = '.04em';mask.style.marginInline = '-.04em';mask.style.boxSizing = 'content-box';
+            // Room for descenders (g, y, p) inside the tight heading line height.
+            mask.style.paddingBlockEnd = '.16em';mask.style.marginBlockEnd = '-.16em';
           });
-          return gsap.fromTo(lines ? self.lines : self.chars, {yPercent:100}, {
+          return gsap.fromTo(lines ? self.lines : self.chars, {yPercent:lines ? 100 : 130}, {
             yPercent:0, duration:.5, stagger:lines ? .1 : .015, ease:'power3.out',
             scrollTrigger:{trigger:element,start:'top 85%',once:true}
           });

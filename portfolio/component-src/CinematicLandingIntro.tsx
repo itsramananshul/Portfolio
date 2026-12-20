@@ -58,9 +58,9 @@ export function CinematicLandingIntro({ reduced }: { reduced: boolean }) {
       <div className="portrait-touch-surface" aria-hidden="true" />
       <div className="cinematic-card-copy">
         <h1 className="cinematic-name"><span className="cinematic-first">Anshul</span><span className="cinematic-last">Raman</span></h1>
-        <p>writes software with an adversarial lens — studying how systems break.</p>
+        <p>I take “someone should build that” a little too personally.</p>
       </div>
     </div>
-    <div className="hero-bottom"><a className="hero-browse" href={window.location.pathname + window.location.search + '#work'}>Browse the projects <span aria-hidden="true">{'\u2198\uFE0E'}</span></a><span className="hero-caption">Cincinnati · OH</span></div>
+    <div className="hero-bottom"><a className="hero-browse" href={window.location.pathname + window.location.search + '#work'}>See what I've been building <span aria-hidden="true">{'\u2198\uFE0E'}</span></a><span className="hero-caption">Open to Summer 2027 opportunities</span></div>
   </div>;
 }

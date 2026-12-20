@@ -1,5 +1,5 @@
-//#region \0rolldown/runtime.js
-var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t) => () => (t || (e((t = { exports: {} }).exports, t), e = null), t.exports), s = (e, i, o, s) => {
+// \0rolldown/runtime.js
+var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), s = (e, i, o, s) => {
 	if (i && typeof i == "object" || typeof i == "function") for (var c = r(i), l = 0, u = c.length, d; l < u; l++) d = c[l], !a.call(e, d) && d !== o && t(e, d, {
 		get: ((e) => i[e]).bind(null, d),
 		enumerable: !(s = n(i, d)) || s.enumerable
@@ -4969,13 +4969,13 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 					r.push(s), s.view && (a = !0);
 				} else a || Op(o).view && (a = !0);
 				jl = !0, Tp(o, Il === 0 ? t : t + "_" + Il, n), Il++;
-			} else (e.tag !== 22 || e.memoizedState === null) && (e.tag === 30 && i || Rl(e.child, t, n, r, i) && (a = !0));
+			} else e.tag === 22 && e.memoizedState !== null || e.tag === 30 && i || Rl(e.child, t, n, r, i) && (a = !0);
 			e = e.sibling;
 		}
 		return a;
 	}
 	function zl(e, t) {
-		for (; e !== null;) e.tag === 5 ? Ep(e.stateNode, e.memoizedProps) : (e.tag !== 22 || e.memoizedState === null) && (e.tag === 30 && t || zl(e.child, t)), e = e.sibling;
+		for (; e !== null;) e.tag === 5 ? Ep(e.stateNode, e.memoizedProps) : e.tag === 22 && e.memoizedState !== null || e.tag === 30 && t || zl(e.child, t), e = e.sibling;
 	}
 	function Bl(e) {
 		if (e.subtreeFlags & 18874368) for (e = e.child; e !== null;) {
@@ -6043,7 +6043,7 @@ var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescr
 		}
 	}
 	function Md(e, t, n) {
-		(e === Ju && (Zu === 2 || Zu === 9) || e.cancelPendingCommit !== null) && (zd(e, 0), Id(e, Xu, sd, !1)), ct(e, n), (!(qu & 2) || e !== Ju) && (e === Ju && (!(qu & 2) && (ad |= n), rd === 4 && Id(e, Xu, sd, !1)), Tf(e));
+		(e === Ju && (Zu === 2 || Zu === 9) || e.cancelPendingCommit !== null) && (zd(e, 0), Id(e, Xu, sd, !1)), ct(e, n), qu & 2 && e === Ju || (e === Ju && (!(qu & 2) && (ad |= n), rd === 4 && Id(e, Xu, sd, !1)), Tf(e));
 	}
 	function Nd(e, t, n) {
 		if (qu & 6) throw Error(i(327));
@@ -9654,8 +9654,7 @@ function le({ label: e = "My Files", meta: t, tone: n = "light", art: r = "auror
 	});
 }
 var ue = "\n.gf-root {\n  --gf-px: 0;\n  --gf-py: 0;\n  --gf-ease: cubic-bezier(.2, .8, .2, 1);\n  --gf-spring: cubic-bezier(.34, 1.36, .5, 1);\n  --gf-hinge: 0deg;\n  --gf-lift: 42px;\n  --gf-spread: 0px;\n  --gf-fan: 0deg;\n  --gf-stack: 15px;\n  --gf-ink: #141416;\n  --gf-ink-soft: rgba(20, 20, 22, .55);\n  position: relative;\n  display: inline-block;\n  flex: none;\n  vertical-align: top;\n  font-family: ui-sans-serif, system-ui, -apple-system, \"SF Pro Text\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;\n  -webkit-font-smoothing: antialiased;\n  -webkit-tap-highlight-color: transparent;\n  isolation: isolate;\n}\n.gf-root[data-tone=\"dark\"] { --gf-ink: #f5f5f7; --gf-ink-soft: rgba(245, 245, 247, .58); }\n.gf-root:hover, .gf-root:focus-within { --gf-hinge: -11deg; --gf-lift: var(--gf-hover-lift, -34px); --gf-spread: 8px; --gf-fan: 1.4deg; --gf-stack: 10px; }\n.gf-root[data-open] { --gf-hinge: -24deg; --gf-lift: var(--gf-open-lift, -96px); --gf-spread: var(--gf-open-spread, 40px); --gf-fan: 5deg; --gf-stack: var(--gf-open-stack, 30px); }\n\n.gf-stage {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 340px;\n  height: 272px;\n  transform-origin: 0 0;\n}\n.gf-tilt {\n  position: absolute;\n  inset: 0;\n  transform: perspective(1400px) rotateX(calc(var(--gf-py) * -3deg)) rotateY(calc(var(--gf-px) * 4deg));\n  transition: transform .9s var(--gf-ease);\n}\n\n.gf-shadow {\n  position: absolute;\n  left: 18px;\n  right: 18px;\n  bottom: -6px;\n  height: 60px;\n  border-radius: 40px;\n  background: rgba(16, 18, 24, .34);\n  filter: blur(22px);\n  transform: translateX(calc(var(--gf-px) * -8px));\n  transition: transform .9s var(--gf-ease), opacity .9s var(--gf-ease);\n}\n.gf-root[data-tone=\"dark\"] .gf-shadow { background: rgba(0, 0, 0, .62); }\n\n.gf-back {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  background: linear-gradient(180deg, #f3f3f4 0%, #e3e3e6 100%);\n}\n.gf-root[data-tone=\"dark\"] .gf-back { background: linear-gradient(180deg, #2a2a2e 0%, #121214 100%); }\n.gf-art {\n  position: absolute;\n  left: -12px;\n  top: -12px;\n  max-width: none;\n  object-fit: cover;\n  transform: translate(calc(var(--gf-px) * -7px), calc(var(--gf-py) * -6px)) scale(1.02);\n  transition: transform 1.1s var(--gf-ease), opacity 1.2s var(--gf-ease), filter 1.2s var(--gf-ease);\n}\ncanvas.gf-art { opacity: 0; filter: blur(14px) saturate(.6); }\ncanvas.gf-art[data-ready] { opacity: 1; filter: none; }\n.gf-back-sheen {\n  position: absolute;\n  inset: 0;\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 22%),\n    radial-gradient(120% 80% at 80% 0%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 60%);\n  pointer-events: none;\n}\n\n.gf-rim {\n  position: absolute;\n  left: 0;\n  top: 0;\n  max-width: none;\n  overflow: visible;\n  pointer-events: none;\n  fill: none;\n}\n.gf-back-rim { width: 340px; height: 272px; }\n.gf-back-rim path { stroke: rgba(255, 255, 255, .45); stroke-width: 1; }\n.gf-root[data-tone=\"dark\"] .gf-back-rim path { stroke: rgba(255, 255, 255, .16); }\n\n/* ---- files ---------------------------------------------------------------- */\n.gf-files {\n  position: absolute;\n  inset: 0;\n  z-index: 5;\n  pointer-events: none;\n  /* nothing hangs out of the bottom of the pocket, however tall the stack */\n  clip-path: inset(-400px -400px 10px -400px);\n}\n.gf-sheet-slot { display: contents; }\n.gf-sheet {\n  all: unset;\n  box-sizing: border-box;\n  position: absolute;\n  left: 34px;\n  top: 96px;\n  width: 272px;\n  height: 184px;\n  border-radius: 16px;\n  overflow: hidden;\n  cursor: pointer;\n  pointer-events: auto;\n  background: linear-gradient(180deg, #ffffff 0%, #f2f2f0 100%);\n  box-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, .9),\n    0 0 0 .5px rgba(0, 0, 0, .1),\n    0 10px 26px -8px rgba(10, 12, 20, .28);\n  transform-origin: 50% 100%;\n  transform:\n    translate(calc(var(--gf-jx) + var(--gf-slot) * var(--gf-spread)), calc(var(--gf-lift) + var(--gf-depth) * var(--gf-stack) * -1))\n    rotate(calc(var(--gf-jr) + var(--gf-slot) * var(--gf-fan)));\n  transition:\n    transform .75s var(--gf-spring) calc(var(--gf-depth) * 40ms),\n    box-shadow .4s var(--gf-ease),\n    translate .9s var(--gf-ease),\n    opacity .9s var(--gf-ease);\n}\n.gf-root[data-tone=\"dark\"] .gf-sheet { background: linear-gradient(180deg, #2c2c30 0%, #1c1c1f 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 0 .5px rgba(255, 255, 255, .08), 0 12px 28px -8px rgba(0, 0, 0, .7); }\n.gf-sheet--art { background: #1a1a1d; }\n.gf-root[data-open] .gf-sheet:hover,\n.gf-root[data-open] .gf-sheet:focus-visible {\n  transform:\n    translate(calc(var(--gf-jx) + var(--gf-slot) * var(--gf-spread)), calc(var(--gf-lift) + var(--gf-depth) * var(--gf-stack) * -1 - 18px))\n    rotate(calc(var(--gf-slot) * var(--gf-fan) * .6));\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 .5px rgba(0, 0, 0, .1), 0 22px 40px -12px rgba(10, 12, 20, .42);\n  transition-delay: 0s;\n}\n.gf-sheet:focus-visible { outline: 2px solid #4c8dff; outline-offset: 2px; }\n.gf-sheet-art {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 272px;\n  height: 184px;\n  max-width: none;\n  object-fit: cover;\n  transition: opacity .9s var(--gf-ease), filter .9s var(--gf-ease);\n}\ncanvas.gf-sheet-art { opacity: 0; filter: blur(10px); }\ncanvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }\n.gf-sheet--art::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  background: linear-gradient(180deg, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, 0) 34%);\n  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);\n  pointer-events: none;\n}\n.gf-sheet-head {\n  position: absolute;\n  left: 14px;\n  right: 14px;\n  top: 11px;\n  z-index: 1;\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: 10px;\n  white-space: nowrap;\n}\n.gf-sheet-name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  font-size: 12.5px;\n  font-weight: 560;\n  letter-spacing: -.005em;\n  color: #18181b;\n}\n.gf-sheet-meta {\n  flex: none;\n  font-family: ui-monospace, \"SF Mono\", SFMono-Regular, Menlo, Consolas, monospace;\n  font-size: 10px;\n  letter-spacing: .02em;\n  color: rgba(24, 24, 27, .5);\n}\n.gf-root[data-tone=\"dark\"] .gf-sheet-name, .gf-sheet--art .gf-sheet-name { color: #fafafa; }\n.gf-root[data-tone=\"dark\"] .gf-sheet-meta, .gf-sheet--art .gf-sheet-meta { color: rgba(250, 250, 250, .66); }\n.gf-lines {\n  position: absolute;\n  left: 14px;\n  right: 14px;\n  top: 40px;\n  display: flex;\n  flex-direction: column;\n  gap: 9px;\n}\n.gf-lines i {\n  display: block;\n  height: 5px;\n  border-radius: 3px;\n  background: rgba(24, 24, 27, .08);\n}\n.gf-lines i:first-child { height: 9px; margin-bottom: 4px; background: rgba(24, 24, 27, .14); }\n.gf-root[data-tone=\"dark\"] .gf-lines i { background: rgba(255, 255, 255, .08); }\n.gf-root[data-tone=\"dark\"] .gf-lines i:first-child { background: rgba(255, 255, 255, .16); }\n\n.gf-sheet--drop { animation: gf-drop .85s var(--gf-ease) both; }\n@keyframes gf-drop {\n  0% { translate: 0 -190px; rotate: -9deg; opacity: 0; }\n  35% { opacity: 1; }\n  72% { translate: 0 10px; rotate: 1deg; }\n  100% { translate: 0 0; rotate: 0deg; opacity: 1; }\n}\n\n/* ---- front glass ----------------------------------------------------------- */\n.gf-front {\n  position: absolute;\n  left: 0;\n  top: 74px;\n  width: 340px;\n  height: 198px;\n  z-index: 10;\n  -webkit-backdrop-filter: blur(22px) saturate(1.5);\n  backdrop-filter: blur(22px) saturate(1.5);\n  transform-origin: 50% 100%;\n  transform: perspective(760px) rotateX(var(--gf-hinge));\n  transition: transform .8s var(--gf-spring), translate 1s var(--gf-ease), opacity 1s var(--gf-ease);\n}\n.gf-front--bump { animation: gf-bump .7s var(--gf-ease) .38s both; }\n@keyframes gf-bump {\n  0% { scale: 1; }\n  35% { scale: 1.018 .975; }\n  70% { scale: .996 1.006; }\n  100% { scale: 1; }\n}\n.gf-tint {\n  position: absolute;\n  inset: 0;\n  background:\n    linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .5) 42%, rgba(252, 252, 252, .93) 100%);\n}\n.gf-root[data-tone=\"dark\"] .gf-tint {\n  background: linear-gradient(180deg, rgba(18, 18, 20, .18) 0%, rgba(14, 14, 16, .62) 46%, rgba(8, 8, 10, .94) 100%);\n}\n.gf-spec {\n  position: absolute;\n  inset: 0;\n  background: radial-gradient(260px 200px at calc(50% + var(--gf-px) * 46%) calc(30% + var(--gf-py) * 40%), rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 70%);\n  mix-blend-mode: soft-light;\n  opacity: .9;\n  transition: background-position .6s var(--gf-ease);\n  pointer-events: none;\n}\n.gf-root[data-tone=\"dark\"] .gf-spec { mix-blend-mode: screen; opacity: .16; }\n.gf-front-rim { width: 340px; height: 198px; }\n.gf-front-rim path { stroke-width: 2.4; transition: stroke-width .3s var(--gf-ease); }\n.gf-root[data-tone=\"dark\"] .gf-front-rim { opacity: .55; }\n\n.gf-hit {\n  all: unset;\n  position: absolute;\n  inset: 0;\n  z-index: 1;\n  cursor: pointer;\n}\n.gf-hit:focus-visible ~ .gf-label .gf-title { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }\n.gf-front:has(.gf-hit:focus-visible) .gf-front-rim path { stroke-width: 5; }\n\n.gf-label {\n  position: absolute;\n  z-index: 2;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  max-width: 200px;\n  pointer-events: none;\n  color: var(--gf-ink);\n}\n.gf-root[data-place=\"bottom-left\"] .gf-label { left: 28px; bottom: 32px; }\n.gf-root[data-place=\"top-left\"] .gf-label { left: 28px; top: 34px; }\n.gf-root[data-place=\"top-right\"] .gf-label { right: 32px; top: 52px; align-items: flex-start; }\n.gf-title {\n  font-size: 18px;\n  font-weight: 500;\n  line-height: 1.15;\n  letter-spacing: -.012em;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.gf-meta {\n  font-family: ui-monospace, \"SF Mono\", SFMono-Regular, Menlo, Consolas, monospace;\n  font-size: 12px;\n  letter-spacing: .03em;\n  color: var(--gf-ink-soft);\n  white-space: nowrap;\n  animation: gf-roll .5s var(--gf-ease) both;\n}\n@keyframes gf-roll {\n  from { opacity: 0; translate: 0 7px; filter: blur(3px); }\n  to { opacity: 1; translate: 0 0; filter: blur(0); }\n}\n\n/* ---- the key: + or ··· ------------------------------------------------------ */\n.gf-key {\n  all: unset;\n  box-sizing: border-box;\n  position: absolute;\n  right: 22px;\n  bottom: 22px;\n  z-index: 12;\n  width: 58px;\n  height: 58px;\n  border-radius: 18px;\n  display: grid;\n  place-items: center;\n  cursor: pointer;\n  transition: transform .35s var(--gf-spring), box-shadow .35s var(--gf-ease), background .35s var(--gf-ease);\n}\n.gf-key:hover { transform: translateY(-2px); }\n.gf-key:active { transform: translateY(0) scale(.93); transition-duration: .12s; }\n.gf-key:focus-visible { outline: 2px solid #4c8dff; outline-offset: 3px; }\n.gf-key--add {\n  color: #fff;\n  background: radial-gradient(120% 90% at 50% 0%, #3a3a3f 0%, #121214 55%, #050506 100%);\n  box-shadow:\n    inset 0 1px 0 rgba(255, 255, 255, .22),\n    inset 0 -3px 8px rgba(0, 0, 0, .7),\n    0 0 0 1px rgba(0, 0, 0, .75),\n    0 14px 22px -8px rgba(0, 0, 0, .55),\n    0 3px 6px -2px rgba(0, 0, 0, .35);\n}\n.gf-root[data-tone=\"dark\"] .gf-key--add {\n  color: #111113;\n  background: radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #ececee 55%, #d2d2d6 100%);\n  box-shadow: inset 0 1px 0 #fff, inset 0 -3px 8px rgba(0, 0, 0, .14), 0 0 0 1px rgba(0, 0, 0, .4), 0 14px 22px -8px rgba(0, 0, 0, .7);\n}\n.gf-key--more {\n  color: #111113;\n  background: linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(226, 226, 230, .82) 100%);\n  -webkit-backdrop-filter: blur(10px);\n  backdrop-filter: blur(10px);\n  box-shadow:\n    inset 0 1px 0 #fff,\n    inset 0 -2px 4px rgba(0, 0, 0, .06),\n    0 0 0 1px rgba(0, 0, 0, .16),\n    0 10px 18px -8px rgba(0, 0, 0, .3);\n}\n.gf-root[data-tone=\"dark\"] .gf-key--more {\n  color: #f5f5f7;\n  background: linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .06) 100%);\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 0 1px rgba(255, 255, 255, .1), 0 10px 18px -8px rgba(0, 0, 0, .6);\n}\n.gf-key--more[aria-expanded=\"true\"] { transform: scale(.96); }\n.gf-glyph { display: block; max-width: none; fill: none; stroke: currentColor; stroke-linecap: round; }\n.gf-glyph--plus { width: 26px; height: 26px; stroke-width: 1.6; animation: gf-turn .6s var(--gf-spring); }\n.gf-glyph--more { width: 30px; height: 12px; stroke-width: 1.7; }\n@keyframes gf-turn { from { rotate: -90deg; } to { rotate: 0deg; } }\n\n/* ---- menu ------------------------------------------------------------------- */\n.gf-menu {\n  position: absolute;\n  right: 22px;\n  bottom: 90px;\n  z-index: 20;\n  min-width: 176px;\n  padding: 6px;\n  border-radius: 16px;\n  display: flex;\n  flex-direction: column;\n  background: rgba(252, 252, 253, .72);\n  -webkit-backdrop-filter: blur(24px) saturate(1.6);\n  backdrop-filter: blur(24px) saturate(1.6);\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 .5px rgba(0, 0, 0, .14), 0 24px 48px -16px rgba(10, 12, 20, .4);\n  transform-origin: 100% 100%;\n  opacity: 0;\n  visibility: hidden;\n  transform: translateY(6px) scale(.94);\n  transition: opacity .2s var(--gf-ease), transform .32s var(--gf-spring), visibility 0s .32s;\n}\n.gf-menu[data-open] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }\n.gf-root[data-tone=\"dark\"] .gf-menu { background: rgba(30, 30, 34, .72); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 0 .5px rgba(255, 255, 255, .1), 0 24px 48px -16px rgba(0, 0, 0, .8); }\n.gf-menu-item {\n  all: unset;\n  box-sizing: border-box;\n  padding: 9px 12px;\n  border-radius: 10px;\n  font-size: 13.5px;\n  font-weight: 450;\n  color: #18181b;\n  cursor: pointer;\n}\n.gf-root[data-tone=\"dark\"] .gf-menu-item { color: #f4f4f5; }\n.gf-menu-item:hover, .gf-menu-item:focus-visible { background: rgba(24, 24, 27, .07); }\n.gf-root[data-tone=\"dark\"] .gf-menu-item:hover, .gf-root[data-tone=\"dark\"] .gf-menu-item:focus-visible { background: rgba(255, 255, 255, .09); }\n.gf-menu-item--danger { color: #d92d20; }\n.gf-root[data-tone=\"dark\"] .gf-menu-item--danger { color: #ff6b5e; }\n\n/* ---- entrance: the folder assembles itself ---------------------------------- */\n.gf-root:not([data-entered]) .gf-back,\n.gf-root:not([data-entered]) .gf-back-rim { translate: 0 22px; opacity: 0; }\n.gf-root:not([data-entered]) .gf-sheet { translate: 0 -120px; opacity: 0; }\n.gf-root:not([data-entered]) .gf-front { translate: 0 46px; opacity: 0; }\n.gf-root:not([data-entered]) .gf-key { opacity: 0; scale: .6; }\n.gf-root:not([data-entered]) .gf-shadow { opacity: 0; }\n.gf-back, .gf-back-rim { transition: translate 1s var(--gf-ease), opacity .9s var(--gf-ease); }\n.gf-root[data-entered] .gf-sheet { transition-delay: calc(var(--gf-depth) * 40ms), 0s, calc(.18s + var(--gf-depth) * 90ms), calc(.18s + var(--gf-depth) * 90ms); }\n.gf-root[data-entered] .gf-front { transition-delay: 0s, .42s, .42s; }\n.gf-key { transition: transform .35s var(--gf-spring), box-shadow .35s var(--gf-ease), opacity .6s var(--gf-ease) .7s, scale .7s var(--gf-spring) .7s; }\n\n@media (prefers-reduced-motion: reduce) {\n  .gf-root *, .gf-root *::before, .gf-root *::after {\n    transition-duration: 0s !important;\n    transition-delay: 0s !important;\n    animation: none !important;\n  }\n  .gf-tilt { transform: none; }\n}\n";
-//#endregion
-//#region ../../../../Downloads/Portfolio-component-lab/node_modules/gsap/gsap-core.js
+// node_modules/gsap/gsap-core.js
 function de(e) {
 	if (e === void 0) throw ReferenceError("this hasn't been initialised - super() hasn't been called");
 	return e;
@@ -10466,7 +10465,7 @@ var $n = /*#__PURE__*/ function(e) {
 				}
 			}
 			if (m && !t && (this.pause(), m.render(c >= r ? 0 : -z)._zTime = c >= r ? 1 : -1, this._ts)) return this._start = g, Lt(this), this.render(e, t, n);
-			this._onUpdate && !t && Cn(this, "onUpdate", !0), (o === i && this._tTime >= this.totalDuration() || !o && r) && (g === this._start || Math.abs(h) !== Math.abs(this._ts)) && (this._lock || ((e || !a) && (o === i && this._ts > 0 || !o && this._ts < 0) && kt(this, 1), !t && !(e < 0 && !r) && (o || r || !i) && (Cn(this, o === i && e >= 0 ? "onComplete" : "onReverseComplete", !0), this._prom && !(o < i && this.timeScale() > 0) && this._prom())));
+			this._onUpdate && !t && Cn(this, "onUpdate", !0), (o === i && this._tTime >= this.totalDuration() || !o && r) && (g !== this._start && Math.abs(h) === Math.abs(this._ts) || this._lock || ((e || !a) && (o === i && this._ts > 0 || !o && this._ts < 0) && kt(this, 1), t || e < 0 && !r || !o && !r && i || (Cn(this, o === i && e >= 0 ? "onComplete" : "onReverseComplete", !0), this._prom && !(o < i && this.timeScale() > 0) && this._prom())));
 		}
 		return this;
 	}, n.add = function(e, t) {
@@ -10597,7 +10596,7 @@ var er = function(e, t, n, r, i, a, o) {
 	return o;
 }, ir, ar, or = function e(t, n, r) {
 	var i = t.vars, a = i.ease, o = i.startAt, s = i.immediateRender, c = i.lazy, l = i.onUpdate, u = i.runBackwards, d = i.yoyoEase, f = i.keyframes, p = i.autoRevert, m = t._dur, h = t._startAt, g = t._targets, _ = t.parent, v = _ && _.data === "nested" ? _.vars.targets : g, y = t._overwrite === "auto" && !I, b = t.timeline, x = i.easeReverse || d, S, C, w, T, E, D, O, k, A, j, M, ee, N;
-	if (b && (!f || !a) && (a = "none"), t._ease = Kn(a, pe.ease), t._rEase = x && (Kn(x) || t._ease), t._from = !b && !!i.runBackwards, t._from && (t.ratio = 1), !b || f && !i.stagger) {
+	if (!b || f && a || (a = "none"), t._ease = Kn(a, pe.ease), t._rEase = x && (Kn(x) || t._ease), t._from = !b && !!i.runBackwards, t._from && (t.ratio = 1), !b || f && !i.stagger) {
 		if (k = g[0] ? ct(g[0]).harness : 0, ee = k && i[k.prop], S = wt(i, Qe), h && (h._zTime < 0 && h.progress(1), n < 0 && u && s && !p ? h.render(-1, !0) : h.revert(u && m ? Xe : Ye), h._lazy = 0), o) {
 			if (kt(t._startAt = pr.set(g, bt({
 				data: "isStart",
@@ -10731,13 +10730,13 @@ var pr = /*#__PURE__*/ function(e) {
 			} else this.ratio = m = this._ease(c / a);
 			if (this._from && (this.ratio = m = 1 - m), this._tTime = s, this._time = c, !this._act && this._ts && (this._act = 1, this._lazy = 0), !r && s && !t && !f && (Cn(this, "onStart"), this._tTime !== s)) return this;
 			for (l = this._pt; l;) l.r(m, l.d), l = l._next;
-			h && h.render(e < 0 ? e : h._dur * h._ease(c / this._dur), t, n) || this._startAt && (this._zTime = e), this._onUpdate && !t && (o && Mt(this, e, t, n), Cn(this, "onUpdate")), this._repeat && u !== f && this.vars.onRepeat && !t && this.parent && Cn(this, "onRepeat"), (s === this._tDur || !s) && this._tTime === s && (o && !this._onUpdate && Mt(this, e, !0, !0), (e || !a) && (s === this._tDur && this._ts > 0 || !s && this._ts < 0) && kt(this, 1), !t && (!o || r) && (s || r || p) && (Cn(this, s === i ? "onComplete" : "onReverseComplete", !0), this._prom && !(s < i && this.timeScale() > 0) && this._prom()));
+			h && h.render(e < 0 ? e : h._dur * h._ease(c / this._dur), t, n) || this._startAt && (this._zTime = e), this._onUpdate && !t && (o && Mt(this, e, t, n), Cn(this, "onUpdate")), this._repeat && u !== f && this.vars.onRepeat && !t && this.parent && Cn(this, "onRepeat"), s !== this._tDur && s || this._tTime !== s || (o && !this._onUpdate && Mt(this, e, !0, !0), (e || !a) && (s === this._tDur && this._ts > 0 || !s && this._ts < 0) && kt(this, 1), !t && (!o || r) && (s || r || p) && (Cn(this, s === i ? "onComplete" : "onReverseComplete", !0), this._prom && !(s < i && this.timeScale() > 0) && this._prom()));
 		}
 		return this;
 	}, n.targets = function() {
 		return this._targets;
 	}, n.invalidate = function(t) {
-		return (!t || !this.vars.runBackwards) && (this._startAt = 0), this._pt = this._op = this._onUpdate = this._lazy = this.ratio = 0, this._ptLookup = [], this.timeline && this.timeline.invalidate(t), e.prototype.invalidate.call(this, t);
+		return t && this.vars.runBackwards || (this._startAt = 0), this._pt = this._op = this._onUpdate = this._lazy = this.ratio = 0, this._ptLookup = [], this.timeline && this.timeline.invalidate(t), e.prototype.invalidate.call(this, t);
 	}, n.resetTo = function(e, t, n, r, i) {
 		Ln || Rn.wake(), this._ts || this.play();
 		var a = Math.min(this._dur, (this._dp._time - this._start) * this._ts), o;
@@ -10752,7 +10751,7 @@ var pr = /*#__PURE__*/ function(e) {
 		if ((!t || t === "all") && Et(r, i)) return t === "all" && (this._pt = 0), wn(this);
 		for (s = this._op = this._op || [], t !== "all" && (be(t) && (d = {}, ut(t, function(e) {
 			return d[e] = 1;
-		}), t = d), t = cr(r, t)), p = r.length; p--;) if (~i.indexOf(r[p])) for (d in c = a[p], t === "all" ? (s[p] = t, u = c, l = {}) : (l = s[p] = s[p] || {}, u = t), u) f = c && c[d], f && ((!("kill" in f.d) || f.d.kill(d) === !0) && Ot(this, f, "_pt"), delete c[d]), l !== "all" && (l[d] = 1);
+		}), t = d), t = cr(r, t)), p = r.length; p--;) if (~i.indexOf(r[p])) for (d in c = a[p], t === "all" ? (s[p] = t, u = c, l = {}) : (l = s[p] = s[p] || {}, u = t), u) f = c && c[d], f && ("kill" in f.d && f.d.kill(d) !== !0 || Ot(this, f, "_pt"), delete c[d]), l !== "all" && (l[d] = 1);
 		return this._initted && !this._pt && o && wn(this), this;
 	}, t.to = function(e, n) {
 		return new t(e, n, arguments[2]);
@@ -11114,8 +11113,7 @@ var Rr = function(e, t) {
 	}
 }, Br("roundProps", un), Br("modifiers"), Br("snap", dn)) || Lr;
 pr.version = $n.version = Vr.version = "3.15.0", Ue = 1, Te() && zn(), U.Power0, U.Power1, U.Power2, U.Power3, U.Power4, U.Linear, U.Quad, U.Cubic, U.Quart, U.Quint, U.Strong, U.Elastic, U.Back, U.SteppedEase, U.Bounce, U.Sine, U.Expo, U.Circ;
-//#endregion
-//#region ../../../../Downloads/Portfolio-component-lab/node_modules/gsap/CSSPlugin.js
+// node_modules/gsap/CSSPlugin.js
 var Hr, Ur, Wr, Gr, Kr, qr, Jr, Yr = function() {
 	return typeof window < "u";
 }, Xr = {}, Zr = 180 / Math.PI, Qr = Math.PI / 180, $r = Math.atan2, ei = 1e8, ti = /([A-Z])/g, ni = /(left|right|width|margin|padding|x)/i, ri = /[\s,\(]\S/, ii = {
@@ -11170,7 +11168,7 @@ var Hr, Ur, Wr, Gr, Kr, qr, Jr, Yr = function() {
 	for (var e = this.props, t = this.target, n = t.style, r = t._gsap, i = 0, a; i < e.length; i += 3) e[i + 1] ? e[i + 1] === 2 ? t[e[i]](e[i + 2]) : t[e[i]] = e[i + 2] : e[i + 2] ? n[e[i]] = e[i + 2] : n.removeProperty(e[i].substr(0, 2) === "--" ? e[i] : e[i].replace(ti, "-$1").toLowerCase());
 	if (this.tfm) {
 		for (a in this.tfm) r[a] = this.tfm[a];
-		r.svg && (r.renderTransform(), t.setAttribute("data-svg-origin", this.svgo || "")), i = Jr(), (!i || !i.isStart) && !n[vi] && (xi(n), r.zOrigin && n[yi] && (n[yi] += " " + r.zOrigin + "px", r.zOrigin = 0, r.renderTransform()), r.uncache = 1);
+		r.svg && (r.renderTransform(), t.setAttribute("data-svg-origin", this.svgo || "")), i = Jr(), i && i.isStart || n[vi] || (xi(n), r.zOrigin && n[yi] && (n[yi] += " " + r.zOrigin + "px", r.zOrigin = 0, r.renderTransform()), r.uncache = 1);
 	}
 }, Ci = function(e, t) {
 	var n = {
@@ -11246,7 +11244,7 @@ var Hr, Ur, Wr, Gr, Kr, qr, Jr, Yr = function() {
 	var a = parseFloat(r) || 0, o = (r + "").trim().substr((a + "").length) || "px", s = Kr.style, c = ni.test(n), l = t.tagName.toLowerCase() === "svg", u = (l ? "client" : "offset") + (c ? "Width" : "Height"), d = 100, f = i === "px", p = i === "%", m, h, g, _;
 	if (i === o || !a || Ii[i] || Ii[o]) return a;
 	if (o !== "px" && !f && (a = e(t, n, r, "px")), _ = t.getCTM && Ni(t), (p || o === "%") && (Xr[n] || ~n.indexOf("adius"))) return m = _ ? t.getBBox()[c ? "width" : "height"] : t[u], dt(p ? a / m * d : a / 100 * m);
-	if (s[c ? "width" : "height"] = d + (f ? o : i), h = i !== "rem" && ~n.indexOf("adius") || i === "em" && t.appendChild && !l ? t : t.parentNode, _ && (h = (t.ownerSVGElement || {}).parentNode), (!h || h === Ur || !h.appendChild) && (h = Ur.body), g = h._gsap, g && p && g.width && c && g.time === Rn.time && !g.uncache) return dt(a / g.width * d);
+	if (s[c ? "width" : "height"] = d + (f ? o : i), h = i !== "rem" && ~n.indexOf("adius") || i === "em" && t.appendChild && !l ? t : t.parentNode, _ && (h = (t.ownerSVGElement || {}).parentNode), h && h !== Ur && h.appendChild || (h = Ur.body), g = h._gsap, g && p && g.width && c && g.time === Rn.time && !g.uncache) return dt(a / g.width * d);
 	if (p && (n === "height" || n === "width")) {
 		var v = t.style[n];
 		t.style[n] = d + i, m = t[u], v ? t.style[n] = v : Pi(t, n);
@@ -11314,7 +11312,7 @@ var Hr, Ur, Wr, Gr, Kr, qr, Jr, Yr = function() {
 		s.d,
 		s.e,
 		s.f
-	], i.join(",") === "1,0,0,1,0,0" ? Gi : i) : (i === Gi && !e.offsetParent && e !== Wr && !n.svg && (s = r.display, r.display = "block", a = e.parentNode, (!a || !e.offsetParent && !e.getBoundingClientRect().width) && (c = 1, o = e.nextElementSibling, Wr.appendChild(e)), i = Ji(e), s ? r.display = s : Pi(e, "display"), c && (o ? a.insertBefore(e, o) : a ? a.appendChild(e) : Wr.removeChild(e))), t && i.length > 6 ? [
+	], i.join(",") === "1,0,0,1,0,0" ? Gi : i) : (i === Gi && !e.offsetParent && e !== Wr && !n.svg && (s = r.display, r.display = "block", a = e.parentNode, a && (e.offsetParent || e.getBoundingClientRect().width) || (c = 1, o = e.nextElementSibling, Wr.appendChild(e)), i = Ji(e), s ? r.display = s : Pi(e, "display"), c && (o ? a.insertBefore(e, o) : a ? a.appendChild(e) : Wr.removeChild(e))), t && i.length > 6 ? [
 		i[0],
 		i[1],
 		i[4],
@@ -11463,12 +11461,10 @@ Vr.utils.checkPrefix = Oi, Vr.core.getStyleSaver = Ci, (function(e, t, n, r) {
 })("x,y,z,scale,scaleX,scaleY,xPercent,yPercent", "rotation,rotationX,rotationY,skewX,skewY", "transform,transformOrigin,svgOrigin,force3D,smoothOrigin,transformPerspective", "0:translateX,1:translateY,2:translateZ,8:rotate,8:rotationZ,8:rotateZ,9:rotateX,10:rotateY"), ut("x,y,z,top,right,bottom,left,width,height,fontSize,padding,margin,perspective", function(e) {
 	fe.units[e] = "px";
 }), Vr.registerPlugin(ca);
-//#endregion
-//#region ../../../../Downloads/Portfolio-component-lab/node_modules/gsap/index.js
+// node_modules/gsap/index.js
 var la = Vr.registerPlugin(ca) || Vr;
 la.core.Tween;
-//#endregion
-//#region ../../../../Downloads/Portfolio-component-lab/node_modules/gsap/SplitText.js
+// node_modules/gsap/SplitText.js
 var ua, da, fa = typeof Symbol == "function" ? Symbol() : "_split", pa, ma = () => pa || Na.register(window.gsap), ha = typeof Intl < "u" && "Segmenter" in Intl ? new Intl.Segmenter() : 0, ga = (e) => e ? typeof e == "string" ? ga(document.querySelectorAll(e)) : "length" in e ? Array.from(e).reduce((e, t) => (typeof t == "string" ? e.push(...ga(t)) : e.push(t), e), []) : [e] : [], _a = (e) => ga(e).filter((e) => e && e.nodeType === 1), va = [], ya = function() {}, ba = { add: (e) => e() }, xa = /\s+/g, Sa = /* @__PURE__ */ RegExp("\\p{RI}\\p{RI}|\\p{Emoji}(\\p{EMod}|\\u{FE0F}\\u{20E3}?|[\\u{E0020}-\\u{E007E}]+\\u{E007F})?(\\u{200D}\\p{Emoji}(\\p{EMod}|\\u{FE0F}\\u{20E3}?|[\\u{E0020}-\\u{E007E}]+\\u{E007F})?)*|.", "gu"), Ca = {
 	left: 0,
 	top: 0,
@@ -11564,7 +11560,7 @@ var ua, da, fa = typeof Symbol == "function" ? Symbol() : "_split", pa, ma = () 
 				let o = [], s = [], c = [], _ = u ? ka("char", e, o) : null, v = ka("word", e, s), y, b, x, S;
 				if (ja(t, e, v, _, f, r && (l || f), h, m, p, !1), l) {
 					let n = ga(t.childNodes), r = Aa(t, n, e, c), i, a = [], o = 0, s = n.map((e) => e.nodeType === 1 ? e.getBoundingClientRect() : Ca), l = Ca, u;
-					for (y = 0; y < n.length; y++) i = n[y], i.nodeType === 1 && (i.nodeName === "BR" ? ((!y || n[y - 1].nodeName !== "BR") && (a.push(i), r(o, y + 1)), o = y + 1, l = wa(s, y)) : (u = s[y], y && u.top > l.top && u.left < l.left + l.width - 1 && (r(o, y), o = y), l = u));
+					for (y = 0; y < n.length; y++) i = n[y], i.nodeType === 1 && (i.nodeName === "BR" ? (y && n[y - 1].nodeName === "BR" || (a.push(i), r(o, y + 1)), o = y + 1, l = wa(s, y)) : (u = s[y], y && u.top > l.top && u.left < l.left + l.width - 1 && (r(o, y), o = y), l = u));
 					o < y && r(o, y), a.forEach((e) => e.parentNode?.removeChild(e));
 				}
 				if (!d) {
@@ -11606,8 +11602,7 @@ var ua, da, fa = typeof Symbol == "function" ? Symbol() : "_split", pa, ma = () 
 };
 Ma.version = "3.15.0";
 var Na = Ma;
-//#endregion
-//#region ../../../../Downloads/Portfolio/portfolio/component-src/PortraitColourBrush.tsx
+// PortraitColourBrush.tsx
 function Pa({ reduced: e }) {
 	let t = b.useRef(null);
 	return b.useLayoutEffect(() => {
@@ -11799,8 +11794,7 @@ function Pa({ reduced: e }) {
 		"aria-hidden": "true"
 	});
 }
-//#endregion
-//#region ../../../../Downloads/Portfolio/portfolio/component-src/CinematicLandingIntro.tsx
+// CinematicLandingIntro.tsx
 function Fa({ reduced: e }) {
 	let t = b.useRef(null);
 	return b.useLayoutEffect(() => {
@@ -11908,7 +11902,7 @@ function Fa({ reduced: e }) {
 								className: "cinematic-last",
 								children: "Raman"
 							})]
-						}), /* @__PURE__ */ (0, x.jsx)("p", { children: "writes software with an adversarial lens, studying how systems break." })]
+						}), /* @__PURE__ */ (0, x.jsx)("p", { children: "I take “someone should build that” a little too personally." })]
 					})
 				]
 			}),
@@ -11917,20 +11911,19 @@ function Fa({ reduced: e }) {
 				children: [/* @__PURE__ */ (0, x.jsxs)("a", {
 					className: "hero-browse",
 					href: window.location.pathname + window.location.search + "#work",
-					children: ["Browse the projects ", /* @__PURE__ */ (0, x.jsx)("span", {
+					children: ["See what I've been building ", /* @__PURE__ */ (0, x.jsx)("span", {
 						"aria-hidden": "true",
 						children: "↘︎"
 					})]
 				}), /* @__PURE__ */ (0, x.jsx)("span", {
 					className: "hero-caption",
-					children: "Cincinnati · OH"
+					children: "Open to Summer 2027 opportunities"
 				})]
 			})
 		]
 	});
 }
-//#endregion
-//#region ../../../../Downloads/Portfolio-component-lab/node_modules/gsap/Observer.js
+// node_modules/gsap/Observer.js
 function Ia(e, t) {
 	for (var n = 0; n < t.length; n++) {
 		var r = t[n];
@@ -12155,8 +12148,7 @@ Co.version = "3.15.0", Co.create = function(e) {
 		return t.vars.id === e;
 	})[0];
 }, Za() && Ra.registerPlugin(Co);
-//#endregion
-//#region ../../../../Downloads/Portfolio-component-lab/node_modules/gsap/ScrollTrigger.js
+// node_modules/gsap/ScrollTrigger.js
 var K, wo, q, J, To, Eo, Do, Oo, ko, Ao, jo, Mo, No, Po, Y, X, Fo, Io, Lo, Ro, zo, Bo, Vo, Ho, Uo, Wo, Go, Ko, qo, Jo, Yo, Xo, Zo, Qo, $o = 1, es = Date.now, ts = es(), ns = 0, rs = 0, is = function(e, t, n) {
 	var r = bs(e) && (e.substr(0, 6) === "clamp(" || e.indexOf("max") > -1);
 	return n["_" + t + "Clamp"] = r, r ? e.substr(6, e.length - 7) : e;
@@ -12469,7 +12461,7 @@ var K, wo, q, J, To, Eo, Do, Oo, ko, Ao, jo, Mo, No, Po, Y, X, Fo, Io, Lo, Ro, z
 	else {
 		xs(t) && (t = t(s));
 		var v = (e || "0").split(" "), y, b, x, S;
-		_ = ho(t, s) || Eo, y = Gs(_) || {}, (!y || !y.left && !y.top) && Hs(_).display === "none" && (S = _.style.display, _.style.display = "block", y = Gs(_), S ? _.style.display = S : _.style.removeProperty("display")), b = ic(v[0], y[r.d]), x = ic(v[1] || "0", n), e = y[r.p] - c[r.p] - l + b + i - x, o && oc(o, x, r, n - x < 20 || o._isStart && x > 20), n -= n - x;
+		_ = ho(t, s) || Eo, y = Gs(_) || {}, y && (y.left || y.top) || Hs(_).display !== "none" || (S = _.style.display, _.style.display = "block", y = Gs(_), S ? _.style.display = S : _.style.removeProperty("display")), b = ic(v[0], y[r.d]), x = ic(v[1] || "0", n), e = y[r.p] - c[r.p] - l + b + i - x, o && oc(o, x, r, n - x < 20 || o._isStart && x > 20), n -= n - x;
 	}
 	if (p && (s[p] = e || -.001, e < 0 && (e = 0)), a) {
 		var C = e + n, w = a._isStart;
@@ -12597,7 +12589,7 @@ var K, wo, q, J, To, Eo, Do, Oo, ko, Ao, jo, Mo, No, Po, Y, X, Fo, Io, Lo, Ro, z
 					R
 				].forEach(function(e) {
 					return e.style.display = r ? "none" : "block";
-				}), r && (No = N, N.update(r)), d && (!y || !N.isActive) && (r ? Fc(d, ye, ge) : Ic(d, ye, Hs(d), we)), r || N.update(r), No = i, N.isReverted = r);
+				}), r && (No = N, N.update(r)), !d || y && N.isActive || (r ? Fc(d, ye, ge) : Ic(d, ye, Hs(d), we)), r || N.update(r), No = i, N.isReverted = r);
 			}, N.refresh = function(r, i, a, o) {
 				if (!No && N.enabled || i) {
 					if (d && r && ns) Qs(e, "scrollEnd", hc);
@@ -12988,11 +12980,10 @@ Q.sort = function(e) {
 		}
 	}
 }, fs() && K.registerPlugin(Q);
-//#endregion
-//#region ../../../../Downloads/Portfolio/portfolio/component-src/ReferenceMotion.ts
+// ReferenceMotion.ts
 function rl() {
 	la.registerPlugin(Q, Na), la.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-		let e = [], t = document.querySelectorAll("#about .about-h, #experience .section-h, #work>.section-h, #education>.section-h, #contact h2"), n = document.querySelectorAll(".hero-summary .intro-strip>p, #about .about-body>p, #contact .lede"), r = (t, n) => {
+		let e = [], t = document.querySelectorAll("#about .about-h, #building>.section-h, #experience .section-h, #work>.section-h, #archive>.section-h, #education>.section-h, #community>.section-h, #notes>.section-h, #contact h2"), n = document.querySelectorAll(".hero-summary .intro-strip>p, #about .about-body>p, #contact .lede"), r = (t, n) => {
 			t.classList.remove("reveal");
 			let r = Na.create(t, {
 				type: n ? "lines" : "lines,chars",
@@ -13002,8 +12993,8 @@ function rl() {
 				autoSplit: !0,
 				onSplit(e) {
 					return n || e.masks.forEach((e) => {
-						e.style.paddingInline = ".04em", e.style.marginInline = "-.04em", e.style.boxSizing = "content-box";
-					}), la.fromTo(n ? e.lines : e.chars, { yPercent: 100 }, {
+						e.style.paddingInline = ".04em", e.style.marginInline = "-.04em", e.style.boxSizing = "content-box", e.style.paddingBlockEnd = ".16em", e.style.marginBlockEnd = "-.16em";
+					}), la.fromTo(n ? e.lines : e.chars, { yPercent: n ? 100 : 130 }, {
 						yPercent: 0,
 						duration: .5,
 						stagger: n ? .1 : .015,
@@ -13052,25 +13043,24 @@ function rl() {
 		}), t.replaceWith(r);
 	}), document.body.dataset.referenceMotion = "ready";
 }
-//#endregion
-//#region ../../../../Downloads/Portfolio/portfolio/component-src/main.tsx
+// main.tsx
 la.registerPlugin(Q);
-var il = window.portfolioV2, { projects: al, featured: ol, images: sl } = il;
-function cl() {
+var il = window.portfolioV2, { projects: al, featured: ol, images: sl, gallery: cl } = il;
+function ll() {
 	let [e, t] = b.useState(matchMedia("(prefers-reduced-motion: reduce)").matches);
 	return b.useEffect(() => {
 		let e = matchMedia("(prefers-reduced-motion: reduce)"), n = () => t(e.matches);
 		return e.addEventListener("change", n), () => e.removeEventListener("change", n);
 	}, []), e;
 }
-function ll() {
-	let e = cl();
+function ul() {
+	let e = ll();
 	return /* @__PURE__ */ (0, x.jsx)(Fa, { reduced: e });
 }
-function ul({ item: e, index: t, compact: n = !1 }) {
-	let r = b.useRef(null), i = n ? 160 : 270, a = b.useRef(null), [o, s] = b.useState(i), [c, l] = b.useState(!1), u = al[e.id];
+function dl({ item: e, index: t, compact: n = !1, hidden: r = !1 }) {
+	let i = b.useRef(null), a = n ? 160 : 270, o = b.useRef(null), [s, c] = b.useState(a), [l, u] = b.useState(!1), d = al[e.id];
 	b.useLayoutEffect(() => {
-		let e = r.current;
+		let e = i.current;
 		if (!e) return;
 		let t = la.matchMedia();
 		return t.add("(prefers-reduced-motion: no-preference)", () => {
@@ -13097,24 +13087,25 @@ function ul({ item: e, index: t, compact: n = !1 }) {
 			};
 		}), () => t.revert();
 	}, [n]), b.useEffect(() => {
-		let e = a.current;
+		let e = o.current;
 		if (!e) return;
-		let t = new ResizeObserver(([e]) => s(Math.min(i, e.contentRect.width - 32)));
+		let t = new ResizeObserver(([e]) => c(Math.min(a, e.contentRect.width - 32)));
 		return t.observe(e), () => t.disconnect();
-	}, [i]);
-	let d = b.useMemo(() => [{
+	}, [a]);
+	let f = b.useMemo(() => [{
 		name: "Case study",
 		meta: e.title,
-		image: il.gallery?.[e.id]?.[0] || sl[e.id]
-	}, ...u.links.map((t, g) => ({
+		image: sl[e.id]
+	}, ...d.links.map((t, n) => ({
 		name: t.label.replace(/\s*[↗→]$/, ""),
 		meta: e.title,
 		href: t.url,
-		image: il.gallery?.[e.id]?.[g + 1] || sl[e.id]
+		image: cl?.[e.id]?.[n + 1] || sl[e.id]
 	}))], [e.id]);
 	return /* @__PURE__ */ (0, x.jsxs)("article", {
-		ref: r,
-		className: "v2-project-card" + (n ? " v1-mini-project" : "") + (c ? " folder-open" : ""),
+		ref: i,
+		hidden: r,
+		className: "v2-project-card" + (n ? " v1-mini-project" : "") + (l ? " folder-open" : ""),
 		"aria-labelledby": `v2-title-${e.id}`,
 		children: [
 			!n && /* @__PURE__ */ (0, x.jsxs)("div", {
@@ -13123,25 +13114,25 @@ function ul({ item: e, index: t, compact: n = !1 }) {
 			}),
 			/* @__PURE__ */ (0, x.jsx)("div", {
 				className: "v2-folder-stage",
-				ref: a,
+				ref: o,
 				children: /* @__PURE__ */ (0, x.jsx)(le, {
 					label: e.title,
-					meta: `${d.length} resources`,
+					meta: `${f.length} resources`,
 					tone: "light",
 					art: "none",
 					image: sl[e.id],
 					appear: !1,
 					style: {
-						"--gf-hover-lift": `${(n ? -30 : -55) * 340 / o}px`,
-						"--gf-open-lift": `${(n ? -80 : -140) * 340 / o}px`,
-						"--gf-open-spread": `${(n ? 22 : 50) * 340 / o}px`,
-						"--gf-open-stack": `${(n ? 20 : 31) * 340 / o}px`
+						"--gf-hover-lift": `${(n ? -30 : -55) * 340 / s}px`,
+						"--gf-open-lift": `${(n ? -80 : -140) * 340 / s}px`,
+						"--gf-open-spread": `${(n ? 22 : 50) * 340 / s}px`,
+						"--gf-open-stack": `${(n ? 20 : 31) * 340 / s}px`
 					},
-					files: d,
+					files: f,
 					action: "none",
-					width: o,
-					open: c,
-					onOpenChange: l,
+					width: s,
+					open: l,
+					onOpenChange: u,
 					onFileSelect: (t) => {
 						t.href || il.open(e.id, document.activeElement);
 					}
@@ -13172,34 +13163,82 @@ function ul({ item: e, index: t, compact: n = !1 }) {
 		]
 	});
 }
-function dl() {
-	return b.useLayoutEffect(() => (document.body.classList.add("v2-folders-ready"), () => document.body.classList.remove("v2-folders-ready")), []), /* @__PURE__ */ (0, x.jsxs)(x.Fragment, { children: [/* @__PURE__ */ (0, x.jsx)("div", {
+function fl() {
+	return b.useLayoutEffect(() => (document.body.classList.add("v2-folders-ready"), () => document.body.classList.remove("v2-folders-ready")), []), /* @__PURE__ */ (0, x.jsx)(x.Fragment, { children: /* @__PURE__ */ (0, x.jsx)("div", {
 		className: "v2-featured-grid",
-		children: ol.map((e, t) => /* @__PURE__ */ (0, x.jsx)(ul, {
+		children: ol.map((e, t) => /* @__PURE__ */ (0, x.jsx)(dl, {
 			item: e,
 			index: t
 		}, e.id))
-	}), /* @__PURE__ */ (0, x.jsxs)("section", {
-		className: "v1-other-projects",
-		"aria-labelledby": "v1-other-title",
-		children: [/* @__PURE__ */ (0, x.jsx)("div", {
-			className: "v1-other-heading",
-			children: /* @__PURE__ */ (0, x.jsx)("h3", {
-				id: "v1-other-title",
-				children: "More projects"
-			})
-		}), /* @__PURE__ */ (0, x.jsx)("div", {
-			className: "v1-other-grid",
-			"data-layout": "shelf",
-			children: il.additional.map((e, t) => /* @__PURE__ */ (0, x.jsx)(ul, {
-				item: e,
-				index: t + ol.length,
-				compact: !0
-			}, e.id))
-		})]
-	})] });
+	}) });
 }
-var fl = class extends b.Component {
+var pl = [
+	["all", "All"],
+	["ai", "AI"],
+	["systems", "Systems"],
+	["devtools", "Developer Tools"],
+	["web", "Web & Mobile"],
+	["hardware", "Hardware"],
+	["hackathons", "Hackathons"],
+	["opensource", "Open Source"],
+	["security", "Security"]
+];
+function ml({ labs: e }) {
+	let [t, n] = b.useState(() => {
+		let e = new URLSearchParams(location.search).get("filter");
+		return pl.some(([t]) => t === e) ? e : "all";
+	}), r = il.additional, i = (e) => t === "all" || e.cats.includes(t), a = (e) => {
+		n(e);
+		let t = new URL(location.href);
+		e === "all" ? t.searchParams.delete("filter") : t.searchParams.set("filter", e), history.replaceState(history.state, "", t);
+	}, o = (e) => /* @__PURE__ */ (0, x.jsx)("div", {
+		className: "v1-other-grid",
+		"data-layout": "shelf",
+		children: r.map((t, n) => t.lab === e && /* @__PURE__ */ (0, x.jsx)(dl, {
+			item: t,
+			index: n + ol.length,
+			compact: !0,
+			hidden: !i(t)
+		}, t.id))
+	}), s = r.filter(i).length;
+	return /* @__PURE__ */ (0, x.jsxs)("div", {
+		className: "v1-other-projects",
+		children: [
+			/* @__PURE__ */ (0, x.jsx)("div", {
+				className: "archive-filters",
+				role: "group",
+				"aria-label": "Filter the archive",
+				children: pl.map(([e, n]) => /* @__PURE__ */ (0, x.jsx)("button", {
+					type: "button",
+					"aria-pressed": t === e,
+					onClick: () => a(e),
+					children: n
+				}, e))
+			}),
+			/* @__PURE__ */ (0, x.jsxs)("p", {
+				className: "archive-count",
+				role: "status",
+				children: [
+					s,
+					" ",
+					s === 1 ? "project" : "projects",
+					" shown"
+				]
+			}),
+			o(!1),
+			/* @__PURE__ */ (0, x.jsxs)("div", {
+				className: "v1-other-labs",
+				hidden: !r.some((e) => e.lab && i(e)),
+				children: [
+					/* @__PURE__ */ (0, x.jsx)("h3", { children: e.title }),
+					/* @__PURE__ */ (0, x.jsx)("p", { children: e.text }),
+					o(!0)
+				]
+			})
+		]
+	});
+}
+var hl = class extends b.Component {
 	state = { failed: !1 };
 	static getDerivedStateFromError() {
 		return { failed: !0 };
@@ -13214,20 +13253,33 @@ var fl = class extends b.Component {
 		}) : this.props.children;
 	}
 };
-function pl() {
+function gl() {
 	if (!il) return;
 	let e = document.querySelector(".showcase");
 	if (!e) return;
 	let t = document.querySelector("#hero");
-	t && (t.classList.add("cinematic-hero"), (0, y.createRoot)(t).render(/* @__PURE__ */ (0, x.jsx)(fl, {
+	t && (t.classList.add("cinematic-hero"), (0, y.createRoot)(t).render(/* @__PURE__ */ (0, x.jsx)(hl, {
 		fallback: "Anshul Raman",
-		children: /* @__PURE__ */ (0, x.jsx)(ll, {})
+		children: /* @__PURE__ */ (0, x.jsx)(ul, {})
 	})));
 	let n = document.createElement("div");
-	n.id = "v2Featured", e.before(n), (0, y.createRoot)(n).render(/* @__PURE__ */ (0, x.jsx)(fl, {
+	n.id = "v2Featured", e.before(n), (0, y.createRoot)(n).render(/* @__PURE__ */ (0, x.jsx)(hl, {
 		fallback: "",
-		children: /* @__PURE__ */ (0, x.jsx)(dl, {})
-	})), document.fonts.ready.then(() => requestAnimationFrame(rl));
+		children: /* @__PURE__ */ (0, x.jsx)(fl, {})
+	}));
+	let r = document.querySelector("#compact-list");
+	if (r) {
+		let e = document.createElement("div");
+		e.id = "v2Archive", r.before(e);
+		let t = {
+			title: r.querySelector(".compact-group h3")?.textContent || "",
+			text: r.querySelector(".compact-group p")?.textContent || ""
+		};
+		(0, y.createRoot)(e).render(/* @__PURE__ */ (0, x.jsx)(hl, {
+			fallback: "",
+			children: /* @__PURE__ */ (0, x.jsx)(ml, { labs: t })
+		}));
+	}
+	document.fonts.ready.then(() => requestAnimationFrame(rl));
 }
-document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", pl, { once: !0 }) : pl();
-//#endregion
+document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", gl, { once: !0 }) : gl();

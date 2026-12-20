@@ -13,7 +13,7 @@
     const image = card.querySelector('.exp-logo');
     if (image) {
       const frame = document.createElement('div');
-      frame.className = 'v2-exp-brand' + (index === 0 ? ' v2-exp-brand--openprem' : index === 1 ? ' v2-exp-brand--batch' : '');
+      frame.className = 'v2-exp-brand' + (companies[index] === 'OpenPrem' ? ' v2-exp-brand--openprem' : '');
       frame.append(image);
       identity.append(frame);
     }
@@ -206,7 +206,7 @@
   };
   const head = document.createElement('div');
   head.className = 'v2-exp-heading';
-  head.append(section.querySelector('.section-h'));
+  head.append(section.querySelector('.section-h'), section.querySelector('.section-sub'));
   timeline.before(head);
   const content = document.createElement('div');
   content.className = 'v2-exp-content';

@@ -83,3 +83,9 @@
 :is(.contact-pill,.v2-contact-cta,.v2-resume-button,.hero-browse):is(:hover,:focus-visible) .v2-rolling-label>span{transform:translateY(-1.3em) rotate(.001deg)}
 .v2-copy-char,.v2-copy-line{will-change:transform}
 @media(prefers-reduced-motion:reduce){.v2-rolling-label>span{transition:none;transform:none!important}}
+.v2-ending .contact-section .lede+.lede{margin-top:-8px}
+@media(max-width:767px){
+  .v2-ending .contact-section h2{font-size:clamp(27px,8.8vw,40px)}
+  .v2-ending .contact-avail{display:block}
+  .v2-ending .ca-dot{display:inline-block;margin-right:8px;vertical-align:middle}
+}

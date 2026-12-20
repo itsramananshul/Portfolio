@@ -22,7 +22,7 @@
   const updatePreview = () => {
     if (!dialog.open) return;
     const title = dialog.querySelector('#mTitle').textContent;
-    const id = Object.keys(PROJECTS).find(key => PROJECTS[key].title === title);
+    const id = dialog.dataset.project;
     const source = previewImages[id];
     preview.hidden = !source;
     dialog.dataset.hasPreview = String(Boolean(source));
@@ -34,6 +34,6 @@
       image.alt = '';
     }
   };
-  new MutationObserver(updatePreview).observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  new MutationObserver(updatePreview).observe(dialog, { attributes: true, attributeFilter: ['open', 'data-project'] });
   dialog.dataset.caseStyle = 'split';
 })();

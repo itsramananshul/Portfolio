@@ -8,7 +8,9 @@ window.portfolioV2 = {
     id: row.dataset.id,
     title: row.querySelector('.ttl').textContent,
     category: row.querySelector('.yr').textContent,
-    description: row.querySelector('.stack').innerHTML
+    description: row.querySelector('.row-hook').innerHTML,
+    cats: row.dataset.cats.split(' '),
+    lab: 'lab' in row.dataset
   })),
   featured: tracks.map(track => ({
     id: track.dataset.id,
