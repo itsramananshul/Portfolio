@@ -37,20 +37,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Doto:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/portrait.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261220a">
-<script src="data.js?v=20261220a" defer></script><script src="icons.js" defer></script><script src="app-v2.js?v=20261220a" defer></script>
-<link rel="stylesheet" href="v2.css?v=20261220a">
+<link rel="stylesheet" href="styles.css?v=20261220b">
+<script src="data.js?v=20261220b" defer></script><script src="icons.js" defer></script><script src="app-v2.js?v=20261220b" defer></script>
+<link rel="stylesheet" href="v2.css?v=20261220b">
 <link rel="stylesheet" href="portfolio-navigation.css?v=scroll-a">
-<link rel="stylesheet" href="v2-case-study.css?v=20261220a">
-<link rel="stylesheet" href="v2-experience.css?v=20261220a">
-<link rel="stylesheet" href="v2-ending.css?v=20261220a">
-<link rel="stylesheet" href="v2-original-tools.css?v=20261220a">
-<script src="v2-bridge.js?v=20261220a" defer></script>
-<script src="v2-case-study.js?v=20261220a" defer></script>
-<script src="v2-experience.js?v=20261220a" defer></script>
-<script src="v2-original-tools.js?v=20261220a" defer></script>
+<link rel="stylesheet" href="v2-case-study.css?v=20261220b">
+<link rel="stylesheet" href="v2-experience.css?v=20261220b">
+<link rel="stylesheet" href="v2-ending.css?v=20261220b">
+<link rel="stylesheet" href="v2-original-tools.css?v=20261220b">
+<script src="v2-bridge.js?v=20261220b" defer></script>
+<script src="v2-case-study.js?v=20261220b" defer></script>
+<script src="v2-experience.js?v=20261220b" defer></script>
+<script src="v2-original-tools.js?v=20261220b" defer></script>
 <script src="v2-contact-form.js?v=825ad4797277" defer></script>
-<script type="module" src="assets/v2/v2-components.js?v=20261220a"></script>
+<script type="module" src="assets/v2/v2-components.js?v=20261220b"></script>
 <link rel="stylesheet" href="../portfolio-switch.css">
 <script src="../portfolio-switch.js"></script>
 </head>
@@ -64,7 +64,7 @@
 </header>
 <dialog class="mobile-drawer" id="mobileDrawer" aria-label="Navigation">
 <div class="drawer-head"><span class="wordmark">ANSHUL<span>RAMAN</span></span><button id="menuClose" type="button" aria-label="Close menu">Close <span aria-hidden="true">×</span></button></div>
-<nav><ul><li><a data-nav="hero" href="/#hero">Home</a></li><li><a data-nav="work" href="/#work">Projects</a></li><li><a data-nav="experience" href="/#experience">Experience</a></li><li><a data-nav="about" href="/#about">About</a></li><li><a data-nav="archive" href="/#archive">Archive</a></li><li><a data-nav="skills" href="/#skills">Skills</a></li><li><a data-nav="education" href="/#education">Education</a></li><li><a data-nav="community" href="/#community">Community</a></li><li><a data-nav="contact" href="/#contact">Contact</a></li></ul></nav><div class="drawer-foot">Anshul Raman · Cincinnati · OH</div>
+<nav><ul><li><a data-nav="hero" href="/#hero">Home</a></li><li><a data-nav="experience" href="/#experience">Experience</a></li><li><a data-nav="work" href="/#work">Projects</a></li><li><a data-nav="about" href="/#about">About</a></li><li><a data-nav="archive" href="/#archive">Archive</a></li><li><a data-nav="skills" href="/#skills">Skills</a></li><li><a data-nav="education" href="/#education">Education</a></li><li><a data-nav="community" href="/#community">Community</a></li><li><a data-nav="contact" href="/#contact">Contact</a></li></ul></nav><div class="drawer-foot">Anshul Raman · Cincinnati · OH</div>
 </dialog>
 <main>
 <section class="hero" id="hero">
@@ -79,6 +79,64 @@
 <div class="stat"><div class="stat-val">5</div><div class="stat-label">Operating Systems, Flick</div></div>
 <div class="stat"><div class="stat-val">150<em>+</em></div><div class="stat-label">Tools, ARIA</div></div>
 </div></div>
+</section>
+<section class="exp-section page-section" id="experience">
+<div class="section-eyebrow"> Experience</div>
+<h2 class="section-h">Things I've done professionally.</h2>
+<p class="section-sub">Occasionally, people have trusted me to build things that weren't just my own side projects.</p>
+<div class="exp-timeline">
+<div class="exp-card live" data-index="01">
+<img alt="OpenPrem logo" class="exp-logo" height="48" loading="eager" src="assets/brands/openprem-current.svg" width="112"/>
+<div class="exp-employer">
+<div class="exp-company">OpenPrem</div>
+<div class="exp-org">Cincinnati, Ohio, USA</div>
+</div>
+<div class="exp-head">
+<span class="exp-period">Apr 2026 → Dec 2026</span>
+<span class="exp-org">Open Premise Labs</span>
+</div>
+<div class="exp-role">Founding Engineer</div>
+<ul class="exp-pts">
+<li>Built a visual programming environment for distributed systems, implementing a compiler in Rust and a WebAssembly bytecode VM with bidirectional conversion between visual workflows and source code; reduced sample workflow development from 45 to under 10 minutes, backed by approximately 500 automated tests.</li>
+<li>Developed a distributed AI agent runtime in Rust, comprising 14 crates and 90 API routes, with deterministic authorization, signed approvals and process isolation; reduced local deployment time from 30 to under 3 minutes through single-binary deployment and unsafe execution risk by 28% in internal policy tests.</li>
+<li>Designed the application architecture for a peer-to-peer distributed computing platform, establishing reusable interfaces and integration standards for network capabilities, application orchestration and developer services.</li>
+<li>Conducted adversarial security audits and remediated vulnerabilities across authorization, credential management, execution isolation and software supply chain integrity; implemented automated security validation and signed releases across 5 platform targets.</li>
+<li>Developed an enterprise management platform and 7 industrial applications supporting 15 deployments and 102 network capabilities, integrating OIDC/SAML SSO, RBAC, network topology visualization and real-time observability for demonstrations and integration with a Fortune 25 client.</li>
+</ul>
+<div class="exp-more-group">
+<div class="exp-more-title">The products behind that work</div>
+<details class="exp-more"><summary><b>SolFlow</b> <span>visual programming environment</span></summary><ul class="exp-pts">
+<li>Conceived and built the environment for connecting devices such as factory cameras and robotic arms.</li>
+<li>Wrote the SOL compiler in Rust and brought its bytecode VM into the browser through WebAssembly, so diagrams and code share one execution model.</li>
+<li>Engineered two-way conversion between written programs and visual workflows, with structured diagnostics that trace failures to exact source lines.</li>
+<li>Built a workflow execution service with scheduling, cancellation, saved state and device connectors, so workflows run on the real network instead of remaining diagrams.</li>
+</ul></details>
+<details class="exp-more"><summary><b>Relix</b> <span>distributed AI agent runtime</span></summary><ul class="exp-pts">
+<li>Deterministic authorization decides what an agent may do, with signed approvals for sensitive actions and an audit record of what happened.</li>
+<li>Agents run in isolated processes, with careful handling of credentials.</li>
+<li>Security audits were followed by remediation covering credentials, authorization and software supply chain integrity.</li>
+<li>Shipped as a single-binary Windows deployment, with signed releases for five operating system and processor targets.</li>
+</ul></details>
+<details class="exp-more"><summary><b>PanDOS</b> <span>peer-to-peer computing platform</span></summary><ul class="exp-pts">
+<li>PanDOS was a team product. My part was the application architecture and the standards that applications are built against.</li>
+<li>Designed a capability registry with discovery, publishing, installation and configuration workflows.</li>
+<li>Established reusable application modules and consistent integration standards for developers.</li>
+</ul></details>
+</div>
+</div>
+<div class="exp-card live" data-index="02">
+<img alt="RevolutionUC logo" class="exp-logo" height="48" loading="lazy" src="assets/revolutionuc-logo.jpg" width="48"/>
+<div class="exp-head">
+<span class="exp-period">Sep 2026 → Oct 2026</span>
+<span class="exp-org"><a href="https://www.linkedin.com/company/86806987/" rel="noopener" target="_blank">RevolutionUC</a> · Cincinnati, Ohio, USA · Hybrid</span>
+</div>
+<div class="exp-role">Web Team Organizer</div>
+<ul class="exp-pts">
+<li>Worked on the web platform behind the University of Cincinnati's student-run hackathon, supporting registration and event operations for attendees, organizers, judges and sponsors.</li>
+<li>Building software for people who also build software is a particularly effective way to discover bugs.</li>
+</ul>
+</div>
+</div>
 </section>
 <section class="building-section page-section" id="building">
 <div class="section-eyebrow">Currently Building</div>
@@ -151,64 +209,6 @@
 </button>
 </div><button aria-label="Open Flick case study" class="project-panel" data-id="flick" id="projectPanel" type="button"><div class="panel-top"><span id="panelCategory"></span><span aria-hidden="true" class="panel-arrow">↗︎</span></div><div class="panel-art" id="panelArt"></div><div class="panel-bottom"><span id="panelNumber"></span><span>Open full case study ↗︎</span></div></button></div>
 </section>
-<section class="exp-section page-section" id="experience">
-<div class="section-eyebrow"> Experience</div>
-<h2 class="section-h">Things I've done professionally.</h2>
-<p class="section-sub">Occasionally, people have trusted me to build things that weren't just my own side projects.</p>
-<div class="exp-timeline">
-<div class="exp-card live" data-index="01">
-<img alt="OpenPrem logo" class="exp-logo" height="48" loading="eager" src="assets/brands/openprem-current.svg" width="112"/>
-<div class="exp-employer">
-<div class="exp-company">OpenPrem</div>
-<div class="exp-org">Cincinnati, Ohio, USA</div>
-</div>
-<div class="exp-head">
-<span class="exp-period">Apr 2026 → Dec 2026</span>
-<span class="exp-org">Open Premise Labs</span>
-</div>
-<div class="exp-role">Founding Engineer</div>
-<ul class="exp-pts">
-<li>Built a visual programming environment for distributed systems, implementing a compiler in Rust and a WebAssembly bytecode VM with bidirectional conversion between visual workflows and source code; reduced sample workflow development from 45 to under 10 minutes, backed by approximately 500 automated tests.</li>
-<li>Developed a distributed AI agent runtime in Rust, comprising 14 crates and 90 API routes, with deterministic authorization, signed approvals and process isolation; reduced local deployment time from 30 to under 3 minutes through single-binary deployment and unsafe execution risk by 28% in internal policy tests.</li>
-<li>Designed the application architecture for a peer-to-peer distributed computing platform, establishing reusable interfaces and integration standards for network capabilities, application orchestration and developer services.</li>
-<li>Conducted adversarial security audits and remediated vulnerabilities across authorization, credential management, execution isolation and software supply chain integrity; implemented automated security validation and signed releases across 5 platform targets.</li>
-<li>Developed an enterprise management platform and 7 industrial applications supporting 15 deployments and 102 network capabilities, integrating OIDC/SAML SSO, RBAC, network topology visualization and real-time observability for demonstrations and integration with a Fortune 25 client.</li>
-</ul>
-<div class="exp-more-group">
-<div class="exp-more-title">The products behind that work</div>
-<details class="exp-more"><summary><b>SolFlow</b> <span>visual programming environment</span></summary><ul class="exp-pts">
-<li>Conceived and built the environment for connecting devices such as factory cameras and robotic arms.</li>
-<li>Wrote the SOL compiler in Rust and brought its bytecode VM into the browser through WebAssembly, so diagrams and code share one execution model.</li>
-<li>Engineered two-way conversion between written programs and visual workflows, with structured diagnostics that trace failures to exact source lines.</li>
-<li>Built a workflow execution service with scheduling, cancellation, saved state and device connectors, so workflows run on the real network instead of remaining diagrams.</li>
-</ul></details>
-<details class="exp-more"><summary><b>Relix</b> <span>distributed AI agent runtime</span></summary><ul class="exp-pts">
-<li>Deterministic authorization decides what an agent may do, with signed approvals for sensitive actions and an audit record of what happened.</li>
-<li>Agents run in isolated processes, with careful handling of credentials.</li>
-<li>Security audits were followed by remediation covering credentials, authorization and software supply chain integrity.</li>
-<li>Shipped as a single-binary Windows deployment, with signed releases for five operating system and processor targets.</li>
-</ul></details>
-<details class="exp-more"><summary><b>PanDOS</b> <span>peer-to-peer computing platform</span></summary><ul class="exp-pts">
-<li>PanDOS was a team product. My part was the application architecture and the standards that applications are built against.</li>
-<li>Designed a capability registry with discovery, publishing, installation and configuration workflows.</li>
-<li>Established reusable application modules and consistent integration standards for developers.</li>
-</ul></details>
-</div>
-</div>
-<div class="exp-card live" data-index="02">
-<img alt="RevolutionUC logo" class="exp-logo" height="48" loading="lazy" src="assets/revolutionuc-logo.jpg" width="48"/>
-<div class="exp-head">
-<span class="exp-period">Sep 2026 → Oct 2026</span>
-<span class="exp-org"><a href="https://www.linkedin.com/company/86806987/" rel="noopener" target="_blank">RevolutionUC</a> · Cincinnati, Ohio, USA · Hybrid</span>
-</div>
-<div class="exp-role">Web Team Organizer</div>
-<ul class="exp-pts">
-<li>Worked on the web platform behind the University of Cincinnati's student-run hackathon, supporting registration and event operations for attendees, organizers, judges and sponsors.</li>
-<li>Building software for people who also build software is a particularly effective way to discover bugs.</li>
-</ul>
-</div>
-</div>
-</section>
 <section class="section-pad page-section" id="about">
 <div class="section-eyebrow"> About</div>
 <h2 class="about-h">A little about the person behind the repositories.</h2>
@@ -270,9 +270,9 @@
 <section class="skills-section" id="skills">
   <div class="section-eyebrow"><span class="glyph">⌬</span> Skills</div>
   <h2 class="section-h">The stuff I <em>build with.</em></h2>
-  <p class="skills-intro"><strong>Not all at once. Usually.</strong> Tiles marked with a dot open the projects where I used them.</p>
+  <p class="skills-intro">The tools behind the work above, <strong>from languages and frameworks to the infrastructure I run myself.</strong> <kbd>Hover</kbd> any tile.</p>
 
-  <div id="stackGrid"></div>
+  <div class="stack-grid" id="stackGrid"></div>
 </section>
 <section class="edu-section page-section" id="education">
 <div class="section-eyebrow"> Education &amp; Awards</div>
@@ -281,7 +281,7 @@
 <div class="edu-card">
 <div class="edu-school">University of Cincinnati</div>
 <div class="edu-deg">College of Engineering and Applied Science<br>B.S. Computer Science · Expected May 2030</div>
-<div class="edu-honors"><strong>University Honors Program</strong><span>Admitted December 2026</span></div>
+<div class="edu-honors"><strong>University Honors Program</strong></div>
 <ul class="edu-pts">
 <li>Cumulative GPA: 3.48/4.00</li>
 <li>Dean's List, Fall 2025</li>
@@ -291,8 +291,7 @@
 </ul>
 </div>
 <div class="honors-card">
-<h3 class="honors-heading">Proof that some of my experiments actually worked.</h3>
-<div class="honors-title">Awards &amp; Honors</div>
+<h3 class="honors-title">Proof that some of my experiments actually worked.</h3>
 <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">HackNite 2026</div><div class="honor-desc">Best Use of the Google Gemini API, Chalk.</div></div></div>
 <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">MakeUC 2026</div><div class="honor-desc">MLH Best Use of Vultr, Gaslight Maps.</div></div></div>
 <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">RevolutionUC 2026</div><div class="honor-desc">3rd Place, Medpace Clinical Trial Challenge; MLH Best Use of Presage API, VoxVitals.</div></div></div>

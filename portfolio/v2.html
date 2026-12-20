@@ -537,7 +537,7 @@ body.menu-open { overflow:hidden; }
 
 .stack-grid {
   display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(96px, 1fr));
+  grid-template-columns:repeat(auto-fill, minmax(82px, 1fr));
   gap:10px;
   perspective:900px;
   perspective-origin:50% 50%;
@@ -553,16 +553,18 @@ body.menu-open { overflow:hidden; }
   border-radius:14px;
   aspect-ratio:1 / 1;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:8px; padding:10px 3px;
+  gap:8px; padding:10px 6px;
   cursor:default;
   transform-style:preserve-3d;
   transform:rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
   transition:transform .12s linear, border-color .35s, box-shadow .35s, background .35s;
   overflow:hidden;
   isolation:isolate;
-  animation:tileIn .6s cubic-bezier(.2,.8,.2,1);
+  opacity:0;
+  animation:tileIn .6s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay:var(--d, 0ms);
 }
-@keyframes tileIn { from { opacity:0; } }
+@keyframes tileIn { to { opacity:1; } }
 
 .ic-tile::before {
   content:''; position:absolute; inset:-1px;
@@ -591,7 +593,7 @@ body.menu-open { overflow:hidden; }
 .ic-tile .icon {
   width:30px; height:30px;
   position:relative; z-index:1;
-  background:var(--c, #fff);
+  background:var(--d, #fff);
   -webkit-mask-image:var(--icon-url);
   mask-image:var(--icon-url);
   -webkit-mask-size:contain;
@@ -607,15 +609,15 @@ body.menu-open { overflow:hidden; }
   filter:drop-shadow(0 0 12px var(--c)) drop-shadow(0 0 4px var(--c));
   transform:scale(1.2) rotate(-4deg) translateZ(20px);
 }
-.ic-tile>span {
-  font-family:var(--mono); font-size:10.5px; letter-spacing:-.02em;
+.ic-tile span {
+  font-family:var(--mono); font-size:9.5px; letter-spacing:.04em;
   color:rgba(255,255,255,.78);
   text-align:center; line-height:1.1;
   position:relative; z-index:1;
   transition:color .3s, transform .3s;
   overflow-wrap:anywhere; text-wrap:balance; max-width:100%;
 }
-.ic-tile:hover>span { color:#fff; transform:translateZ(15px); }
+.ic-tile:hover span { color:#fff; transform:translateZ(15px); }
 
 /* ───────── EDUCATION ───────── */
 .edu-section { padding:120px 6vw 80px; }
@@ -767,7 +769,7 @@ footer {
 
 /* ───────── RESPONSIVE ───────── */
 @media (max-width:1024px) {
-  .stack-grid { grid-template-columns:repeat(auto-fill, minmax(90px, 1fr)); gap:8px; }
+  .stack-grid { grid-template-columns:repeat(auto-fill, minmax(76px, 1fr)); gap:8px; }
   .edu-grid { grid-template-columns:1fr; }
   .tracks { grid-template-columns:repeat(2, 1fr); }
   .track.featured { grid-column:1 / -1; }
@@ -856,10 +858,10 @@ footer {
 
   /* skills stack — denser on phones */
   .skills-intro { font-size:14.5px; margin-bottom:22px; line-height:1.55; }
-  .stack-grid { grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:6px; perspective:600px; }
+  .stack-grid { grid-template-columns:repeat(auto-fill, minmax(64px, 1fr)); gap:6px; perspective:600px; }
   .ic-tile { padding:7px 4px; gap:5px; border-radius:11px; }
   .ic-tile .icon { width:22px; height:22px; }
-  .ic-tile>span { font-size:10px; }
+  .ic-tile span { font-size:8px; letter-spacing:0; }
   .ic-tile:hover { transform:translateY(-2px) scale(1.05); }
   .ic-tile:hover .icon { transform:scale(1.1); }
   .ic-tile::after { display:none; } /* skip the shine sweep — feels jittery on mobile */
@@ -975,11 +977,10 @@ footer {
 .exp-more>summary::after { content:'+'; position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:22px; color:var(--orange); }
 .exp-more[open]>summary::after { content:'\2212'; }
 .exp-more>.exp-pts { padding:6px 0 22px; }
-.edu-honors { display:flex; flex-direction:column; gap:4px; margin:0 0 20px; padding:16px 18px; border-left:3px solid var(--orange); background:var(--orange-soft); }
-.edu-honors strong { font-size:22px; line-height:1.2; letter-spacing:-.02em; color:#b8410a; }
-.edu-honors span { font-size:13px; color:var(--ink-2); }
+.edu-honors { display:flex; flex-direction:column; gap:2px; margin:0 0 16px; }
+.edu-honors strong { font-weight:600; font-size:18px; line-height:1.3; }
 .edu-deg { line-height:1.8; }
-.honors-heading { font-weight:600; font-size:24px; line-height:1.2; letter-spacing:-.02em; margin-bottom:14px; text-wrap:balance; }
+h3.honors-title { font-weight:inherit; }
 .notes-list { list-style:none; border-top:1px solid var(--line); }
 .notes-list li { display:grid; grid-template-columns:190px minmax(0, 1.2fr) minmax(0, 1fr); gap:6px 32px; align-items:baseline; padding:20px 0; border-bottom:1px solid var(--line); }
 .note-source { margin:0; }
@@ -991,17 +992,7 @@ footer {
 .case-jump { color:var(--orange); text-decoration:underline; text-underline-offset:4px; }
 .modal-oneliner b:first-child { display:block; margin-bottom:8px; }
 .modal-body p { text-wrap:pretty; }
-.stack-group+.stack-group { margin-top:32px; }
-.stack-group-h { font-family:var(--mono); font-weight:400; font-size:13px; letter-spacing:.04em; color:rgba(255,255,255,.7); margin-bottom:14px; }
-button.ic-tile { cursor:pointer; width:100%; background-image:radial-gradient(circle at calc(100% - 10px) 10px, var(--orange) 2.5px, transparent 3px), linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); }
-button.ic-tile[aria-expanded=true] { border-color:var(--c); box-shadow:0 0 0 1px var(--c) inset; }
-.icon-mark { position:relative; z-index:1; display:grid; place-items:center; height:30px; font-family:var(--mono); font-style:normal; font-size:20px; letter-spacing:-.06em; line-height:1; color:var(--c); }
-.stack-used { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; }
-.stack-used[hidden] { display:none; }
-.stack-used-h { font-size:14px; color:rgba(255,255,255,.78); margin-right:6px; }
-.stack-used :is(button, a) { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:1px solid rgba(255,255,255,.28); border-radius:99px; font-size:14px; color:#fff; }
-.stack-used :is(button, a):hover { border-color:var(--orange); background:rgba(255,97,26,.14); }
-:is(.track, .ic-tile, .stack-used button, .stack-used a, .exp-more>summary, .case-jump, .building-links a, .note-links a):focus-visible { outline:3px solid var(--orange); outline-offset:3px; }
+:is(.track, .exp-more>summary, .case-jump, .building-links a, .note-links a):focus-visible { outline:3px solid var(--orange); outline-offset:3px; }
 @media (max-width:900px) {
   .building-grid { grid-template-columns:1fr; }
   .notes-list li { grid-template-columns:1fr; }
@@ -1011,7 +1002,6 @@ button.ic-tile[aria-expanded=true] { border-color:var(--c); box-shadow:0 0 0 1px
   .archive-section { padding-top:64px; }
   .exp-more>summary b { flex-basis:100%; }
 }
-@media (prefers-reduced-motion:reduce) { .ic-tile { animation:none; } }
 </style>
 <link rel="stylesheet" href="portfolio-switch.css?v=phone-audit">
 <script src="portfolio-switch.js"></script>
@@ -1028,8 +1018,8 @@ button.ic-tile[aria-expanded=true] { border-color:var(--c); box-shadow:0 0 0 1px
       <span>Anshul Raman</span>
     </a>
     <div class="tab-links">
-      <a href="/portfolio/v2.html#work">Projects</a>
       <a href="/portfolio/v2.html#experience">Experience</a>
+      <a href="/portfolio/v2.html#work">Projects</a>
       <a href="/portfolio/v2.html#about">About</a>
       <a href="/portfolio/v2.html#archive">Archive</a>
       <a href="/portfolio/v2.html#skills">Skills</a>
@@ -1047,8 +1037,8 @@ button.ic-tile[aria-expanded=true] { border-color:var(--c); box-shadow:0 0 0 1px
 <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
   <ul>
     <li><a href="/portfolio/v2.html#hero" data-nav="hero">Home</a></li>
-    <li><a href="/portfolio/v2.html#work" data-nav="work">Projects</a></li>
     <li><a href="/portfolio/v2.html#experience" data-nav="experience">Experience</a></li>
+    <li><a href="/portfolio/v2.html#work" data-nav="work">Projects</a></li>
     <li><a href="/portfolio/v2.html#about" data-nav="about">About</a></li>
     <li><a href="/portfolio/v2.html#archive" data-nav="archive">Archive</a></li>
     <li><a href="/portfolio/v2.html#skills" data-nav="skills">Skills</a></li>
@@ -1083,6 +1073,68 @@ button.ic-tile[aria-expanded=true] { border-color:var(--c); box-shadow:0 0 0 1px
     <div class="hp-layer"></div>
     <canvas class="hp-canvas" id="heroPhotoCanvas"></canvas>
     <div class="hp-ring"></div>
+  </div>
+</section>
+
+<!-- ════════ EXPERIENCE ════════ -->
+<section class="exp-section" id="experience">
+  <div class="section-eyebrow"><span class="glyph">⌬</span> Experience</div>
+  <h2 class="section-h">Things I've done <em>professionally.</em></h2>
+  <p class="section-sub">Occasionally, people have trusted me to build things that weren't just my own side projects.</p>
+
+  <div class="exp-timeline">
+    <div class="exp-card live">
+    <img class="exp-logo" src="assets/openprem-logo.png" alt="OpenPrem logo" width="48" height="48" loading="lazy" />
+    <div class="exp-employer">
+    <div class="exp-company">OpenPrem</div>
+    <div class="exp-org">Cincinnati, Ohio, USA</div>
+    </div>
+    <div class="exp-head">
+    <span class="exp-period">Apr 2026 → Dec 2026</span>
+    <span class="exp-org">Open Premise Labs</span>
+    </div>
+    <div class="exp-role">Founding Engineer</div>
+    <ul class="exp-pts">
+    <li>Built a visual programming environment for distributed systems, implementing a compiler in Rust and a WebAssembly bytecode VM with bidirectional conversion between visual workflows and source code; reduced sample workflow development from 45 to under 10 minutes, backed by approximately 500 automated tests.</li>
+    <li>Developed a distributed AI agent runtime in Rust, comprising 14 crates and 90 API routes, with deterministic authorization, signed approvals and process isolation; reduced local deployment time from 30 to under 3 minutes through single-binary deployment and unsafe execution risk by 28% in internal policy tests.</li>
+    <li>Designed the application architecture for a peer-to-peer distributed computing platform, establishing reusable interfaces and integration standards for network capabilities, application orchestration and developer services.</li>
+    <li>Conducted adversarial security audits and remediated vulnerabilities across authorization, credential management, execution isolation and software supply chain integrity; implemented automated security validation and signed releases across 5 platform targets.</li>
+    <li>Developed an enterprise management platform and 7 industrial applications supporting 15 deployments and 102 network capabilities, integrating OIDC/SAML SSO, RBAC, network topology visualization and real-time observability for demonstrations and integration with a Fortune 25 client.</li>
+    </ul>
+    <div class="exp-more-group">
+    <div class="exp-more-title">The products behind that work</div>
+    <details class="exp-more"><summary><b>SolFlow</b> <span>visual programming environment</span></summary><ul class="exp-pts">
+    <li>Conceived and built the environment for connecting devices such as factory cameras and robotic arms.</li>
+    <li>Wrote the SOL compiler in Rust and brought its bytecode VM into the browser through WebAssembly, so diagrams and code share one execution model.</li>
+    <li>Engineered two-way conversion between written programs and visual workflows, with structured diagnostics that trace failures to exact source lines.</li>
+    <li>Built a workflow execution service with scheduling, cancellation, saved state and device connectors, so workflows run on the real network instead of remaining diagrams.</li>
+    </ul></details>
+    <details class="exp-more"><summary><b>Relix</b> <span>distributed AI agent runtime</span></summary><ul class="exp-pts">
+    <li>Deterministic authorization decides what an agent may do, with signed approvals for sensitive actions and an audit record of what happened.</li>
+    <li>Agents run in isolated processes, with careful handling of credentials.</li>
+    <li>Security audits were followed by remediation covering credentials, authorization and software supply chain integrity.</li>
+    <li>Shipped as a single-binary Windows deployment, with signed releases for five operating system and processor targets.</li>
+    </ul></details>
+    <details class="exp-more"><summary><b>PanDOS</b> <span>peer-to-peer computing platform</span></summary><ul class="exp-pts">
+    <li>PanDOS was a team product. My part was the application architecture and the standards that applications are built against.</li>
+    <li>Designed a capability registry with discovery, publishing, installation and configuration workflows.</li>
+    <li>Established reusable application modules and consistent integration standards for developers.</li>
+    </ul></details>
+    </div>
+    </div>
+
+    <div class="exp-card live">
+    <img class="exp-logo" src="assets/revolutionuc-logo.jpg" alt="RevolutionUC logo" width="48" height="48" loading="lazy" />
+    <div class="exp-head">
+    <span class="exp-period">Sep 2026 → Oct 2026</span>
+    <span class="exp-org"><a href="https://www.linkedin.com/company/86806987/" rel="noopener" target="_blank">RevolutionUC</a> · Cincinnati, Ohio, USA · Hybrid</span>
+    </div>
+    <div class="exp-role">Web Team Organizer</div>
+    <ul class="exp-pts">
+    <li>Worked on the web platform behind the University of Cincinnati's student-run hackathon, supporting registration and event operations for attendees, organizers, judges and sponsors.</li>
+    <li>Building software for people who also build software is a particularly effective way to discover bugs.</li>
+    </ul>
+    </div>
   </div>
 </section>
 
@@ -1162,68 +1214,6 @@ button.ic-tile[aria-expanded=true] { border-color:var(--c); box-shadow:0 0 0 1px
   </div>
 </section>
 
-<!-- ════════ EXPERIENCE ════════ -->
-<section class="exp-section" id="experience">
-  <div class="section-eyebrow"><span class="glyph">⌬</span> Experience</div>
-  <h2 class="section-h">Things I've done <em>professionally.</em></h2>
-  <p class="section-sub">Occasionally, people have trusted me to build things that weren't just my own side projects.</p>
-
-  <div class="exp-timeline">
-    <div class="exp-card live">
-    <img class="exp-logo" src="assets/openprem-logo.png" alt="OpenPrem logo" width="48" height="48" loading="lazy" />
-    <div class="exp-employer">
-    <div class="exp-company">OpenPrem</div>
-    <div class="exp-org">Cincinnati, Ohio, USA</div>
-    </div>
-    <div class="exp-head">
-    <span class="exp-period">Apr 2026 → Dec 2026</span>
-    <span class="exp-org">Open Premise Labs</span>
-    </div>
-    <div class="exp-role">Founding Engineer</div>
-    <ul class="exp-pts">
-    <li>Built a visual programming environment for distributed systems, implementing a compiler in Rust and a WebAssembly bytecode VM with bidirectional conversion between visual workflows and source code; reduced sample workflow development from 45 to under 10 minutes, backed by approximately 500 automated tests.</li>
-    <li>Developed a distributed AI agent runtime in Rust, comprising 14 crates and 90 API routes, with deterministic authorization, signed approvals and process isolation; reduced local deployment time from 30 to under 3 minutes through single-binary deployment and unsafe execution risk by 28% in internal policy tests.</li>
-    <li>Designed the application architecture for a peer-to-peer distributed computing platform, establishing reusable interfaces and integration standards for network capabilities, application orchestration and developer services.</li>
-    <li>Conducted adversarial security audits and remediated vulnerabilities across authorization, credential management, execution isolation and software supply chain integrity; implemented automated security validation and signed releases across 5 platform targets.</li>
-    <li>Developed an enterprise management platform and 7 industrial applications supporting 15 deployments and 102 network capabilities, integrating OIDC/SAML SSO, RBAC, network topology visualization and real-time observability for demonstrations and integration with a Fortune 25 client.</li>
-    </ul>
-    <div class="exp-more-group">
-    <div class="exp-more-title">The products behind that work</div>
-    <details class="exp-more"><summary><b>SolFlow</b> <span>visual programming environment</span></summary><ul class="exp-pts">
-    <li>Conceived and built the environment for connecting devices such as factory cameras and robotic arms.</li>
-    <li>Wrote the SOL compiler in Rust and brought its bytecode VM into the browser through WebAssembly, so diagrams and code share one execution model.</li>
-    <li>Engineered two-way conversion between written programs and visual workflows, with structured diagnostics that trace failures to exact source lines.</li>
-    <li>Built a workflow execution service with scheduling, cancellation, saved state and device connectors, so workflows run on the real network instead of remaining diagrams.</li>
-    </ul></details>
-    <details class="exp-more"><summary><b>Relix</b> <span>distributed AI agent runtime</span></summary><ul class="exp-pts">
-    <li>Deterministic authorization decides what an agent may do, with signed approvals for sensitive actions and an audit record of what happened.</li>
-    <li>Agents run in isolated processes, with careful handling of credentials.</li>
-    <li>Security audits were followed by remediation covering credentials, authorization and software supply chain integrity.</li>
-    <li>Shipped as a single-binary Windows deployment, with signed releases for five operating system and processor targets.</li>
-    </ul></details>
-    <details class="exp-more"><summary><b>PanDOS</b> <span>peer-to-peer computing platform</span></summary><ul class="exp-pts">
-    <li>PanDOS was a team product. My part was the application architecture and the standards that applications are built against.</li>
-    <li>Designed a capability registry with discovery, publishing, installation and configuration workflows.</li>
-    <li>Established reusable application modules and consistent integration standards for developers.</li>
-    </ul></details>
-    </div>
-    </div>
-
-    <div class="exp-card live">
-    <img class="exp-logo" src="assets/revolutionuc-logo.jpg" alt="RevolutionUC logo" width="48" height="48" loading="lazy" />
-    <div class="exp-head">
-    <span class="exp-period">Sep 2026 → Oct 2026</span>
-    <span class="exp-org"><a href="https://www.linkedin.com/company/86806987/" rel="noopener" target="_blank">RevolutionUC</a> · Cincinnati, Ohio, USA · Hybrid</span>
-    </div>
-    <div class="exp-role">Web Team Organizer</div>
-    <ul class="exp-pts">
-    <li>Worked on the web platform behind the University of Cincinnati's student-run hackathon, supporting registration and event operations for attendees, organizers, judges and sponsors.</li>
-    <li>Building software for people who also build software is a particularly effective way to discover bugs.</li>
-    </ul>
-    </div>
-  </div>
-</section>
-
 <!-- ════════ ABOUT ════════ -->
 <section class="section-pad" id="about">
   <div class="section-eyebrow"><span class="glyph">⌬</span> About</div>
@@ -1293,9 +1283,9 @@ button.ic-tile[aria-expanded=true] { border-color:var(--c); box-shadow:0 0 0 1px
 <section class="skills-section" id="skills">
   <div class="section-eyebrow"><span class="glyph">⌬</span> Skills</div>
   <h2 class="section-h">The stuff I <em>build with.</em></h2>
-  <p class="skills-intro"><strong>Not all at once. Usually.</strong> Tiles marked with a dot open the projects where I used them.</p>
+  <p class="skills-intro">The tools behind the work above, <strong>from languages and frameworks to the infrastructure I run myself.</strong> <kbd>Hover</kbd> any tile.</p>
 
-  <div id="stackGrid"></div>
+  <div class="stack-grid" id="stackGrid"></div>
 </section>
 
 <!-- ════════ EDUCATION ════════ -->
@@ -1307,7 +1297,7 @@ button.ic-tile[aria-expanded=true] { border-color:var(--c); box-shadow:0 0 0 1px
   <div class="edu-card">
   <div class="edu-school">University of Cincinnati</div>
   <div class="edu-deg">College of Engineering and Applied Science<br>B.S. Computer Science · Expected May 2030</div>
-  <div class="edu-honors"><strong>University Honors Program</strong><span>Admitted December 2026</span></div>
+  <div class="edu-honors"><strong>University Honors Program</strong></div>
   <ul class="edu-pts">
   <li>Cumulative GPA: 3.48/4.00</li>
   <li>Dean's List, Fall 2025</li>
@@ -1317,8 +1307,7 @@ button.ic-tile[aria-expanded=true] { border-color:var(--c); box-shadow:0 0 0 1px
   </ul>
   </div>
   <div class="honors-card">
-  <h3 class="honors-heading">Proof that some of my experiments actually worked.</h3>
-  <div class="honors-title">Awards &amp; Honors</div>
+  <h3 class="honors-title">Proof that some of my experiments actually worked.</h3>
   <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">HackNite 2026</div><div class="honor-desc">Best Use of the Google Gemini API, Chalk.</div></div></div>
   <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">MakeUC 2026</div><div class="honor-desc">MLH Best Use of Vultr, Gaslight Maps.</div></div></div>
   <div class="honor-item"><div class="honor-mark">✦</div><div><div class="honor-name">RevolutionUC 2026</div><div class="honor-desc">3rd Place, Medpace Clinical Trial Challenge; MLH Best Use of Presage API, VoxVitals.</div></div></div>
@@ -2092,143 +2081,117 @@ document.querySelectorAll('.compact-row').forEach(row => {
   row.addEventListener('mouseleave', () => hp.classList.remove('show'));
 });
 
-// Six groups. `in` lists the projects that actually use a skill; ids open the case study.
-const ELSEWHERE = { SolFlow:'#experience', Relix:'#experience' };
+// Skills — 3D icon stack (every brand-tool I actually use)
+// `c` = glow color on hover. `d` = display color at rest (brightened for dark brands).
 const STACK = [
-  { group:'Programming languages', items:[
-    { name:'Python', slug:'python', c:'#3776AB', in:['flick','aria','speechlens'] },
-    { name:'Rust', slug:'rust', c:'#FFFFFF', in:['flick','SolFlow','Relix','unispec'] },
-    { name:'C', slug:'c', c:'#A8B9CC' },
-    { name:'C++', slug:'cplusplus', c:'#4F8DD4', in:['esprouter','tutor'] },
-    { name:'Java', slug:'openjdk', c:'#F89820' },
-    { name:'TypeScript', slug:'typescript', c:'#3178C6', in:['roo','aria','chalk','batch'] },
-    { name:'JavaScript', slug:'javascript', c:'#F7DF1E', in:['gradintel','auriva','reachout'] },
-    { name:'Swift', slug:'swift', c:'#F05138', in:['flick','batch','gaslight'] },
-    { name:'Kotlin', slug:'kotlin', c:'#A88BFF', in:['flick','batch'] },
-    { name:'SQL', mark:'SQL', c:'#4FA8D4', in:['credix'] },
-    { name:'Bash', slug:'gnubash', c:'#4EAA25' }
-  ]},
-  { group:'Product development', items:[
-    { name:'React', slug:'react', c:'#61DAFB', in:['roo','chalk','voxvitals','credix'] },
-    { name:'Next.js', slug:'nextdotjs', c:'#FFFFFF', in:['chalk','gaslight','voxvitals','credix'] },
-    { name:'Vue.js', slug:'vuedotjs', c:'#4FC08D' },
-    { name:'Node.js', slug:'nodedotjs', c:'#5FA04E', in:['aria','allcode','phone'] },
-    { name:'FastAPI', slug:'fastapi', c:'#05C3A8', in:['emo'] },
-    { name:'Axum', mark:'Ax', c:'#E8A87C' },
-    { name:'Electron', slug:'electron', c:'#9FEAF9', in:['ariaos'] },
-    { name:'SwiftUI', slug:'swift', c:'#2EA7E0', in:['gaslight'] },
-    { name:'Jetpack Compose', slug:'jetpackcompose', c:'#4285F4' },
-    { name:'Bun', slug:'bun', c:'#FBF0DF', in:['roo'] }
-  ]},
-  { group:'AI engineering', items:[
-    { name:'AI Agents', mark:'Ag', c:'#FF9152', in:['flick','roo','aria','Relix'] },
-    { name:'LLM Orchestration', mark:'Lo', c:'#FF9152', in:['aria'] },
-    { name:'RAG', mark:'RAG', c:'#FF9152', in:['aria'] },
-    { name:'MCP', slug:'modelcontextprotocol', c:'#FFFFFF', in:['aria','roo','flick','allcode'] },
-    { name:'PyTorch', slug:'pytorch', c:'#EE4C2C', in:['speechlens'] },
-    { name:'Qdrant', slug:'qdrant', c:'#DC244C', in:['aria'] },
-    { name:'Local Inference', slug:'ollama', c:'#FFFFFF', in:['roo','speechlens','phone'] },
-    { name:'Context Management', mark:'Cx', c:'#FF9152', in:['roo','allcode'] },
-    { name:'Semantic Retrieval', mark:'Sr', c:'#FF9152', in:['aria'] },
-    { name:'Multimodal AI', mark:'Mm', c:'#FF9152', in:['flick','roo'] }
-  ]},
-  { group:'Systems and infrastructure', items:[
-    { name:'Linux', slug:'linux', c:'#FCC624', in:['cloud'] },
-    { name:'Docker', slug:'docker', c:'#2496ED', in:['aria','cloud','keyhole'] },
-    { name:'Git', slug:'git', c:'#F05032' },
-    { name:'CI/CD', slug:'githubactions', c:'#2088FF', in:['ariaos','credix'] },
-    { name:'PostgreSQL', slug:'postgresql', c:'#6E8BF0', in:['aria','batch','cloud'] },
-    { name:'MySQL', slug:'mysql', c:'#4FA8D4' },
-    { name:'Firebase', slug:'firebase', c:'#FFCA28' },
-    { name:'Supabase', slug:'supabase', c:'#3ECF8E', in:['chalk','voxvitals','gradintel'] },
-    { name:'WebAssembly', slug:'webassembly', c:'#8F7DFF', in:['SolFlow'] },
-    { name:'WebSockets', mark:'Ws', c:'#05C3A8', in:['flick'] },
-    { name:'libp2p', mark:'p2p', c:'#05C3A8' },
-    { name:'Coolify', slug:'coolify', c:'#9A6BFF', in:['cloud'] }
-  ]},
-  { group:'Security and identity', items:[
-    { name:'OAuth 2.0', mark:'2.0', c:'#F78C40', in:['atlas','reachout'] },
-    { name:'OIDC', slug:'openid', c:'#F78C40', in:['atlas'] },
-    { name:'SAML', mark:'SA', c:'#F78C40', in:['atlas'] },
-    { name:'RBAC', mark:'Rb', c:'#F78C40', in:['atlas'] },
-    { name:'TLS', slug:'letsencrypt', c:'#6E9BE0', in:['flick'] },
-    { name:'Authentication', mark:'Au', c:'#F78C40', in:['atlas','batch'] },
-    { name:'Execution Isolation', mark:'Ei', c:'#F78C40', in:['Relix','aria'] }
-  ]},
-  { group:'Embedded systems', items:[
-    { name:'ESP32', slug:'espressif', c:'#E7352C', in:['aria'] },
-    { name:'ESP8266', slug:'espressif', c:'#E7352C', in:['esprouter','wifi'] },
-    { name:'ESP-IDF', slug:'espressif', c:'#E7352C', in:['aria'] },
-    { name:'Bluetooth LE', slug:'bluetooth', c:'#4F8DFF', in:['emo'] },
-    { name:'Hardware Integration', mark:'Hw', c:'#9DB7C9', in:['emo','ev3','aria','med'] }
-  ]}
+  // Languages & runtimes
+  { name:'Python',       slug:'python',          c:'#3776AB', d:'3776AB' },
+  { name:'TypeScript',   slug:'typescript',      c:'#3178C6', d:'3178C6' },
+  { name:'JavaScript',   slug:'javascript',      c:'#F7DF1E', d:'F7DF1E' },
+  { name:'C',            slug:'c',               c:'#A8B9CC', d:'A8B9CC' },
+  { name:'C++',          slug:'cplusplus',       c:'#00599C', d:'4F8DD4' },
+  { name:'Go',           slug:'go',              c:'#00ADD8', d:'00ADD8' },
+  { name:'Rust',         slug:'rust',            c:'#FFFFFF', d:'FFFFFF' },
+  { name:'Kotlin',       slug:'kotlin',          c:'#7F52FF', d:'A88BFF' },
+  { name:'Swift',        slug:'swift',           c:'#F05138', d:'F05138' },
+  { name:'WebAssembly',  slug:'webassembly',     c:'#654FF0', d:'8F7DFF' },
+  { name:'Bash',         slug:'gnubash',         c:'#4EAA25', d:'4EAA25' },
+  { name:'PowerShell',   slug:'powershell',      c:'#5391FE', d:'5391FE' },
+  { name:'Node.js',      slug:'nodedotjs',       c:'#5FA04E', d:'5FA04E' },
+  { name:'Deno',         slug:'deno',            c:'#70FFAF', d:'70FFAF' },
+  // Frontend / frameworks
+  { name:'React',        slug:'react',           c:'#61DAFB', d:'61DAFB' },
+  { name:'Next.js',      slug:'nextdotjs',       c:'#FFFFFF', d:'FFFFFF' },
+  { name:'Vue',          slug:'vuedotjs',        c:'#4FC08D', d:'4FC08D' },
+  { name:'Jetpack Compose', slug:'jetpackcompose', c:'#4285F4', d:'4285F4' },
+  { name:'Electron',     slug:'electron',        c:'#47848F', d:'9FEAF9' },
+  { name:'Express',      slug:'express',         c:'#FFFFFF', d:'FFFFFF' },
+  { name:'FastAPI',      slug:'fastapi',         c:'#009688', d:'05C3A8' },
+  { name:'MapLibre',     slug:'maplibre',        c:'#396CB2', d:'6E9BE0' },
+  { name:'Tailwind',     slug:'tailwindcss',     c:'#06B6D4', d:'06B6D4' },
+  { name:'Three.js',     slug:'threedotjs',      c:'#FFFFFF', d:'FFFFFF' },
+  { name:'Flask',        slug:'flask',           c:'#FFFFFF', d:'FFFFFF' },
+  { name:'SWR',          slug:'swr',             c:'#FFFFFF', d:'FFFFFF' },
+  { name:'HTML5',        slug:'html5',           c:'#E34F26', d:'E34F26' },
+  { name:'CSS3',         slug:'css3',            c:'#1572B6', d:'1572B6' },
+  { name:'PWA',          slug:'pwa',             c:'#5A0FC8', d:'A077F5' },
+  // Data / cloud / deploy
+  { name:'PostgreSQL',   slug:'postgresql',      c:'#4169E1', d:'4169E1' },
+  { name:'Supabase',     slug:'supabase',        c:'#3ECF8E', d:'3ECF8E' },
+  { name:'SQLite',       slug:'sqlite',          c:'#003B57', d:'4FA8D4' },
+  { name:'Qdrant',       slug:'qdrant',          c:'#DC244C', d:'DC244C' },
+  { name:'Docker',       slug:'docker',          c:'#2496ED', d:'2496ED' },
+  { name:'Coolify',      slug:'coolify',         c:'#6B16ED', d:'9A6BFF' },
+  { name:'Cloudflare',   slug:'cloudflare',      c:'#F38020', d:'F38020' },
+  { name:'Gitea',        slug:'gitea',           c:'#609926', d:'7CC233' },
+  { name:'authentik',    slug:'authentik',       c:'#FD4B2D', d:'FD4B2D' },
+  { name:'n8n',          slug:'n8n',             c:'#EA4B71', d:'EA4B71' },
+  { name:'Vercel',       slug:'vercel',          c:'#FFFFFF', d:'FFFFFF' },
+  { name:'Google Cloud', slug:'googlecloud',     c:'#4285F4', d:'4285F4' },
+  { name:'GH Actions',   slug:'githubactions',   c:'#2088FF', d:'2088FF' },
+  // AI / LLMs / Voice
+  { name:'OpenAI',       slug:'openai',          c:'#74AA9C', d:'EFEFEF' },
+  { name:'Claude',       slug:'anthropic',       c:'#D97757', d:'D97757' },
+  { name:'Gemini',       slug:'googlegemini',    c:'#8E75B2', d:'8E75B2' },
+  { name:'Meta · LLaMA', slug:'meta',            c:'#0866FF', d:'4F8DFF' },
+  { name:'DeepSeek',     slug:'deepseek',        c:'#4D6BFE', d:'4D6BFE' },
+  { name:'Ollama',       slug:'ollama',          c:'#FFFFFF', d:'FFFFFF' },
+  { name:'HuggingFace',  slug:'huggingface',     c:'#FFD21E', d:'FFD21E' },
+  { name:'ElevenLabs',   slug:'elevenlabs',      c:'#FFFFFF', d:'FFFFFF' },
+  // APIs / integrations
+  { name:'Google',       slug:'google',          c:'#4285F4', d:'4285F4' },
+  { name:'Gmail',        slug:'gmail',           c:'#EA4335', d:'EA4335' },
+  { name:'Calendar',     slug:'googlecalendar',  c:'#4285F4', d:'4285F4' },
+  { name:'Microsoft',    slug:'microsoft',       c:'#5E5E5E', d:'B7B7B7' },
+  { name:'Outlook',      slug:'microsoftoutlook',c:'#0078D4', d:'2EA7E0' },
+  { name:'Telegram',     slug:'telegram',        c:'#26A5E4', d:'26A5E4' },
+  { name:'GitHub',       slug:'github',          c:'#9CA3AF', d:'FFFFFF' },
+  { name:'Twilio',       slug:'twilio',          c:'#F22F46', d:'F22F46' },
+  { name:'Canvas',       slug:'instructure',     c:'#E72429', d:'E72429' },
+  // Security
+  { name:'Kali',         slug:'kalilinux',       c:'#557C94', d:'9DB7C9' },
+  { name:'Parrot',       slug:'parrotsecurity',  c:'#15D3F6', d:'15D3F6' },
+  { name:'Wireshark',    slug:'wireshark',       c:'#1679A7', d:'4FA8D4' },
+  { name:'Metasploit',   slug:'metasploit',      c:'#2596CD', d:'2596CD' },
+  { name:'Hashcat',      slug:'hashcat',         c:'#FFFFFF', d:'FFFFFF' },
+  // Systems / tools / hardware
+  { name:'Linux',        slug:'linux',           c:'#FCC624', d:'FCC624' },
+  { name:'Ubuntu',       slug:'ubuntu',          c:'#E95420', d:'E95420' },
+  { name:'Arch Linux',   slug:'archlinux',       c:'#1793D1', d:'2EB8F0' },
+  { name:'macOS',        slug:'apple',           c:'#FFFFFF', d:'FFFFFF' },
+  { name:'Windows',      slug:'windows11',       c:'#0078D4', d:'2EA7E0' },
+  { name:'Git',          slug:'git',             c:'#F05032', d:'F05032' },
+  { name:'VS Code',      slug:'visualstudiocode',c:'#007ACC', d:'2EA7E0' },
+  { name:'Raspberry Pi', slug:'raspberrypi',     c:'#A22846', d:'CC4477' },
+  { name:'Arduino',      slug:'arduino',         c:'#00979D', d:'00979D' },
+  { name:'Espressif',    slug:'espressif',       c:'#E7352C', d:'E7352C' }
 ];
 
 (function renderStack() {
-  const root = document.getElementById('stackGrid');
-  if (!root) return;
-  const make = (tag, cls, text) => {
-    const el = document.createElement(tag);
-    if (cls) el.className = cls;
-    if (text) el.textContent = text;
-    return el;
-  };
-  let open = null;
-  const close = () => {
-    if (!open) return;
-    open.tile.setAttribute('aria-expanded', 'false');
-    open.panel.hidden = true;
-    open = null;
-  };
-  STACK.forEach((set, g) => {
-    const group = make('div', 'stack-group');
-    const grid = make('div', 'stack-grid');
-    const panel = make('div', 'stack-used');
-    panel.id = `stackUsed${g}`;
-    panel.hidden = true;
-    group.append(make('h3', 'stack-group-h', set.group), grid, panel);
-    set.items.forEach(s => {
-      const tile = make(s.in ? 'button' : 'div', 'ic-tile');
-      tile.style.setProperty('--c', s.c);
-      const icon = make('i', s.slug ? 'icon' : 'icon-mark', s.slug ? '' : s.mark);
-      icon.setAttribute('aria-hidden', 'true');
-      if (s.slug) icon.style.setProperty('--icon-url', `url('https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${s.slug}.svg')`);
-      tile.append(icon, make('span', '', s.name));
-      if (s.in) {
-        tile.type = 'button';
-        tile.setAttribute('aria-expanded', 'false');
-        tile.setAttribute('aria-controls', panel.id);
-        tile.addEventListener('click', () => {
-          const same = open && open.tile === tile;
-          close();
-          if (same) return;
-          panel.replaceChildren(make('span', 'stack-used-h', `${s.name}, used in`), ...s.in.map(id => {
-            if (ELSEWHERE[id]) {
-              const a = make('a', '', `${id} (Experience)`);
-              a.href = location.pathname + location.search + ELSEWHERE[id];
-              return a;
-            }
-            const b = make('button', '', PROJECTS[id].title.split(':')[0]);
-            b.type = 'button';
-            b.dataset.id = id;
-            return b;
-          }));
-          panel.hidden = false;
-          tile.setAttribute('aria-expanded', 'true');
-          open = { tile, panel };
-        });
-      }
-      grid.append(tile);
-    });
-    root.append(group);
+  const grid = document.getElementById('stackGrid');
+  if (!grid) return;
+  STACK.forEach((s, i) => {
+    const tile = document.createElement('div');
+    tile.className = 'ic-tile';
+    tile.style.setProperty('--c', s.c);
+    tile.style.setProperty('--d', (i * 25) + 'ms');
+    const iconURL = `https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/${s.slug}.svg`;
+    tile.style.setProperty('--d', '#' + s.d);
+    tile.innerHTML = `
+      <div class="icon" style="--icon-url:url('${iconURL}')" role="img" aria-label="${s.name}"></div>
+      <span>${s.name}</span>`;
+    grid.appendChild(tile);
   });
   // 3D mouse-tilt only on devices with a fine pointer (skip touch)
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    root.querySelectorAll('.ic-tile').forEach(tile => {
+  const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (fine) {
+    grid.querySelectorAll('.ic-tile').forEach(tile => {
       tile.addEventListener('mousemove', e => {
         const r = tile.getBoundingClientRect();
-        tile.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - 0.5) * 22) + 'deg');
-        tile.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 22) + 'deg');
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        tile.style.setProperty('--rx', (-y * 22) + 'deg');
+        tile.style.setProperty('--ry', (x * 22) + 'deg');
       });
       tile.addEventListener('mouseleave', () => {
         tile.style.setProperty('--rx', '0deg');
@@ -2239,7 +2202,7 @@ const STACK = [
 })();
 
 // scroll-spy nav (only highlights the section links, not brand or CTA)
-const sections = ['hero','work','experience','about','archive','skills','education','community','contact'];
+const sections = ['hero','experience','work','about','archive','skills','education','community','contact'];
 const linkLinks = Array.from(document.querySelectorAll('.tab-links a'));
 const drawerLinks = Array.from(document.querySelectorAll('.mobile-drawer a'));
 const io = new IntersectionObserver(entries => {

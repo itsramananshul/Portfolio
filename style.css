@@ -689,11 +689,9 @@
     .proj-group { padding: 4rem 0 2rem; }
     .proj-group h3 { font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.1; color: var(--white); }
     .proj-group p { margin-top: 0.7rem; max-width: 38rem; font-size: 0.95rem; line-height: 1.7; font-weight: 300; color: var(--grey); }
-    .edu-honors { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 1.2rem; padding: 0.9rem 1.1rem; border-left: 2px solid var(--white); background: var(--bg3); }
-    .edu-honors strong { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; color: var(--white); }
-    .edu-honors span { font-size: 0.78rem; color: var(--grey); }
-    .honors-heading { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; line-height: 1.2; margin-bottom: 1rem; color: var(--white); text-wrap: balance; }
-    .honors-heading + .honors-title { font-family: var(--sans); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--grey2); }
+    .edu-honors { display: flex; flex-direction: column; gap: 0.1rem; margin-bottom: 1rem; }
+    .edu-honors strong { font-weight: 500; font-size: 1rem; color: var(--white); }
+    h3.honors-title { font-weight: 400; line-height: 1.2; text-wrap: balance; }
     .contact-sub:has(+ .contact-sub) { margin-bottom: 1rem; }
     code { font-size: 0.92em; overflow-wrap: anywhere; }
     @media (max-width: 480px) { .contact-big { font-size: min(3rem, 11vw); } }
