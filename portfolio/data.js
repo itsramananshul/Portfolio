@@ -237,7 +237,7 @@ const PROJECTS = {
       <p>I wanted to give students better access to peers, mentors and opportunities on their own campus, in a place where everyone is verified. I looked at student markets in the US and India along the way, including detailed research covering 180 Indian campuses.</p>
       <h4>Engineering highlights</h4>
       <ul>
-        <li>Built a live web application, a native iOS beta and an Android test build on one independently managed backend, with shared authorization rules so student data is protected consistently on every client.</li>
+        <li>Built a live web application, a native iOS app on the App Store and an Android test build on one independently managed backend, with shared authorization rules so student data is protected consistently on every client.</li>
         <li>Designed institutional email and document verification with private evidence review and malware screening, then built messaging, campus communities, events, mentorship, marketplace and roommate discovery around verified identities.</li>
         <li>Developed a recommendation feed that combines relevant posts with discovery of unfamiliar communities, diversifies what people see and limits distribution of reported content.</li>
         <li>Engineered Batch Drop for encrypted file transfers across devices, plus a separate support and moderation workspace for verification cases, appeals and auditable decisions.</li>
@@ -248,7 +248,7 @@ const PROJECTS = {
       <p>I presented Batch at UC Startup Weekend in November 2026. Pitch records reported 70 waitlist signups from over 500 link clicks. Those are waitlist registrations, not active users, and a launch readiness report is not the same thing as adoption.</p>
       <h4>Stack</h4>
       <p class="stack-line">TypeScript · Swift · Kotlin · PostgreSQL · Supabase · Docker</p>`,
-    links:[{label:'Website ↗', url:'https://batchcampus.com/', primary:true}]
+    links:[{label:'Website ↗', url:'https://batchcampus.com/', primary:true},{label:'App Store ↗', url:'https://apps.apple.com/us/app/batch-campus/id6839378452'}]
   },
   voxvitals: {
     num:'08 · CLINICAL TRIAL MONITORING', title:'VoxVitals: Clinical Trial Monitoring',
