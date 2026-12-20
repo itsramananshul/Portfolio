@@ -17,9 +17,9 @@
 #experience .exp-card::before{display:none}
 .v2-exp-identity{position:sticky;top:110px;align-self:start;display:flex;flex-direction:column;gap:20px;min-width:0}
 .v2-exp-brand{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#edf0f3;border:1px solid #dce0e5;flex-shrink:0}
-.v2-exp-brand--openprem{width:120px;height:64px;background:#171717;border-color:#171717}
+.v2-exp-brand--openprem{background:#000;border-color:#000;overflow:hidden}
 #experience .exp-logo{position:static;float:none;display:block;width:34px;height:34px;object-fit:contain;object-position:center;border-radius:0;background:none;margin:0;padding:0}
-#experience .v2-exp-brand--openprem .exp-logo{width:94px;height:40px}
+#experience .v2-exp-brand--openprem .exp-logo{width:100%;height:100%}
 #experience .v2-exp-brand--batch .exp-logo{width:24px;height:27px}
 #experience .exp-company{font-size:28px;font-weight:500;line-height:1.15;letter-spacing:-.04em;overflow-wrap:anywhere}
 #experience .exp-employer{margin:0}
@@ -93,8 +93,6 @@
 #experience[data-experience-layout=accordion] .exp-card{grid-template-columns:1fr 1fr;column-gap:36px;row-gap:0;padding:32px 180px 32px 0}
 #experience[data-experience-layout=accordion] .v2-exp-disclosure{grid-column:1/-1}
 #experience[data-experience-layout=accordion] .v2-exp-disclosure>summary{position:absolute;right:0;top:36px}
-#experience[data-experience-layout=accordion] .v2-exp-brand--openprem{width:88px;height:48px}
-#experience[data-experience-layout=accordion] .v2-exp-brand--openprem .exp-logo{width:66px;height:30px}
 #experience[data-experience-layout=accordion] .exp-company{font-size:25px}
 /* Card stack: one employer at a time with layered paper edges behind the content. */
 #experience[data-experience-layout=stack] .exp-timeline{position:relative;padding:18px 16px 30px;isolation:isolate}
